@@ -1,0 +1,9127 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2025-07-22T05:23:30Z",
+    "timestamp_areas_base": "2025-07-21T22:59:09Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 3875241362,
+      "lat": 50.3428955,
+      "lon": 58.524762,
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3875241797,
+      "lat": 51.4437877,
+      "lon": 61.347128,
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3875242626,
+      "lat": 53.8780943,
+      "lon": 61.8631092,
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3892724636,
+      "lat": 50.2651737,
+      "lon": 58.4234036,
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3929230008,
+      "lat": 50.6341903,
+      "lon": 81.8930187,
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4035225967,
+      "lat": 44.691424,
+      "lon": 54.1469742,
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4035225969,
+      "lat": 44.7247605,
+      "lon": 54.0443397,
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4035225977,
+      "lat": 44.8338831,
+      "lon": 53.9544388,
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4133723018,
+      "lat": 52.6092979,
+      "lon": 70.4569372,
+      "tags": {
+        "frequency": "50",
+        "man_made": "street_cabinet",
+        "power": "substation",
+        "rating": "400 kVA",
+        "ref": "20264",
+        "street_cabinet": "power",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4137881408,
+      "lat": 52.6173502,
+      "lon": 70.4417922,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4137881456,
+      "lat": 52.6262213,
+      "lon": 70.465916,
+      "tags": {
+        "frequency": "50",
+        "location": "kiosk",
+        "power": "substation",
+        "rating": "100 kVA",
+        "ref": "20249",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4148571111,
+      "lat": 52.6208101,
+      "lon": 70.4406279,
+      "tags": {
+        "frequency": "50",
+        "location": "kiosk",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4152646779,
+      "lat": 52.6286095,
+      "lon": 70.4372154,
+      "tags": {
+        "frequency": "50",
+        "location": "kiosk",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4152648025,
+      "lat": 52.6370367,
+      "lon": 70.4428534,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4157389392,
+      "lat": 52.6252547,
+      "lon": 70.4170551,
+      "tags": {
+        "frequency": "50",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4157498404,
+      "lat": 52.631801,
+      "lon": 70.4150009,
+      "tags": {
+        "frequency": "50",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4159248834,
+      "lat": 52.6186751,
+      "lon": 70.4541894,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4163199203,
+      "lat": 52.6190517,
+      "lon": 70.4442579,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4185684544,
+      "lat": 52.6044493,
+      "lon": 70.4612339,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4185684548,
+      "lat": 52.6066313,
+      "lon": 70.4607451,
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4185684551,
+      "lat": 52.607657,
+      "lon": 70.4595528,
+      "tags": {
+        "frequency": "50",
+        "man_made": "street_cabinet",
+        "power": "substation",
+        "rating": "400 kVA",
+        "ref": "20222",
+        "street_cabinet": "power",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4195372434,
+      "lat": 52.624215,
+      "lon": 70.4321563,
+      "tags": {
+        "frequency": "50",
+        "location": "kiosk",
+        "power": "substation",
+        "rating": "400 kVA",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4195372437,
+      "lat": 52.6327216,
+      "lon": 70.4220457,
+      "tags": {
+        "frequency": "50",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9884969553,
+      "lat": 48.2686541,
+      "lon": 72.865492,
+      "tags": {
+        "power": "substation",
+        "ref": "22",
+        "voltage": "10/0,4"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10733376012,
+      "lat": 40.7949164,
+      "lon": 68.3185818,
+      "tags": {
+        "addr:city": "Жетысай",
+        "addr:postcode": "160500",
+        "addr:street": "Улица Яссауи",
+        "building": "yes",
+        "name": "ЭНЕРГОПОТОК ПОДСТАНЦИЯ",
+        "power": "substation",
+        "substation": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11177998840,
+      "lat": 46.063613,
+      "lon": 53.3708767,
+      "tags": {
+        "name": "47-SU-3301",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12612448007,
+      "lat": 48.2679223,
+      "lon": 72.8582593,
+      "tags": {
+        "power": "substation",
+        "voltage": "10/0,4"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12698830174,
+      "lat": 48.2677925,
+      "lon": 72.861253,
+      "tags": {
+        "power": "substation",
+        "voltage": "10/0,4"
+      }
+    },
+    {
+      "type": "way",
+      "id": 42099431,
+      "center": {
+        "lat": 50.7467271,
+        "lon": 78.5432865
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 42396188,
+      "center": {
+        "lat": 50.3700348,
+        "lon": 80.1418106
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 71191487,
+      "center": {
+        "lat": 49.8257781,
+        "lon": 73.1148987
+      },
+      "tags": {
+        "addr:housenumber": "115",
+        "addr:street": "Сатпаева улица",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 84533001,
+      "center": {
+        "lat": 49.9656514,
+        "lon": 82.6102738
+      },
+      "tags": {
+        "addr:country": "KZ",
+        "building": "yes",
+        "name": "ПС 35/6 кВ №31",
+        "operator": "АО \"ВК РЭК\"",
+        "power": "substation",
+        "voltage": "35000;6000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 102440397,
+      "center": {
+        "lat": 51.0776327,
+        "lon": 54.0928862
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 106769160,
+      "center": {
+        "lat": 50.9350908,
+        "lon": 81.3754973
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 133441781,
+      "center": {
+        "lat": 54.8851394,
+        "lon": 69.1234753
+      },
+      "tags": {
+        "name": "110 кВ №1",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 135806443,
+      "center": {
+        "lat": 53.3179507,
+        "lon": 68.9174785
+      },
+      "tags": {
+        "name": "Kökschetau",
+        "operator": "KEGOC",
+        "power": "substation",
+        "voltage": "500000;220000",
+        "voltage:design": "1150000;500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 135806602,
+      "center": {
+        "lat": 51.8811906,
+        "lon": 75.2167608
+      },
+      "tags": {
+        "barrier": "wall",
+        "name": "Ekibastus",
+        "name:ru": "Экибастуз",
+        "operator": "KEGOC",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;110000",
+        "voltage:design": "1150000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 137323540,
+      "center": {
+        "lat": 42.3618041,
+        "lon": 69.7355988
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 139829670,
+      "center": {
+        "lat": 42.4891149,
+        "lon": 70.2996289
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 150155376,
+      "center": {
+        "lat": 53.0771977,
+        "lon": 63.3453358
+      },
+      "tags": {
+        "barrier": "wall",
+        "name": "Кустанайская",
+        "name:en": "Kostanay",
+        "name:ru": "ПС Кустанайская",
+        "note": "указатель с дороги \"подстанция 1150\", по факту 500",
+        "operator": "KEGOC",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000",
+        "website": "http://www.kegoc.kz/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 150169097,
+      "center": {
+        "lat": 43.3482087,
+        "lon": 77.1445505
+      },
+      "tags": {
+        "name": "ПС 161 А ИЯФ",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 150372357,
+      "center": {
+        "lat": 52.9905277,
+        "lon": 62.9831299
+      },
+      "tags": {
+        "barrier": "wall",
+        "fixme": "ПС \"Сокол\" - 500 кВ",
+        "name": "ПС \"Сокол\" -500  кВ",
+        "operator": "KEGOC",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000",
+        "website": "http://www.kegoc.kz/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154371241,
+      "center": {
+        "lat": 52.4480899,
+        "lon": 64.5906087
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154856786,
+      "center": {
+        "lat": 52.5562212,
+        "lon": 62.5275609
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "converter",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 157504228,
+      "center": {
+        "lat": 50.2368333,
+        "lon": 66.9106958
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 157561956,
+      "center": {
+        "lat": 50.2705971,
+        "lon": 66.9500608
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "электроподстанция Восточная",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 159054956,
+      "center": {
+        "lat": 43.242256,
+        "lon": 76.8260365
+      },
+      "tags": {
+        "building": "yes",
+        "man_made": "street_cabinet",
+        "power": "substation",
+        "street_cabinet": "power",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162675192,
+      "center": {
+        "lat": 53.2525536,
+        "lon": 63.6829164
+      },
+      "tags": {
+        "operator": "KEGOC",
+        "power": "substation",
+        "voltage": "220000;110000",
+        "website": "http://www.kegoc.kz/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164918555,
+      "center": {
+        "lat": 45.5975304,
+        "lon": 67.9078586
+      },
+      "tags": {
+        "name": "Западный Мынкудук",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 168135540,
+      "center": {
+        "lat": 50.300186,
+        "lon": 57.1194962
+      },
+      "tags": {
+        "name": "ПОШ",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 169521978,
+      "center": {
+        "lat": 50.4343559,
+        "lon": 80.2307857
+      },
+      "tags": {
+        "name": "11",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 170541548,
+      "center": {
+        "lat": 50.011589,
+        "lon": 82.6468186
+      },
+      "tags": {
+        "name": "Усть-Каменогорск",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171824206,
+      "center": {
+        "lat": 46.6353263,
+        "lon": 74.5022796
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171983153,
+      "center": {
+        "lat": 46.8274719,
+        "lon": 74.9510412
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171989528,
+      "center": {
+        "lat": 46.8608698,
+        "lon": 74.9132756
+      },
+      "tags": {
+        "barrier": "wall",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 171989543,
+      "center": {
+        "lat": 46.9406903,
+        "lon": 74.9773129
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 172387303,
+      "center": {
+        "lat": 50.1353993,
+        "lon": 78.7247257
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 172458539,
+      "center": {
+        "lat": 45.9139061,
+        "lon": 63.2471272
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "GPP-2",
+        "power": "substation",
+        "source": "Bing",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 172479567,
+      "center": {
+        "lat": 51.1491678,
+        "lon": 51.2853074
+      },
+      "tags": {
+        "barrier": "fence",
+        "description": "Филиал АО \"Казахстанская компания по управлению электрическими сетями\" KEGOC «Актюбинские межсистемные электрические сети»",
+        "landuse": "industrial",
+        "name": "Уральская",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 172514677,
+      "center": {
+        "lat": 45.6856633,
+        "lon": 63.3087359
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000;110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 172704878,
+      "center": {
+        "lat": 45.9198916,
+        "lon": 63.2449381
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 180422036,
+      "center": {
+        "lat": 54.9092357,
+        "lon": 69.1492437
+      },
+      "tags": {
+        "name": "ПС 110/10 кВ №7",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 181270259,
+      "center": {
+        "lat": 45.3490309,
+        "lon": 55.1643256
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 182727989,
+      "center": {
+        "lat": 50.3937413,
+        "lon": 81.0634244
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 188558221,
+      "center": {
+        "lat": 53.1445725,
+        "lon": 71.2121078
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 188558230,
+      "center": {
+        "lat": 53.1066397,
+        "lon": 71.1608392
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 191522195,
+      "center": {
+        "lat": 43.3116123,
+        "lon": 76.9035915
+      },
+      "tags": {
+        "name": "ПС 46 А Шоссейная",
+        "power": "substation",
+        "substation": "yes",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 192602968,
+      "center": {
+        "lat": 48.8193643,
+        "lon": 46.7815269
+      },
+      "tags": {
+        "barrier": "fence",
+        "location": "outdoor",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 193862927,
+      "center": {
+        "lat": 52.9754016,
+        "lon": 63.0665793
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 193862934,
+      "center": {
+        "lat": 52.996019,
+        "lon": 63.084785
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196532941,
+      "center": {
+        "lat": 53.0085424,
+        "lon": 63.0916163
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196856588,
+      "center": {
+        "lat": 43.8503598,
+        "lon": 77.0307042
+      },
+      "tags": {
+        "name": "ПС-143А Робот",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 196940475,
+      "center": {
+        "lat": 43.9242833,
+        "lon": 77.0994896
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197663229,
+      "center": {
+        "lat": 51.5442845,
+        "lon": 61.637702
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197975476,
+      "center": {
+        "lat": 41.7325793,
+        "lon": 69.0194613
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 197990710,
+      "center": {
+        "lat": 52.9162539,
+        "lon": 63.0407723
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 198008531,
+      "center": {
+        "lat": 52.9308659,
+        "lon": 63.0555686
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 200053282,
+      "center": {
+        "lat": 53.0228816,
+        "lon": 63.0755008
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 200601789,
+      "center": {
+        "lat": 50.5758797,
+        "lon": 81.8726434
+      },
+      "tags": {
+        "barrier": "wall",
+        "gas_insulated": "no",
+        "height": "2",
+        "name": "Подстаниця № 14",
+        "name:ru": "Подстаниця № 14",
+        "operator": "KEGOC",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 200606755,
+      "center": {
+        "lat": 50.4445975,
+        "lon": 80.259799
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 200879178,
+      "center": {
+        "lat": 50.308585,
+        "lon": 57.0987949
+      },
+      "tags": {
+        "name": "Западная",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 200987708,
+      "center": {
+        "lat": 50.3787377,
+        "lon": 81.0302674
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201214269,
+      "center": {
+        "lat": 52.2416384,
+        "lon": 77.0632138
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201216119,
+      "center": {
+        "lat": 52.2503485,
+        "lon": 77.0561571
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201271538,
+      "center": {
+        "lat": 52.3207446,
+        "lon": 76.9663836
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201515617,
+      "center": {
+        "lat": 50.6353574,
+        "lon": 81.8596755
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201724660,
+      "center": {
+        "lat": 50.1771248,
+        "lon": 51.1731446
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 202515194,
+      "center": {
+        "lat": 43.2436158,
+        "lon": 76.888411
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Карасу",
+        "power": "substation",
+        "ref": "165А",
+        "source": "https://www.azhk.kz/images/plan_el_setey_35-220_gorod.pdf",
+        "substation": "distribution",
+        "voltage": "110000;10000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203220987,
+      "center": {
+        "lat": 50.322915,
+        "lon": 57.15745
+      },
+      "tags": {
+        "name": "Актюбинская",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 206052738,
+      "center": {
+        "lat": 50.3026989,
+        "lon": 58.4999461
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 208753685,
+      "center": {
+        "lat": 54.530514,
+        "lon": 69.4269553
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 208760547,
+      "center": {
+        "lat": 54.4799519,
+        "lon": 69.4758165
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Аврора",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 210433376,
+      "center": {
+        "lat": 51.7400968,
+        "lon": 75.1486862
+      },
+      "tags": {
+        "barrier": "fence",
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 210922868,
+      "center": {
+        "lat": 43.3602801,
+        "lon": 77.0209641
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС 52А Авиапорт",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 211944395,
+      "center": {
+        "lat": 44.7546114,
+        "lon": 67.64496
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 212013653,
+      "center": {
+        "lat": 45.6000833,
+        "lon": 68.0818296
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 212013757,
+      "center": {
+        "lat": 45.1744627,
+        "lon": 68.2942479
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 212013759,
+      "center": {
+        "lat": 45.2713866,
+        "lon": 68.9384834
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214304772,
+      "center": {
+        "lat": 51.6959651,
+        "lon": 75.3235712
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214341223,
+      "center": {
+        "lat": 51.7507733,
+        "lon": 75.3436361
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214390280,
+      "center": {
+        "lat": 51.8140101,
+        "lon": 75.3117026
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214390281,
+      "center": {
+        "lat": 51.6957694,
+        "lon": 75.3544606
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214390283,
+      "center": {
+        "lat": 51.7513303,
+        "lon": 75.2960482
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 214397490,
+      "center": {
+        "lat": 51.7532972,
+        "lon": 75.2720169
+      },
+      "tags": {
+        "barrier": "fence",
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 215321131,
+      "center": {
+        "lat": 43.3595037,
+        "lon": 76.9189751
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС 154А Коян Коз",
+        "name:en": "Koyan Koz",
+        "power": "substation",
+        "voltage": "220000;110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 216203471,
+      "center": {
+        "lat": 51.8046746,
+        "lon": 75.6558171
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630587,
+      "center": {
+        "lat": 51.8234398,
+        "lon": 75.3978756
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630591,
+      "center": {
+        "lat": 51.8951326,
+        "lon": 75.3775956
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630593,
+      "center": {
+        "lat": 51.8051602,
+        "lon": 75.1144704
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630595,
+      "center": {
+        "lat": 51.891351,
+        "lon": 75.3762251
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630598,
+      "center": {
+        "lat": 51.8383859,
+        "lon": 75.4593743
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217630599,
+      "center": {
+        "lat": 51.8376052,
+        "lon": 75.3780665
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 219554423,
+      "center": {
+        "lat": 42.27476,
+        "lon": 69.6944179
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223868477,
+      "center": {
+        "lat": 50.6053005,
+        "lon": 78.506414
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "name": "ПС",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223964061,
+      "center": {
+        "lat": 50.5584778,
+        "lon": 58.2613935
+      },
+      "tags": {
+        "alt_name": "Бадамша",
+        "int_name": "Kempirsay",
+        "name": "Кемпірсай",
+        "name:kk": "Кемпірсай",
+        "name:ru": "Кеимпирсай",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223964062,
+      "center": {
+        "lat": 50.3355347,
+        "lon": 58.5074084
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 224369699,
+      "center": {
+        "lat": 43.5980683,
+        "lon": 51.2920892
+      },
+      "tags": {
+        "access": "private",
+        "barrier": "fence",
+        "fence_type": "chain_link",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 226831318,
+      "center": {
+        "lat": 43.3551382,
+        "lon": 52.7914042
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229063051,
+      "center": {
+        "lat": 52.0306857,
+        "lon": 75.4719449
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229063057,
+      "center": {
+        "lat": 52.0226312,
+        "lon": 75.4685678
+      },
+      "tags": {
+        "location": "outdoor",
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229130776,
+      "center": {
+        "lat": 43.7449638,
+        "lon": 69.2076599
+      },
+      "tags": {
+        "designation": "Подстанция",
+        "power": "substation",
+        "source": "Подстанция",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 229184604,
+      "center": {
+        "lat": 46.950835,
+        "lon": 53.9257269
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230253185,
+      "center": {
+        "lat": 47.2305955,
+        "lon": 73.3518081
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230290217,
+      "center": {
+        "lat": 50.7943547,
+        "lon": 78.4593202
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230788800,
+      "center": {
+        "lat": 46.9283758,
+        "lon": 53.9652595
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230788822,
+      "center": {
+        "lat": 46.9469657,
+        "lon": 53.9748757
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Центральная",
+        "power": "substation",
+        "substation": "yes",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230788843,
+      "center": {
+        "lat": 46.9354449,
+        "lon": 54.0123551
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 230790688,
+      "center": {
+        "lat": 46.2011774,
+        "lon": 54.4916913
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 232091018,
+      "center": {
+        "lat": 50.5169631,
+        "lon": 77.9795329
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 232369071,
+      "center": {
+        "lat": 44.574378,
+        "lon": 73.8584099
+      },
+      "tags": {
+        "power": "substation",
+        "source": "bing",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 233412000,
+      "center": {
+        "lat": 54.8560972,
+        "lon": 69.4533483
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 233660775,
+      "center": {
+        "lat": 43.960992,
+        "lon": 73.8383236
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "source": "bing",
+        "substation": "traction",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 234879352,
+      "center": {
+        "lat": 50.2704961,
+        "lon": 57.5418206
+      },
+      "tags": {
+        "name": "Ульке",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238186036,
+      "center": {
+        "lat": 53.8155518,
+        "lon": 75.7946241
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "source": "Bing",
+        "substation": "traction",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238186526,
+      "center": {
+        "lat": 53.758848,
+        "lon": 76.6331102
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 238285690,
+      "center": {
+        "lat": 50.2669272,
+        "lon": 58.4239503
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 241618925,
+      "center": {
+        "lat": 46.0384835,
+        "lon": 73.6544515
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 241818763,
+      "center": {
+        "lat": 52.9417442,
+        "lon": 61.374819
+      },
+      "tags": {
+        "barrier": "fence",
+        "location": "outdoor",
+        "name": "Кара-Оба",
+        "power": "substation",
+        "source": "Bing",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 244421267,
+      "center": {
+        "lat": 54.9139277,
+        "lon": 70.3519285
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 244502575,
+      "center": {
+        "lat": 54.9229454,
+        "lon": 68.8706717
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 248958133,
+      "center": {
+        "lat": 51.6291443,
+        "lon": 73.1213656
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 251718988,
+      "center": {
+        "lat": 50.3012572,
+        "lon": 57.288965
+      },
+      "tags": {
+        "name": "Заречная",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 252145110,
+      "center": {
+        "lat": 44.0098364,
+        "lon": 67.4096294
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 252145111,
+      "center": {
+        "lat": 43.9041744,
+        "lon": 67.2537855
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 253633933,
+      "center": {
+        "lat": 43.1684855,
+        "lon": 76.9126897
+      },
+      "tags": {
+        "name": "ПС Ерменсай",
+        "name:en": "Ermensay",
+        "operator": "АЭЛС",
+        "power": "substation",
+        "ref": "160",
+        "start_date": "2010-05",
+        "substation": "minor_distribution",
+        "voltage": "220000;110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 257751852,
+      "center": {
+        "lat": 51.1423285,
+        "lon": 71.3296476
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 257995860,
+      "center": {
+        "lat": 51.1441977,
+        "lon": 53.0266315
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 257995862,
+      "center": {
+        "lat": 51.2149117,
+        "lon": 53.0572802
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 258147841,
+      "center": {
+        "lat": 51.1635905,
+        "lon": 71.4789682
+      },
+      "tags": {
+        "name": "10/100kv",
+        "power": "substation",
+        "voltage": "100000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 261385812,
+      "center": {
+        "lat": 47.1162078,
+        "lon": 51.9934317
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 261526298,
+      "center": {
+        "lat": 43.6005425,
+        "lon": 76.9522994
+      },
+      "tags": {
+        "name": "ПС Алма-500",
+        "power": "substation",
+        "start_date": "2012 12 12",
+        "voltage": "500000;220000_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 261656895,
+      "center": {
+        "lat": 50.7253125,
+        "lon": 73.5729805
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 264092698,
+      "center": {
+        "lat": 44.3286515,
+        "lon": 53.5402254
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 264303465,
+      "center": {
+        "lat": 50.1736947,
+        "lon": 51.1461076
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 265435816,
+      "center": {
+        "lat": 46.3290152,
+        "lon": 68.2777617
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 265930569,
+      "center": {
+        "lat": 45.628112,
+        "lon": 68.430158
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 274474855,
+      "center": {
+        "lat": 53.7175667,
+        "lon": 75.1021022
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 274474857,
+      "center": {
+        "lat": 53.7193165,
+        "lon": 75.1027866
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 274483475,
+      "center": {
+        "lat": 48.530341,
+        "lon": 72.6231983
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "source": "bing",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 275602788,
+      "center": {
+        "lat": 51.0596295,
+        "lon": 69.4818674
+      },
+      "tags": {
+        "power": "substation",
+        "source": "Bing",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 275602791,
+      "center": {
+        "lat": 50.5943013,
+        "lon": 70.0334089
+      },
+      "tags": {
+        "power": "substation",
+        "source": "Bing",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 276266510,
+      "center": {
+        "lat": 51.4617952,
+        "lon": 71.8096948
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 277015725,
+      "center": {
+        "lat": 51.6174503,
+        "lon": 67.4396817
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "name": "Электроподстанция",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "1500"
+      }
+    },
+    {
+      "type": "way",
+      "id": 277217998,
+      "center": {
+        "lat": 43.2084517,
+        "lon": 76.8313037
+      },
+      "tags": {
+        "name": "ПС 171А Дружба",
+        "operator": "147А",
+        "power": "substation",
+        "voltage": "22000;110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 277666587,
+      "center": {
+        "lat": 43.2257257,
+        "lon": 76.8038132
+      },
+      "tags": {
+        "name": "ПС 141 Калкаман",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 278120316,
+      "center": {
+        "lat": 52.6396199,
+        "lon": 70.4529582
+      },
+      "tags": {
+        "name": "ПС Макинская",
+        "operator": "KEGOC",
+        "power": "substation",
+        "voltage": "220000;110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 279492273,
+      "center": {
+        "lat": 45.08622,
+        "lon": 51.3871581
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 279678200,
+      "center": {
+        "lat": 44.6045069,
+        "lon": 54.0401186
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000;35000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 279715722,
+      "center": {
+        "lat": 51.7925429,
+        "lon": 69.1600887
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 280043508,
+      "center": {
+        "lat": 43.236234,
+        "lon": 76.809866
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ТПУ",
+        "operator": "АЭТ",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "22000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 280418733,
+      "center": {
+        "lat": 50.9094137,
+        "lon": 72.0397358
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 281812660,
+      "center": {
+        "lat": 48.5728921,
+        "lon": 51.6441808
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 282432370,
+      "center": {
+        "lat": 53.9815933,
+        "lon": 61.5169698
+      },
+      "tags": {
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 282432569,
+      "center": {
+        "lat": 53.8823038,
+        "lon": 61.3999383
+      },
+      "tags": {
+        "location": "outdoor",
+        "name": "Магнай",
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 286050224,
+      "center": {
+        "lat": 50.4640237,
+        "lon": 65.9806054
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 287856418,
+      "center": {
+        "lat": 51.29059,
+        "lon": 74.2371002
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 293194781,
+      "center": {
+        "lat": 52.3681629,
+        "lon": 71.9239207
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 294737903,
+      "center": {
+        "lat": 52.3401608,
+        "lon": 68.3275658
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 296951937,
+      "center": {
+        "lat": 52.8202156,
+        "lon": 70.7681994
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 305901955,
+      "center": {
+        "lat": 47.8849815,
+        "lon": 68.5558515
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 306286925,
+      "center": {
+        "lat": 51.4138279,
+        "lon": 72.6631036
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 308631811,
+      "center": {
+        "lat": 48.2838445,
+        "lon": 72.8757188
+      },
+      "tags": {
+        "name": "Агадырь",
+        "name:en": "Agadyr",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 310910463,
+      "center": {
+        "lat": 51.6118751,
+        "lon": 65.7134916
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 311971534,
+      "center": {
+        "lat": 47.8496922,
+        "lon": 83.5150379
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 312517685,
+      "center": {
+        "lat": 47.0611439,
+        "lon": 50.4569542
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 312602584,
+      "center": {
+        "lat": 49.6397246,
+        "lon": 63.5053751
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 313682877,
+      "center": {
+        "lat": 45.317617,
+        "lon": 55.2087078
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 314516455,
+      "center": {
+        "lat": 46.6005873,
+        "lon": 48.6619535
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 314606433,
+      "center": {
+        "lat": 50.1612009,
+        "lon": 73.1684154
+      },
+      "tags": {
+        "power": "substation",
+        "source": "bing",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 315257352,
+      "center": {
+        "lat": 54.0782923,
+        "lon": 61.3826976
+      },
+      "tags": {
+        "barrier": "fence",
+        "location": "outdoor",
+        "power": "substation",
+        "source": "Bing",
+        "substation": "distribution",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 317309863,
+      "center": {
+        "lat": 48.3443932,
+        "lon": 57.4256465
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "ОРУ-110кВ \"Жанажол\"",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 317345467,
+      "center": {
+        "lat": 53.0873704,
+        "lon": 69.8933253
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 317345468,
+      "center": {
+        "lat": 53.8281359,
+        "lon": 69.7445455
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 318711770,
+      "center": {
+        "lat": 52.2774144,
+        "lon": 70.5934463
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 320615136,
+      "center": {
+        "lat": 50.2560316,
+        "lon": 57.2468239
+      },
+      "tags": {
+        "name": "ОРУ 110/10 \"Молзавод\"",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 321235284,
+      "center": {
+        "lat": 53.1597917,
+        "lon": 71.4810927
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 323121803,
+      "center": {
+        "lat": 45.8203613,
+        "lon": 80.6354432
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Уйгентасский РЭС",
+        "operator": "АО \"ТАТЭК\"",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 324819120,
+      "center": {
+        "lat": 48.4406621,
+        "lon": 57.4321364
+      },
+      "tags": {
+        "name": "ОРУ 35/10кВ",
+        "power": "substation",
+        "voltage": "35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325154678,
+      "center": {
+        "lat": 47.8712622,
+        "lon": 67.5572217
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325156883,
+      "center": {
+        "lat": 47.8286483,
+        "lon": 67.4032932
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325213750,
+      "center": {
+        "lat": 47.9095879,
+        "lon": 67.5004145
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325213763,
+      "center": {
+        "lat": 47.7845632,
+        "lon": 67.7477449
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325232737,
+      "center": {
+        "lat": 47.8680687,
+        "lon": 67.4151736
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325232738,
+      "center": {
+        "lat": 47.8542262,
+        "lon": 67.4107236
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325232741,
+      "center": {
+        "lat": 47.8772134,
+        "lon": 67.4132694
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 325240950,
+      "center": {
+        "lat": 46.4290864,
+        "lon": 65.7040669
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326239170,
+      "center": {
+        "lat": 51.9044087,
+        "lon": 67.3049403
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326239176,
+      "center": {
+        "lat": 51.8311325,
+        "lon": 67.9325077
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 329698968,
+      "center": {
+        "lat": 51.1883534,
+        "lon": 53.0018206
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "tower:type": "communication",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 330747053,
+      "center": {
+        "lat": 46.2243206,
+        "lon": 53.4050131
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 331014448,
+      "center": {
+        "lat": 45.900476,
+        "lon": 53.296624
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 333716787,
+      "center": {
+        "lat": 52.4469737,
+        "lon": 72.0218403
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 337047512,
+      "center": {
+        "lat": 52.9508228,
+        "lon": 70.1749716
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 342555737,
+      "center": {
+        "lat": 42.2612063,
+        "lon": 69.3583297
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 344561126,
+      "center": {
+        "lat": 52.2882339,
+        "lon": 65.0390622
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 344561127,
+      "center": {
+        "lat": 52.1321596,
+        "lon": 65.6585271
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 344848556,
+      "center": {
+        "lat": 51.9344073,
+        "lon": 66.3869469
+      },
+      "tags": {
+        "name": "ПС Есиль",
+        "power": "substation",
+        "voltage": "500000;220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 345683994,
+      "center": {
+        "lat": 51.7965459,
+        "lon": 68.3056986
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 345704459,
+      "center": {
+        "lat": 51.0036342,
+        "lon": 68.1642747
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 346618693,
+      "center": {
+        "lat": 54.9292968,
+        "lon": 68.5192211
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 348367053,
+      "center": {
+        "lat": 43.1051883,
+        "lon": 78.7831724
+      },
+      "tags": {
+        "barrier": "wall",
+        "building": "industrial",
+        "name": "ОРУ Майнак",
+        "name:en": "ORU Moynakskaya",
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 354348723,
+      "center": {
+        "lat": 53.3163918,
+        "lon": 69.4168754
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 358189165,
+      "center": {
+        "lat": 44.3081278,
+        "lon": 66.9642443
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 358864431,
+      "center": {
+        "lat": 52.0347216,
+        "lon": 68.3428562
+      },
+      "tags": {
+        "name": "Новосельска",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 360563499,
+      "center": {
+        "lat": 51.6259075,
+        "lon": 73.742827
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 362364583,
+      "center": {
+        "lat": 51.1983393,
+        "lon": 51.2694556
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 366985100,
+      "center": {
+        "lat": 47.910934,
+        "lon": 48.436649
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;35000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367558583,
+      "center": {
+        "lat": 43.8204759,
+        "lon": 74.366232
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 369220851,
+      "center": {
+        "lat": 50.2669077,
+        "lon": 52.5952896
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 373905086,
+      "center": {
+        "lat": 48.2897153,
+        "lon": 70.2237961
+      },
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "chain_link",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 377729725,
+      "center": {
+        "lat": 43.4770503,
+        "lon": 73.6476569
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 387983738,
+      "center": {
+        "lat": 49.1512858,
+        "lon": 60.8129886
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 391768035,
+      "center": {
+        "lat": 51.0869556,
+        "lon": 51.2801829
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 392344622,
+      "center": {
+        "lat": 43.619686,
+        "lon": 76.3152941
+      },
+      "tags": {
+        "name": "ПС Алма-Ата",
+        "name:en": "Alma-Ata",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 393253106,
+      "center": {
+        "lat": 43.2481776,
+        "lon": 76.8631577
+      },
+      "tags": {
+        "name": "ПС 59 А Сайран",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 394294503,
+      "center": {
+        "lat": 46.959233,
+        "lon": 79.6431823
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 394345228,
+      "center": {
+        "lat": 46.9101545,
+        "lon": 77.37741
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 394406510,
+      "center": {
+        "lat": 52.0981579,
+        "lon": 76.4205853
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 398374663,
+      "center": {
+        "lat": 44.8461452,
+        "lon": 65.5531793
+      },
+      "tags": {
+        "name": "Кызылординская",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 398450333,
+      "center": {
+        "lat": 49.773783,
+        "lon": 73.1449175
+      },
+      "tags": {
+        "building": "yes",
+        "name": "ТП-2021",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2021",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 402811747,
+      "center": {
+        "lat": 50.155332,
+        "lon": 55.6509582
+      },
+      "tags": {
+        "name": "Новоапрелевка",
+        "power": "substation",
+        "voltage": "110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 404378981,
+      "center": {
+        "lat": 43.2900909,
+        "lon": 77.3426773
+      },
+      "tags": {
+        "barrier": "wall",
+        "name": "ПС",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 404378982,
+      "center": {
+        "lat": 43.2916417,
+        "lon": 77.3399692
+      },
+      "tags": {
+        "barrier": "wall",
+        "name": "ПС",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 408679897,
+      "center": {
+        "lat": 48.8192571,
+        "lon": 81.5319075
+      },
+      "tags": {
+        "name": "Подстанция",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 409301786,
+      "center": {
+        "lat": 43.2042814,
+        "lon": 76.3075108
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 413798427,
+      "center": {
+        "lat": 50.3383089,
+        "lon": 57.3074123
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "Акжар",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 415095420,
+      "center": {
+        "lat": 52.6246329,
+        "lon": 70.3965286
+      },
+      "tags": {
+        "location": "outdoor",
+        "name": "ПС Элеватор",
+        "power": "substation",
+        "voltage": "35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 416299587,
+      "center": {
+        "lat": 51.373781,
+        "lon": 74.3136224
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 419722355,
+      "center": {
+        "lat": 48.319552,
+        "lon": 46.929812
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 420846080,
+      "center": {
+        "lat": 49.9626951,
+        "lon": 82.6229996
+      },
+      "tags": {
+        "name": "ПС 110/35/6 кВ №43",
+        "operator": "АО \"ВК РЭК\"",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000;35000;6000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 427389719,
+      "center": {
+        "lat": 50.3463203,
+        "lon": 57.1407481
+      },
+      "tags": {
+        "name": "ПС 220 кВ ГПП-2 АЗФ",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 427961956,
+      "center": {
+        "lat": 43.2587029,
+        "lon": 76.9655571
+      },
+      "tags": {
+        "description": "Балхашская",
+        "name": "ПС 24 А  ПКиО",
+        "power": "substation",
+        "voltage": "110_35_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 428066645,
+      "center": {
+        "lat": 47.0750991,
+        "lon": 61.1587603
+      },
+      "tags": {
+        "name": "Saksaulskiy SS",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 429621517,
+      "center": {
+        "lat": 49.9117425,
+        "lon": 73.2668948
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 429621519,
+      "center": {
+        "lat": 49.8799939,
+        "lon": 73.2599217
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437284527,
+      "center": {
+        "lat": 50.1268903,
+        "lon": 59.089332
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437284533,
+      "center": {
+        "lat": 50.2621655,
+        "lon": 58.4435893
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437367152,
+      "center": {
+        "lat": 46.6737576,
+        "lon": 48.5052149
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438082472,
+      "center": {
+        "lat": 53.077519,
+        "lon": 70.3178254
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС 35/10",
+        "power": "substation",
+        "voltage": "35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438755194,
+      "center": {
+        "lat": 48.8469149,
+        "lon": 72.8265348
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 439120113,
+      "center": {
+        "lat": 53.0193431,
+        "lon": 62.9959213
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 439120114,
+      "center": {
+        "lat": 53.0150687,
+        "lon": 62.9648415
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 440033850,
+      "center": {
+        "lat": 46.8125645,
+        "lon": 75.0264342
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 442189651,
+      "center": {
+        "lat": 50.5837432,
+        "lon": 81.8683336
+      },
+      "tags": {
+        "area": "yes",
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 444223948,
+      "center": {
+        "lat": 49.0784096,
+        "lon": 54.6799788
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 444338174,
+      "center": {
+        "lat": 53.0621287,
+        "lon": 76.1373947
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 452204772,
+      "center": {
+        "lat": 49.5416039,
+        "lon": 60.3066647
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 455023910,
+      "center": {
+        "lat": 50.2495447,
+        "lon": 56.8667977
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 457161129,
+      "center": {
+        "lat": 51.2688022,
+        "lon": 51.0935268
+      },
+      "tags": {
+        "name": "Степная",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 459736690,
+      "center": {
+        "lat": 48.2428454,
+        "lon": 57.3514541
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 462275031,
+      "center": {
+        "lat": 49.4604593,
+        "lon": 57.4178675
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 466410653,
+      "center": {
+        "lat": 42.2974855,
+        "lon": 69.5688148
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 470719771,
+      "center": {
+        "lat": 49.2080275,
+        "lon": 81.1967559
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 471861971,
+      "center": {
+        "lat": 47.9761197,
+        "lon": 80.4173089
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 474419427,
+      "center": {
+        "lat": 43.4047049,
+        "lon": 77.0038468
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС Медео",
+        "power": "substation",
+        "substation": "тяговая",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 484042090,
+      "center": {
+        "lat": 43.159362,
+        "lon": 70.4402572
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 484477242,
+      "center": {
+        "lat": 51.6861158,
+        "lon": 74.3050552
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 486699016,
+      "center": {
+        "lat": 48.3458879,
+        "lon": 58.8359832
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 496322835,
+      "center": {
+        "lat": 50.2541673,
+        "lon": 82.2738272
+      },
+      "tags": {
+        "name": "Усть-Каменогорск",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 501134705,
+      "center": {
+        "lat": 50.8643975,
+        "lon": 51.119535
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 501164598,
+      "center": {
+        "lat": 45.8240434,
+        "lon": 73.5731776
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 504410683,
+      "center": {
+        "lat": 50.1446442,
+        "lon": 82.2993417
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511528682,
+      "center": {
+        "lat": 51.7100124,
+        "lon": 71.0011169
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511639703,
+      "center": {
+        "lat": 47.848538,
+        "lon": 59.6327522
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511665740,
+      "center": {
+        "lat": 48.0322159,
+        "lon": 59.1943094
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511673549,
+      "center": {
+        "lat": 48.6019999,
+        "lon": 57.107528
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 512830365,
+      "center": {
+        "lat": 51.1069037,
+        "lon": 66.3348564
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 515455276,
+      "center": {
+        "lat": 48.8227501,
+        "lon": 58.1605494
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 515743813,
+      "center": {
+        "lat": 49.3499243,
+        "lon": 57.2333253
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 515851232,
+      "center": {
+        "lat": 48.7045753,
+        "lon": 55.8734065
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 518359217,
+      "center": {
+        "lat": 53.2108195,
+        "lon": 66.7238974
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 518843191,
+      "center": {
+        "lat": 53.2810104,
+        "lon": 69.4436171
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 520823261,
+      "center": {
+        "lat": 51.4558137,
+        "lon": 75.7814223
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 526541528,
+      "center": {
+        "lat": 52.2663599,
+        "lon": 76.7741185
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 529239277,
+      "center": {
+        "lat": 53.4199191,
+        "lon": 69.2427426
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 532313024,
+      "center": {
+        "lat": 54.874271,
+        "lon": 69.8912403
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 532316678,
+      "center": {
+        "lat": 54.8976085,
+        "lon": 70.2826484
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 533346352,
+      "center": {
+        "lat": 52.4233196,
+        "lon": 77.77933
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 536826846,
+      "center": {
+        "lat": 49.1393426,
+        "lon": 56.4964704
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "ПС Шубаркудук",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 537758592,
+      "center": {
+        "lat": 50.5605586,
+        "lon": 72.5492209
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 539177621,
+      "center": {
+        "lat": 47.5719105,
+        "lon": 64.552636
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 539427666,
+      "center": {
+        "lat": 50.5214627,
+        "lon": 73.3793485
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550281700,
+      "center": {
+        "lat": 50.2775013,
+        "lon": 57.2077264
+      },
+      "tags": {
+        "building": "service",
+        "height": "6 m",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550582143,
+      "center": {
+        "lat": 50.2758299,
+        "lon": 57.1931234
+      },
+      "tags": {
+        "building": "service",
+        "height": "3",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550582164,
+      "center": {
+        "lat": 50.2777272,
+        "lon": 57.195094
+      },
+      "tags": {
+        "addr:place": "12-й микрорайон",
+        "building": "service",
+        "height": "3",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085219,
+      "center": {
+        "lat": 51.1295031,
+        "lon": 74.0282802
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085220,
+      "center": {
+        "lat": 50.8277064,
+        "lon": 73.9052318
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085221,
+      "center": {
+        "lat": 50.7943533,
+        "lon": 73.7726438
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085222,
+      "center": {
+        "lat": 50.6952138,
+        "lon": 73.5245723
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085223,
+      "center": {
+        "lat": 49.5117255,
+        "lon": 72.7970945
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556085225,
+      "center": {
+        "lat": 48.0320346,
+        "lon": 70.7979811
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556280624,
+      "center": {
+        "lat": 52.4823343,
+        "lon": 72.0344513
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556281380,
+      "center": {
+        "lat": 52.9148471,
+        "lon": 71.0742018
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556283082,
+      "center": {
+        "lat": 54.8999043,
+        "lon": 69.1882938
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 568243972,
+      "center": {
+        "lat": 42.8432076,
+        "lon": 71.4773184
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 572043964,
+      "center": {
+        "lat": 50.3855499,
+        "lon": 57.1251295
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 575047054,
+      "center": {
+        "lat": 42.7109911,
+        "lon": 70.8200591
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 583798159,
+      "center": {
+        "lat": 51.2006094,
+        "lon": 51.6235664
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 583798162,
+      "center": {
+        "lat": 51.2318336,
+        "lon": 51.9398678
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 583926974,
+      "center": {
+        "lat": 46.7704643,
+        "lon": 50.1765441
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 590208520,
+      "center": {
+        "lat": 46.8469494,
+        "lon": 68.9830976
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 590434961,
+      "center": {
+        "lat": 51.4153551,
+        "lon": 70.7019723
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 606600638,
+      "center": {
+        "lat": 43.2190449,
+        "lon": 76.891495
+      },
+      "tags": {
+        "industrial": "power",
+        "name": "ПС -6А Геологострой",
+        "power": "substation",
+        "voltage": "110_35_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 606600639,
+      "center": {
+        "lat": 43.2174574,
+        "lon": 76.889534
+      },
+      "tags": {
+        "addr:city": "Алматы",
+        "addr:housenumber": "80",
+        "addr:street": "улица Шмелёва",
+        "building": "industrial",
+        "building:levels": "2",
+        "name": "ТП5174",
+        "operator": "АЛС",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "220"
+      }
+    },
+    {
+      "type": "way",
+      "id": 615463586,
+      "center": {
+        "lat": 53.8136942,
+        "lon": 75.7805694
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "traction",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 620382454,
+      "center": {
+        "lat": 48.3108224,
+        "lon": 74.9864061
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 620587469,
+      "center": {
+        "lat": 48.6766598,
+        "lon": 71.6109911
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 625571392,
+      "center": {
+        "lat": 48.6177176,
+        "lon": 61.2624411
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629047325,
+      "center": {
+        "lat": 48.5526222,
+        "lon": 51.7255754
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629151300,
+      "center": {
+        "lat": 47.6756587,
+        "lon": 51.5783976
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629395627,
+      "center": {
+        "lat": 47.2222574,
+        "lon": 51.0048398
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629909244,
+      "center": {
+        "lat": 47.6558092,
+        "lon": 53.3355962
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 631035955,
+      "center": {
+        "lat": 50.0612622,
+        "lon": 73.1015175
+      },
+      "tags": {
+        "int_name": "«KEGOC» AQ «Metallwrgïya» qosalqı stancïyası",
+        "landuse": "industrial",
+        "name": "«KEGOC» АҚ «Металлургия» қосалқы станциясы",
+        "name:kk": "«KEGOC» АҚ «Металлургия» қосалқы станциясы",
+        "name:ru": "Подстанция \"Металлургическая\" АО \"KEGOC\"",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 631328715,
+      "center": {
+        "lat": 47.1269416,
+        "lon": 51.9041576
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 640553617,
+      "center": {
+        "lat": 54.2783907,
+        "lon": 68.3544705
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 640604005,
+      "center": {
+        "lat": 54.2878147,
+        "lon": 68.3625582
+      },
+      "tags": {
+        "name": "ПС Покровка",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 650676891,
+      "center": {
+        "lat": 43.4387548,
+        "lon": 68.4973354
+      },
+      "tags": {
+        "name": "Кентау",
+        "operator": "АО \"KEGOS\"",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 654755524,
+      "center": {
+        "lat": 47.1032163,
+        "lon": 51.8529777
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Нурсая",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 665819019,
+      "center": {
+        "lat": 51.5828398,
+        "lon": 73.0882758
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "ВЭС Ерейментау",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 668881735,
+      "center": {
+        "lat": 43.546305,
+        "lon": 69.6963133
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Опорная",
+        "name:ru": "Опорная",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670915917,
+      "center": {
+        "lat": 50.7484667,
+        "lon": 78.5339642
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670915921,
+      "center": {
+        "lat": 52.212211,
+        "lon": 77.1835493
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670915924,
+      "center": {
+        "lat": 52.2082508,
+        "lon": 77.1861118
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670915925,
+      "center": {
+        "lat": 52.2063706,
+        "lon": 77.1822434
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "500000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670915926,
+      "center": {
+        "lat": 51.956989,
+        "lon": 76.0257967
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672536596,
+      "center": {
+        "lat": 45.0905856,
+        "lon": 64.6793509
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672844433,
+      "center": {
+        "lat": 47.8060215,
+        "lon": 67.6571785
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672846484,
+      "center": {
+        "lat": 47.8204228,
+        "lon": 67.7440775
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672858831,
+      "center": {
+        "lat": 46.4268783,
+        "lon": 65.7004641
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672862878,
+      "center": {
+        "lat": 46.4268309,
+        "lon": 65.7198604
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 687721956,
+      "center": {
+        "lat": 52.2158194,
+        "lon": 76.8122857
+      },
+      "tags": {
+        "addr:housenumber": "36",
+        "addr:street": "СТЕПНАЯ улица",
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 688421190,
+      "center": {
+        "lat": 43.532458,
+        "lon": 68.4998122
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 692765563,
+      "center": {
+        "lat": 43.283175,
+        "lon": 76.6492032
+      },
+      "tags": {
+        "name": "ПС ОРУ Каскелен",
+        "power": "substation",
+        "voltage": "220000;110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 696109757,
+      "center": {
+        "lat": 52.1017557,
+        "lon": 77.108631
+      },
+      "tags": {
+        "building": "yes",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 698701213,
+      "center": {
+        "lat": 50.7069766,
+        "lon": 80.9381233
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699555696,
+      "center": {
+        "lat": 54.1768077,
+        "lon": 76.3861527
+      },
+      "tags": {
+        "addr:housenumber": "93",
+        "addr:street": "Центральная улица",
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 705135900,
+      "center": {
+        "lat": 49.7808558,
+        "lon": 73.124732
+      },
+      "tags": {
+        "building": "yes",
+        "name": "ТП-2050",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2050",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 719623986,
+      "center": {
+        "lat": 47.1640319,
+        "lon": 51.8810091
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 719623987,
+      "center": {
+        "lat": 47.1113291,
+        "lon": 51.9321626
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 731145037,
+      "center": {
+        "lat": 49.9001477,
+        "lon": 82.716448
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 731775243,
+      "center": {
+        "lat": 49.8008543,
+        "lon": 72.870168
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 732219278,
+      "center": {
+        "lat": 50.2388975,
+        "lon": 73.0264783
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 732219282,
+      "center": {
+        "lat": 49.9042281,
+        "lon": 73.228678
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 732219283,
+      "center": {
+        "lat": 49.9144575,
+        "lon": 73.238442
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 732219291,
+      "center": {
+        "lat": 53.2489253,
+        "lon": 63.5473815
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 744352593,
+      "center": {
+        "lat": 44.9878638,
+        "lon": 78.3749289
+      },
+      "tags": {
+        "name": "ПС 220 кВ ЗЩА",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 749470468,
+      "center": {
+        "lat": 43.4264157,
+        "lon": 77.0067875
+      },
+      "tags": {
+        "name": "ОРУ 168А",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 749470469,
+      "center": {
+        "lat": 43.4245587,
+        "lon": 77.0053973
+      },
+      "tags": {
+        "name": "ОРУ",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 749492998,
+      "center": {
+        "lat": 43.2933864,
+        "lon": 76.8021085
+      },
+      "tags": {
+        "name": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 759999017,
+      "center": {
+        "lat": 53.1486692,
+        "lon": 63.5437946
+      },
+      "tags": {
+        "frequency": "50",
+        "name": "ПС 110/35/10 кВ \"Красный Партизан\"",
+        "power": "substation",
+        "voltage": "110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 767617201,
+      "center": {
+        "lat": 47.1336707,
+        "lon": 51.8320842
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 769767066,
+      "center": {
+        "lat": 47.054998,
+        "lon": 51.8835801
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 770556346,
+      "center": {
+        "lat": 47.1545583,
+        "lon": 52.1075964
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 770556351,
+      "center": {
+        "lat": 47.0950889,
+        "lon": 51.9666221
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 771902694,
+      "center": {
+        "lat": 43.2139439,
+        "lon": 76.9289668
+      },
+      "tags": {
+        "addr:housenumber": "128Г",
+        "addr:street": "проспект Аль-Фараби",
+        "building": "service",
+        "building:levels": "1",
+        "location": "indoor",
+        "name": "КазГУ Новая",
+        "power": "substation",
+        "ref": "157А",
+        "source": "https://www.azhk.kz/images/plan_el_setey_35-220_gorod.pdf",
+        "substation": "distribution",
+        "voltage": "110000;10000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 773655625,
+      "center": {
+        "lat": 47.1196279,
+        "lon": 51.9692878
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС № 88 Локомативная",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 808874667,
+      "center": {
+        "lat": 49.4336046,
+        "lon": 46.8350843
+      },
+      "tags": {
+        "name": "Джаныбек",
+        "operator": "ТОО Западно-Казахстанская РЭК",
+        "power": "substation",
+        "substation": "yes",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 810141510,
+      "center": {
+        "lat": 52.1647916,
+        "lon": 61.2696319
+      },
+      "tags": {
+        "name": "Жетикара",
+        "operator": "Сарбайские МЭС АО",
+        "power": "substation",
+        "voltage": "500000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 814943586,
+      "center": {
+        "lat": 46.8320513,
+        "lon": 78.2331196
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433215,
+      "center": {
+        "lat": 52.1237235,
+        "lon": 76.8810414
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433216,
+      "center": {
+        "lat": 52.1201485,
+        "lon": 76.8820661
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433217,
+      "center": {
+        "lat": 52.1161431,
+        "lon": 76.8814311
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433219,
+      "center": {
+        "lat": 44.8699354,
+        "lon": 78.7952891
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433220,
+      "center": {
+        "lat": 50.2622938,
+        "lon": 83.3260296
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 815433223,
+      "center": {
+        "lat": 43.3348414,
+        "lon": 74.9656874
+      },
+      "tags": {
+        "name": "ВЭС Кордай",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 816514483,
+      "center": {
+        "lat": 43.3805551,
+        "lon": 77.0066094
+      },
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Казангал (Альмерек)",
+        "building": "yes",
+        "name": "ТП-75",
+        "operator": "АЭТ",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 837467798,
+      "center": {
+        "lat": 45.2072515,
+        "lon": 73.9655912
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 839807510,
+      "center": {
+        "lat": 49.9535713,
+        "lon": 60.1036169
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 843208203,
+      "center": {
+        "lat": 51.6891119,
+        "lon": 74.6140552
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 857269941,
+      "center": {
+        "lat": 54.8826117,
+        "lon": 69.1211752
+      },
+      "tags": {
+        "building": "industrial",
+        "building:levels": "1",
+        "height": "5",
+        "name": "Трансформаторная подстания",
+        "operator": "Изолит, ТОО",
+        "power": "substation",
+        "rating": "2000 kVA",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858735201,
+      "center": {
+        "lat": 51.2160412,
+        "lon": 71.4159523
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "name": "110кВ ЦГПП",
+        "name:en": "110kV CGPP",
+        "operator": "KEGOC",
+        "operator:en": "Kazakhstan Electricity Grid Operating Company",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858735202,
+      "center": {
+        "lat": 51.2150769,
+        "lon": 71.4178332
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "name": "220кВ ЦГПП",
+        "name:en": "220kV CGPP",
+        "operator": "KEGOC",
+        "operator:en": "Kazakhstan Electricity Grid Operating Company",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858735203,
+      "center": {
+        "lat": 51.2121629,
+        "lon": 71.4308549
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "name": "110kV ТЭЦ-3 Астаны",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858735212,
+      "center": {
+        "lat": 51.1905347,
+        "lon": 71.5112457
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858988773,
+      "center": {
+        "lat": 51.8524179,
+        "lon": 75.594884
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858988776,
+      "center": {
+        "lat": 51.6710506,
+        "lon": 75.4855652
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 858996445,
+      "center": {
+        "lat": 45.2681271,
+        "lon": 77.9879878
+      },
+      "tags": {
+        "name": "ПС 110/10 кВ РМЗ",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863661632,
+      "center": {
+        "lat": 51.7810556,
+        "lon": 75.0490679
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863913618,
+      "center": {
+        "lat": 49.6601658,
+        "lon": 83.3500032
+      },
+      "tags": {
+        "official_short_type": "ЗРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863913623,
+      "center": {
+        "lat": 41.251092,
+        "lon": 67.9654681
+      },
+      "tags": {
+        "official_short_type": "КРУЭ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863913630,
+      "center": {
+        "lat": 44.8485089,
+        "lon": 78.8273013
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863913633,
+      "center": {
+        "lat": 45.6928456,
+        "lon": 80.3061929
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 863913667,
+      "center": {
+        "lat": 47.0818143,
+        "lon": 51.9448247
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 865160192,
+      "center": {
+        "lat": 42.8553044,
+        "lon": 71.0952185
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 865160193,
+      "center": {
+        "lat": 48.2905712,
+        "lon": 72.9015908
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 865160200,
+      "center": {
+        "lat": 46.6405604,
+        "lon": 74.3186666
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 885025983,
+      "center": {
+        "lat": 50.6273406,
+        "lon": 56.8027068
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 887792162,
+      "center": {
+        "lat": 54.0492055,
+        "lon": 65.3271076
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 907145766,
+      "center": {
+        "lat": 54.8817841,
+        "lon": 68.8057222
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 918254202,
+      "center": {
+        "lat": 42.9484719,
+        "lon": 71.1081234
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 918254203,
+      "center": {
+        "lat": 42.9366604,
+        "lon": 71.2689863
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919092474,
+      "center": {
+        "lat": 43.1617644,
+        "lon": 70.4652598
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919094080,
+      "center": {
+        "lat": 43.1462259,
+        "lon": 70.4796283
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919106828,
+      "center": {
+        "lat": 43.1953763,
+        "lon": 70.5292518
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919113321,
+      "center": {
+        "lat": 43.4836523,
+        "lon": 73.6134525
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919121606,
+      "center": {
+        "lat": 45.200869,
+        "lon": 73.9428899
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 919675545,
+      "center": {
+        "lat": 45.002611,
+        "lon": 77.8970214
+      },
+      "tags": {
+        "name": "ПС 500 кВ Талдыкорган",
+        "operator": "АО KEGOC",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 920058919,
+      "center": {
+        "lat": 46.9319977,
+        "lon": 79.6348384
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 920732931,
+      "center": {
+        "lat": 50.3004364,
+        "lon": 80.0459332
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "ref": "17",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 923310497,
+      "center": {
+        "lat": 52.0676426,
+        "lon": 76.8755838
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 929621056,
+      "center": {
+        "lat": 52.3302182,
+        "lon": 75.0798961
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 931003641,
+      "center": {
+        "lat": 52.4729256,
+        "lon": 76.6414742
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 931086439,
+      "center": {
+        "lat": 52.4114101,
+        "lon": 64.0594726
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 932952013,
+      "center": {
+        "lat": 47.3463116,
+        "lon": 52.2773797
+      },
+      "tags": {
+        "barrier": "fence",
+        "name:ru": "ПС 220/110/10кВ ГТЭС \"СЭЗ НИНТ\"",
+        "power": "substation",
+        "substation": "yes",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 933066928,
+      "center": {
+        "lat": 47.1711632,
+        "lon": 50.7981294
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 934709060,
+      "center": {
+        "lat": 46.4854122,
+        "lon": 65.5696067
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 971051810,
+      "center": {
+        "lat": 47.0134247,
+        "lon": 53.1783886
+      },
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 975769020,
+      "center": {
+        "lat": 47.5091199,
+        "lon": 52.9664365
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 980163455,
+      "center": {
+        "lat": 46.5321431,
+        "lon": 54.2742796
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 982081292,
+      "center": {
+        "lat": 54.8979522,
+        "lon": 70.836529
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 982100511,
+      "center": {
+        "lat": 46.9530842,
+        "lon": 53.9599476
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Камысколь",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 996055498,
+      "center": {
+        "lat": 47.3540925,
+        "lon": 51.2115482
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Новобогат",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 997455253,
+      "center": {
+        "lat": 47.2053969,
+        "lon": 50.9722714
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 998672027,
+      "center": {
+        "lat": 53.2215223,
+        "lon": 63.5805048
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1001572895,
+      "center": {
+        "lat": 48.133085,
+        "lon": 47.6589441
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1001747089,
+      "center": {
+        "lat": 50.0235765,
+        "lon": 82.7973595
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1010862327,
+      "center": {
+        "lat": 47.8663708,
+        "lon": 67.38993
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1015373045,
+      "center": {
+        "lat": 49.5396614,
+        "lon": 83.0057873
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1019818092,
+      "center": {
+        "lat": 51.6206749,
+        "lon": 75.4733248
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1019818095,
+      "center": {
+        "lat": 51.2464291,
+        "lon": 75.7230754
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212300,
+      "center": {
+        "lat": 46.4198577,
+        "lon": 65.7099473
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212302,
+      "center": {
+        "lat": 46.117066,
+        "lon": 65.3938953
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212303,
+      "center": {
+        "lat": 45.9527199,
+        "lon": 65.7304515
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212309,
+      "center": {
+        "lat": 45.950783,
+        "lon": 65.6934356
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212312,
+      "center": {
+        "lat": 43.9993378,
+        "lon": 77.1070919
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1021212317,
+      "center": {
+        "lat": 43.9657218,
+        "lon": 77.123723
+      },
+      "tags": {
+        "name": "ПС СЭС",
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1049142360,
+      "center": {
+        "lat": 50.2324723,
+        "lon": 58.4318726
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1049142393,
+      "center": {
+        "lat": 50.3324377,
+        "lon": 58.4988452
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1049142394,
+      "center": {
+        "lat": 50.3326613,
+        "lon": 58.4994261
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000;fixme"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1052677758,
+      "center": {
+        "lat": 46.889199,
+        "lon": 74.9096621
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1054468716,
+      "center": {
+        "lat": 50.504399,
+        "lon": 58.2516702
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1066613846,
+      "center": {
+        "lat": 49.3157063,
+        "lon": 81.565681
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "Эл. Подстанция",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1088055059,
+      "center": {
+        "lat": 45.2624909,
+        "lon": 77.9982645
+      },
+      "tags": {
+        "name": "ПС 110/35/10 кВ Уштобе",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1089777131,
+      "center": {
+        "lat": 47.319767,
+        "lon": 52.6444868
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098567154,
+      "center": {
+        "lat": 54.8998683,
+        "lon": 69.2034229
+      },
+      "tags": {
+        "name": "Заводская",
+        "power": "substation",
+        "voltage": "35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098569367,
+      "center": {
+        "lat": 54.8770679,
+        "lon": 69.1681202
+      },
+      "tags": {
+        "name": "ПС 110 кВ №4",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098570841,
+      "center": {
+        "lat": 54.8538759,
+        "lon": 69.1306985
+      },
+      "tags": {
+        "name": "ПС 110 кВ №10",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098571175,
+      "center": {
+        "lat": 54.8615464,
+        "lon": 69.121525
+      },
+      "tags": {
+        "name": "ПС 110 кВ №6",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098571541,
+      "center": {
+        "lat": 54.8575531,
+        "lon": 69.1265542
+      },
+      "tags": {
+        "name": "ПС 110 кВ №2",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1098572951,
+      "center": {
+        "lat": 54.8552746,
+        "lon": 69.1900771
+      },
+      "tags": {
+        "name": "Тяговая (город)",
+        "power": "substation",
+        "voltage": "35"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103270806,
+      "center": {
+        "lat": 43.4087908,
+        "lon": 76.8776244
+      },
+      "tags": {
+        "name": "ПС 92А Комсомол",
+        "power": "substation",
+        "voltage": "35_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103271724,
+      "center": {
+        "lat": 43.3237253,
+        "lon": 76.8138905
+      },
+      "tags": {
+        "barrier": "fence",
+        "location": "indoor",
+        "name": "БАК",
+        "power": "substation",
+        "ref": "12",
+        "substation": "distribution",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103273661,
+      "center": {
+        "lat": 43.2439214,
+        "lon": 76.6297
+      },
+      "tags": {
+        "name": "ПС ОРУ Каскелен",
+        "power": "substation",
+        "start_date": "2014",
+        "voltage": "220_110_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103354172,
+      "center": {
+        "lat": 43.3242055,
+        "lon": 76.9237521
+      },
+      "tags": {
+        "name": "ПС 128А Комсомольская",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103355797,
+      "center": {
+        "lat": 43.3328356,
+        "lon": 76.9756705
+      },
+      "tags": {
+        "name": "ПС 56А",
+        "power": "substation",
+        "voltage": "110_10_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103802792,
+      "center": {
+        "lat": 43.3234772,
+        "lon": 77.0480453
+      },
+      "tags": {
+        "name": "ПС 166А Бесагаш",
+        "power": "substation",
+        "voltage": "220_110_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103804521,
+      "center": {
+        "lat": 43.2926255,
+        "lon": 76.9618683
+      },
+      "tags": {
+        "name": "ПС 15 А Малая станица",
+        "power": "substation",
+        "voltage": "110_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103804866,
+      "center": {
+        "lat": 43.2929441,
+        "lon": 76.9456469
+      },
+      "tags": {
+        "name": "Топливная",
+        "power": "substation",
+        "ref": "130А",
+        "source": "https://www.azhk.kz/images/plan_el_setey_35-220_gorod.pdf",
+        "substation": "distribution",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103806229,
+      "center": {
+        "lat": 43.2656176,
+        "lon": 76.9211593
+      },
+      "tags": {
+        "name": "ПС 2А Кирова",
+        "power": "substation",
+        "voltage": "35_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103811028,
+      "center": {
+        "lat": 43.2652848,
+        "lon": 76.9668884
+      },
+      "tags": {
+        "name": "ПС  132 А Саябай",
+        "power": "substation",
+        "voltage": "110_10_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103811713,
+      "center": {
+        "lat": 43.2614862,
+        "lon": 76.9468782
+      },
+      "tags": {
+        "building": "service",
+        "name": "ПС 163 А  Отрар",
+        "power": "substation",
+        "roof:shape": "skillion",
+        "substation": "тяговая",
+        "voltage": "110_10_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103830374,
+      "center": {
+        "lat": 43.2169718,
+        "lon": 76.9778668
+      },
+      "tags": {
+        "name": "Кок Тюбе",
+        "power": "substation",
+        "ref": "101А",
+        "substation": "distribution",
+        "voltage": "110000;10000;6000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103833382,
+      "center": {
+        "lat": 43.1933063,
+        "lon": 76.9892385
+      },
+      "tags": {
+        "name": "ПС 150 А Алмалы",
+        "power": "substation",
+        "start_date": "2007 12 09",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103834515,
+      "center": {
+        "lat": 43.1618049,
+        "lon": 77.0551937
+      },
+      "tags": {
+        "name": "Медеу",
+        "power": "substation",
+        "ref": "154А",
+        "start_date": "2010 10",
+        "substation": "distribution",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103848560,
+      "center": {
+        "lat": 43.2292598,
+        "lon": 76.8787196
+      },
+      "tags": {
+        "name": "ПС 102А  АДК",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103849719,
+      "center": {
+        "lat": 43.2386484,
+        "lon": 76.9092721
+      },
+      "tags": {
+        "name": "ПС4А Советская",
+        "power": "substation",
+        "voltage": "35_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103853211,
+      "center": {
+        "lat": 43.2604463,
+        "lon": 76.8957439
+      },
+      "tags": {
+        "name": "ПС 37А Поршень",
+        "power": "substation",
+        "voltage": "110_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103854694,
+      "center": {
+        "lat": 43.2572455,
+        "lon": 76.9257577
+      },
+      "tags": {
+        "name": "ПС 17 А Космонавтов",
+        "power": "substation",
+        "voltage": "35_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103862345,
+      "center": {
+        "lat": 43.2437447,
+        "lon": 76.8467191
+      },
+      "tags": {
+        "building": "yes",
+        "name": "ПС",
+        "power": "substation",
+        "voltage": "110_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103863902,
+      "center": {
+        "lat": 43.2430209,
+        "lon": 76.8306937
+      },
+      "tags": {
+        "name": "ПС 118 А Новозападная",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103868102,
+      "center": {
+        "lat": 43.2694713,
+        "lon": 76.8519462
+      },
+      "tags": {
+        "name": "ПС 47 А Пригородная",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103868703,
+      "center": {
+        "lat": 43.2714213,
+        "lon": 76.8639318
+      },
+      "tags": {
+        "name": "ПС 136 А ГШО",
+        "power": "substation",
+        "voltage": "110000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103903271,
+      "center": {
+        "lat": 43.3044467,
+        "lon": 77.3439168
+      },
+      "tags": {
+        "name": "ПС",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103905577,
+      "center": {
+        "lat": 43.5837313,
+        "lon": 78.2649696
+      },
+      "tags": {
+        "name": "ПС Чилик",
+        "power": "substation",
+        "voltage": "220000;110000;35000;10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103911808,
+      "center": {
+        "lat": 43.5299871,
+        "lon": 75.8006216
+      },
+      "tags": {
+        "name": "ПС",
+        "power": "substation",
+        "voltage": "110_35_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103925967,
+      "center": {
+        "lat": 43.6085963,
+        "lon": 76.3085325
+      },
+      "tags": {
+        "barrier": "fence",
+        "name": "ПС Казыбек",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103927442,
+      "center": {
+        "lat": 43.8629053,
+        "lon": 77.054375
+      },
+      "tags": {
+        "int_name": "PS 62A Qapşağay q",
+        "name": "PS 62A Қапшағай қ",
+        "name:kk": "PS 62A Қапшағай қ",
+        "name:ru": "ПС 62А Капчагай",
+        "power": "substation",
+        "voltage": "220_110_10"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103927721,
+      "center": {
+        "lat": 43.8892853,
+        "lon": 77.0816099
+      },
+      "tags": {
+        "description": "сюда идёт выдача мощности от СЭС \"Капчагай\"",
+        "name": "ПС 57 А",
+        "power": "substation",
+        "voltage": "110_10_6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1104104408,
+      "center": {
+        "lat": 47.9743737,
+        "lon": 74.0344968
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1105524154,
+      "center": {
+        "lat": 47.7833265,
+        "lon": 67.7042489
+      },
+      "tags": {
+        "name": "ЦРП-9",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1106658165,
+      "center": {
+        "lat": 48.7432675,
+        "lon": 82.3986212
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1111796331,
+      "center": {
+        "lat": 49.0346515,
+        "lon": 68.6598242
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1111901674,
+      "center": {
+        "lat": 50.5612947,
+        "lon": 66.6447402
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1111903047,
+      "center": {
+        "lat": 50.4394135,
+        "lon": 65.6278354
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1115547567,
+      "center": {
+        "lat": 52.5500199,
+        "lon": 62.4990075
+      },
+      "tags": {
+        "operator": "ПХО",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1134337369,
+      "center": {
+        "lat": 43.4690593,
+        "lon": 76.7993687
+      },
+      "tags": {
+        "name": "ПС 100",
+        "power": "substation",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1137133109,
+      "center": {
+        "lat": 43.2926493,
+        "lon": 77.0270539
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1137939570,
+      "center": {
+        "lat": 47.1148352,
+        "lon": 51.9527092
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "6000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1149916312,
+      "center": {
+        "lat": 48.1855118,
+        "lon": 67.8571175
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1153087822,
+      "center": {
+        "lat": 40.7949207,
+        "lon": 68.3186384
+      },
+      "tags": {
+        "addr:city": "Жетысай",
+        "addr:postcode": "160500",
+        "addr:street": "Улица Яссауи",
+        "name": "ЖЕТЫСАЙСКИЙ ПОДСТАНЦИЯ",
+        "power": "substation",
+        "substation": "энергопоток",
+        "voltage": "25000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1153872342,
+      "center": {
+        "lat": 43.282294,
+        "lon": 76.8495742
+      },
+      "tags": {
+        "name": "ПС-6",
+        "operator": "АЛС",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "220\\110\\380"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1154659149,
+      "center": {
+        "lat": 43.2179563,
+        "lon": 76.8894574
+      },
+      "tags": {
+        "building": "yes",
+        "name": "ТП 5761",
+        "operator": "АЛС",
+        "power": "substation",
+        "substation": "minor_distribution",
+        "voltage": "220\\_110_\\36\\380"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1168184854,
+      "center": {
+        "lat": 47.2668396,
+        "lon": 52.2460723
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1175515420,
+      "center": {
+        "lat": 43.368066,
+        "lon": 76.2791438
+      },
+      "tags": {
+        "power": "substation",
+        "ref": "ПС -34",
+        "substation": "minor_distribution",
+        "voltage": "220_110"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1189212561,
+      "center": {
+        "lat": 40.7637689,
+        "lon": 68.3324188
+      },
+      "tags": {
+        "addr:city": "Жетысай",
+        "addr:postcode": "160500",
+        "addr:street": "ул Косманавтов",
+        "building": "yes",
+        "name": "Трансформатор",
+        "power": "substation",
+        "voltage": "15000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1190111541,
+      "center": {
+        "lat": 45.2728827,
+        "lon": 77.8908586
+      },
+      "tags": {
+        "name": "ПС 110/10 кВ Первомайская",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "ref": "115т",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1190116923,
+      "center": {
+        "lat": 46.2097332,
+        "lon": 77.2941427
+      },
+      "tags": {
+        "name": "ПС 110/10 кВ Байчегир",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "ref": "ПС-8т",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1190129118,
+      "center": {
+        "lat": 45.4326569,
+        "lon": 78.4165512
+      },
+      "tags": {
+        "name": "ПС Алажиде",
+        "operator": "АО ТАТЭК",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1191656131,
+      "center": {
+        "lat": 45.0896303,
+        "lon": 77.9194636
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1194692814,
+      "center": {
+        "lat": 43.5386199,
+        "lon": 75.238495
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1211322181,
+      "center": {
+        "lat": 52.5504695,
+        "lon": 62.4963778
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1212493826,
+      "center": {
+        "lat": 40.9499832,
+        "lon": 68.1727632
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Электрическая подстанция",
+        "power": "substation",
+        "voltage": "15000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1227977337,
+      "center": {
+        "lat": 48.7671052,
+        "lon": 58.0678149
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1236008008,
+      "center": {
+        "lat": 51.0062904,
+        "lon": 51.1849464
+      },
+      "tags": {
+        "landuse": "industrial",
+        "name": "Щаповская Электростанция",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1240772901,
+      "center": {
+        "lat": 46.4957602,
+        "lon": 65.628093
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1240775684,
+      "center": {
+        "lat": 46.4702759,
+        "lon": 65.5870915
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1241181426,
+      "center": {
+        "lat": 46.2234469,
+        "lon": 65.4633544
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1245780377,
+      "center": {
+        "lat": 43.5726812,
+        "lon": 73.704286
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1246005738,
+      "center": {
+        "lat": 46.8329784,
+        "lon": 74.9446636
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1246005870,
+      "center": {
+        "lat": 46.8404104,
+        "lon": 74.9466786
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1246014241,
+      "center": {
+        "lat": 46.8595095,
+        "lon": 73.5019846
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1248228605,
+      "center": {
+        "lat": 49.8058602,
+        "lon": 72.9697139
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1249403159,
+      "center": {
+        "lat": 41.1499857,
+        "lon": 68.7322617
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1251062747,
+      "center": {
+        "lat": 51.520229,
+        "lon": 74.3646902
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1252224236,
+      "center": {
+        "lat": 40.7531078,
+        "lon": 68.3112847
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "25000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1254172210,
+      "center": {
+        "lat": 43.6183094,
+        "lon": 76.9637843
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1264089686,
+      "center": {
+        "lat": 48.3874388,
+        "lon": 57.3584093
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1265203205,
+      "center": {
+        "lat": 46.2345868,
+        "lon": 78.9516666
+      },
+      "tags": {
+        "power": "substation",
+        "ref": "1234567",
+        "substation": "minor_distribution",
+        "voltage": "22000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1283890802,
+      "center": {
+        "lat": 51.2170073,
+        "lon": 71.4193633
+      },
+      "tags": {
+        "frequency": "50",
+        "location": "outdoor",
+        "name": "500кВ ЦГПП",
+        "name:en": "500kV CGPP",
+        "operator": "KEGOC",
+        "operator:en": "Kazakhstan Electricity Grid Operating Company",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1284103286,
+      "center": {
+        "lat": 51.1819693,
+        "lon": 71.4368109
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1284103287,
+      "center": {
+        "lat": 51.1937893,
+        "lon": 71.4792341
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1284103291,
+      "center": {
+        "lat": 51.1600891,
+        "lon": 71.5077782
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1284613092,
+      "center": {
+        "lat": 51.8803795,
+        "lon": 75.3639338
+      },
+      "tags": {
+        "official_short_type": "ОРУ",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1284613096,
+      "center": {
+        "lat": 51.6967023,
+        "lon": 75.3299717
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1308617384,
+      "center": {
+        "lat": 49.594262,
+        "lon": 75.0667675
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1308632892,
+      "center": {
+        "lat": 48.5464152,
+        "lon": 57.222349
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1308857912,
+      "center": {
+        "lat": 49.9604116,
+        "lon": 74.0453893
+      },
+      "tags": {
+        "landuse": "industrial",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1309905465,
+      "center": {
+        "lat": 53.3006814,
+        "lon": 74.6978714
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311585139,
+      "center": {
+        "lat": 49.7741191,
+        "lon": 48.687444
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311623355,
+      "center": {
+        "lat": 48.1790347,
+        "lon": 48.6118988
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311629284,
+      "center": {
+        "lat": 49.231272,
+        "lon": 50.3210124
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311731183,
+      "center": {
+        "lat": 48.3503417,
+        "lon": 47.2150325
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1317900965,
+      "center": {
+        "lat": 49.6812094,
+        "lon": 49.4684799
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328340152,
+      "center": {
+        "lat": 49.7811794,
+        "lon": 73.1260637
+      },
+      "tags": {
+        "name": "ТП-2054",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2054",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328340904,
+      "center": {
+        "lat": 49.7800433,
+        "lon": 73.1234702
+      },
+      "tags": {
+        "name": "ТП-2051",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2051",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328340905,
+      "center": {
+        "lat": 49.7792314,
+        "lon": 73.1223052
+      },
+      "tags": {
+        "name": "ТП-2052",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2052",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328342500,
+      "center": {
+        "lat": 49.7835065,
+        "lon": 73.1245222
+      },
+      "tags": {
+        "name": "ТП-2053",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2053",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328342501,
+      "center": {
+        "lat": 49.7836734,
+        "lon": 73.1258241
+      },
+      "tags": {
+        "name": "ТП-2216",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2216",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328354013,
+      "center": {
+        "lat": 49.7866145,
+        "lon": 73.1344971
+      },
+      "tags": {
+        "name": "ТП-2091\\ЦРП-23)",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2091",
+        "substation": "transmission",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328355570,
+      "center": {
+        "lat": 49.7858072,
+        "lon": 73.1380524
+      },
+      "tags": {
+        "name": "ТП-10/0,4",
+        "operator": "ТОО \"Городское коммунальное хозяйство города Караганды",
+        "power": "substation",
+        "ref": "10",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328355571,
+      "center": {
+        "lat": 49.7850606,
+        "lon": 73.1391785
+      },
+      "tags": {
+        "name": "ТП-10/0,4",
+        "operator": "ТОО \"Городское коммунальное хозяйство города Караганды \"",
+        "power": "substation",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362043,
+      "center": {
+        "lat": 49.7951781,
+        "lon": 73.1536414
+      },
+      "tags": {
+        "name": "КТП-2218",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2218",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362044,
+      "center": {
+        "lat": 49.7953624,
+        "lon": 73.1533584
+      },
+      "tags": {
+        "name": "КТП-2217",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2217",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362045,
+      "center": {
+        "lat": 49.7949262,
+        "lon": 73.1517276
+      },
+      "tags": {
+        "name": "КТП-2309",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2309",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362046,
+      "center": {
+        "lat": 49.7947176,
+        "lon": 73.1514179
+      },
+      "tags": {
+        "name": "КТП-2308",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2308",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362047,
+      "center": {
+        "lat": 49.7937113,
+        "lon": 73.1528807
+      },
+      "tags": {
+        "name": "КТП-2311",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2311",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328362048,
+      "center": {
+        "lat": 49.7935748,
+        "lon": 73.1526669
+      },
+      "tags": {
+        "name": "КТП-2310",
+        "operator": "ГУ \"Отдел строительства города Караганды\"",
+        "power": "substation",
+        "ref": "2310",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328374571,
+      "center": {
+        "lat": 49.7714166,
+        "lon": 73.1292938
+      },
+      "tags": {
+        "name": "ТП-2004",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2004",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328407664,
+      "center": {
+        "lat": 49.7768158,
+        "lon": 73.1373309
+      },
+      "tags": {
+        "name": "ТП-2016",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2016",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328408455,
+      "center": {
+        "lat": 49.7771537,
+        "lon": 73.1402374
+      },
+      "tags": {
+        "name": "ТП-2015",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2015",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328411303,
+      "center": {
+        "lat": 49.7773996,
+        "lon": 73.1427123
+      },
+      "tags": {
+        "name": "ТП-2013",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2013",
+        "substation": "distribution",
+        "voltage": "400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1328411307,
+      "center": {
+        "lat": 49.7728598,
+        "lon": 73.1435461
+      },
+      "tags": {
+        "name": "ТП-2022",
+        "operator": "ТОО \"Қарағанды Жарық\"",
+        "power": "substation",
+        "ref": "2022",
+        "substation": "transmission",
+        "voltage": "10000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1347766951,
+      "center": {
+        "lat": 46.95059,
+        "lon": 79.9536748
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1347766952,
+      "center": {
+        "lat": 46.9500689,
+        "lon": 79.9344588
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1354422112,
+      "center": {
+        "lat": 50.4556162,
+        "lon": 62.8000054
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1354422117,
+      "center": {
+        "lat": 50.6559335,
+        "lon": 62.663085
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1361938033,
+      "center": {
+        "lat": 50.5337129,
+        "lon": 66.2343435
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1367650964,
+      "center": {
+        "lat": 42.1612339,
+        "lon": 69.7620983
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "500000;220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1376427653,
+      "center": {
+        "lat": 48.62522,
+        "lon": 73.2764446
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377280589,
+      "center": {
+        "lat": 46.7320672,
+        "lon": 49.723244
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377286989,
+      "center": {
+        "lat": 53.2730995,
+        "lon": 63.5773257
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377296631,
+      "center": {
+        "lat": 46.9250495,
+        "lon": 79.6292919
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377296633,
+      "center": {
+        "lat": 46.9387872,
+        "lon": 79.6362012
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377302246,
+      "center": {
+        "lat": 42.8785056,
+        "lon": 72.6791257
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377302507,
+      "center": {
+        "lat": 42.8592591,
+        "lon": 73.2117279
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377302555,
+      "center": {
+        "lat": 42.9315964,
+        "lon": 71.2695041
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377302828,
+      "center": {
+        "lat": 42.8616743,
+        "lon": 71.0957332
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377308475,
+      "center": {
+        "lat": 42.2760933,
+        "lon": 69.7184873
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377308477,
+      "center": {
+        "lat": 42.2742416,
+        "lon": 69.7085081
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377308483,
+      "center": {
+        "lat": 42.2802766,
+        "lon": 69.7251311
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "transition",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377309118,
+      "center": {
+        "lat": 42.2476232,
+        "lon": 69.6655023
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377309201,
+      "center": {
+        "lat": 42.5584712,
+        "lon": 69.9922376
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377311385,
+      "center": {
+        "lat": 42.0766958,
+        "lon": 68.9649282
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377311510,
+      "center": {
+        "lat": 42.3925782,
+        "lon": 68.8140044
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377314266,
+      "center": {
+        "lat": 44.6798887,
+        "lon": 67.4424015
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "switching",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377314269,
+      "center": {
+        "lat": 44.533366,
+        "lon": 67.3762093
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377314271,
+      "center": {
+        "lat": 44.563195,
+        "lon": 67.3758737
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "switching",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377315747,
+      "center": {
+        "lat": 44.8668337,
+        "lon": 65.4577658
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377315876,
+      "center": {
+        "lat": 45.1010127,
+        "lon": 64.6866751
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377323690,
+      "center": {
+        "lat": 50.2953916,
+        "lon": 58.4179652
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377325782,
+      "center": {
+        "lat": 46.1788835,
+        "lon": 53.4174897
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377328083,
+      "center": {
+        "lat": 44.3543883,
+        "lon": 77.9512113
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377329702,
+      "center": {
+        "lat": 46.9449563,
+        "lon": 75.0048483
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377332419,
+      "center": {
+        "lat": 47.3469405,
+        "lon": 52.2765769
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377411398,
+      "center": {
+        "lat": 53.2762158,
+        "lon": 63.8095144
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377411400,
+      "center": {
+        "lat": 53.2635272,
+        "lon": 63.7511009
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000;110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377415539,
+      "center": {
+        "lat": 47.5693361,
+        "lon": 53.0847088
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377424601,
+      "center": {
+        "lat": 50.3925147,
+        "lon": 57.0894312
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377425823,
+      "center": {
+        "lat": 48.2576308,
+        "lon": 70.2158708
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377427008,
+      "center": {
+        "lat": 48.4501564,
+        "lon": 73.198436
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377429954,
+      "center": {
+        "lat": 51.2571854,
+        "lon": 72.1089537
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377452686,
+      "center": {
+        "lat": 50.353226,
+        "lon": 73.3105406
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377452687,
+      "center": {
+        "lat": 50.4125799,
+        "lon": 73.4152183
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377452698,
+      "center": {
+        "lat": 50.3961085,
+        "lon": 73.3400776
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377452700,
+      "center": {
+        "lat": 50.4030292,
+        "lon": 73.3322711
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377452702,
+      "center": {
+        "lat": 50.5114243,
+        "lon": 73.3342351
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377453941,
+      "center": {
+        "lat": 50.947363,
+        "lon": 73.9816172
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377454666,
+      "center": {
+        "lat": 51.2168173,
+        "lon": 74.0538095
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377467412,
+      "center": {
+        "lat": 43.7467096,
+        "lon": 69.2217069
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377470754,
+      "center": {
+        "lat": 43.9547064,
+        "lon": 68.8289327
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377476441,
+      "center": {
+        "lat": 47.3486236,
+        "lon": 59.2038083
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377477625,
+      "center": {
+        "lat": 46.8802012,
+        "lon": 58.7106857
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377479578,
+      "center": {
+        "lat": 46.506781,
+        "lon": 57.9618976
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377485826,
+      "center": {
+        "lat": 45.455443,
+        "lon": 56.1048181
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377485829,
+      "center": {
+        "lat": 46.0272265,
+        "lon": 57.137824
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377492711,
+      "center": {
+        "lat": 48.5697318,
+        "lon": 58.4627123
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377496722,
+      "center": {
+        "lat": 50.1097812,
+        "lon": 76.1589628
+      },
+      "tags": {
+        "name:en": "Koktaszhal",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377497997,
+      "center": {
+        "lat": 51.700104,
+        "lon": 75.3589207
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377591843,
+      "center": {
+        "lat": 45.8622691,
+        "lon": 68.9625254
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377594786,
+      "center": {
+        "lat": 45.286828,
+        "lon": 67.5539476
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377766743,
+      "center": {
+        "lat": 49.6979679,
+        "lon": 72.8117448
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377771678,
+      "center": {
+        "lat": 49.4031322,
+        "lon": 75.488759
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377800738,
+      "center": {
+        "lat": 43.6473412,
+        "lon": 51.1515519
+      },
+      "tags": {
+        "building": "service",
+        "building:levels": "1",
+        "official_short_type": "ТП",
+        "power": "substation",
+        "ref": "902",
+        "substation": "minor_distribution",
+        "voltage": "10000;400"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377831285,
+      "center": {
+        "lat": 43.4708823,
+        "lon": 76.7224565
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377854133,
+      "center": {
+        "lat": 43.6558432,
+        "lon": 78.7047458
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377854134,
+      "center": {
+        "lat": 43.700677,
+        "lon": 78.723835
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377865932,
+      "center": {
+        "lat": 54.864078,
+        "lon": 69.6987851
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377869537,
+      "center": {
+        "lat": 54.8959766,
+        "lon": 70.6481288
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377869544,
+      "center": {
+        "lat": 54.9077245,
+        "lon": 70.4630832
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377869546,
+      "center": {
+        "lat": 54.8860351,
+        "lon": 70.1154073
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377876628,
+      "center": {
+        "lat": 52.6264304,
+        "lon": 67.5899881
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1377892840,
+      "center": {
+        "lat": 50.742728,
+        "lon": 66.621079
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378124376,
+      "center": {
+        "lat": 52.478455,
+        "lon": 78.1370367
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378127970,
+      "center": {
+        "lat": 52.249561,
+        "lon": 78.3267474
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378178367,
+      "center": {
+        "lat": 48.3425165,
+        "lon": 57.418218
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378178369,
+      "center": {
+        "lat": 48.5840377,
+        "lon": 57.1162382
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378179320,
+      "center": {
+        "lat": 48.4789758,
+        "lon": 57.664868
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378183973,
+      "center": {
+        "lat": 48.5609463,
+        "lon": 57.1318567
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378187706,
+      "center": {
+        "lat": 48.3871406,
+        "lon": 57.4347365
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378365314,
+      "center": {
+        "lat": 49.4996055,
+        "lon": 54.9052222
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378373462,
+      "center": {
+        "lat": 50.2931018,
+        "lon": 57.0670109
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378374990,
+      "center": {
+        "lat": 49.6880736,
+        "lon": 53.5280385
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378415458,
+      "center": {
+        "lat": 54.2452138,
+        "lon": 76.598753
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378415466,
+      "center": {
+        "lat": 54.0099955,
+        "lon": 75.9377702
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378415822,
+      "center": {
+        "lat": 53.8099618,
+        "lon": 75.4864928
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378417570,
+      "center": {
+        "lat": 53.7838584,
+        "lon": 76.3443361
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378418440,
+      "center": {
+        "lat": 53.6091009,
+        "lon": 75.9185126
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378419537,
+      "center": {
+        "lat": 52.6707873,
+        "lon": 77.5417118
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378420617,
+      "center": {
+        "lat": 52.901378,
+        "lon": 77.8341532
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378863533,
+      "center": {
+        "lat": 53.7479832,
+        "lon": 74.9471915
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378864209,
+      "center": {
+        "lat": 53.5421774,
+        "lon": 75.3317646
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378868507,
+      "center": {
+        "lat": 53.3107182,
+        "lon": 75.4549
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378894220,
+      "center": {
+        "lat": 50.4554288,
+        "lon": 54.1184425
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378897569,
+      "center": {
+        "lat": 50.8046732,
+        "lon": 54.1529907
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378899232,
+      "center": {
+        "lat": 50.8154241,
+        "lon": 52.9639995
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1378899709,
+      "center": {
+        "lat": 51.1818041,
+        "lon": 53.0432689
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1380328697,
+      "center": {
+        "lat": 53.0028491,
+        "lon": 76.0052231
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1380331744,
+      "center": {
+        "lat": 52.6621792,
+        "lon": 76.4817886
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1380456423,
+      "center": {
+        "lat": 52.0097887,
+        "lon": 76.1381655
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1380619266,
+      "center": {
+        "lat": 53.1169539,
+        "lon": 74.1798136
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1380621395,
+      "center": {
+        "lat": 52.7667422,
+        "lon": 74.5780746
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000;35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381148763,
+      "center": {
+        "lat": 50.5531402,
+        "lon": 58.2356166
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "generation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381148767,
+      "center": {
+        "lat": 50.2227526,
+        "lon": 58.384579
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381148769,
+      "center": {
+        "lat": 50.2554869,
+        "lon": 58.4537385
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381818575,
+      "center": {
+        "lat": 46.468429,
+        "lon": 65.0046966
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381821880,
+      "center": {
+        "lat": 45.9404066,
+        "lon": 65.4287627
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381827560,
+      "center": {
+        "lat": 47.8260241,
+        "lon": 66.1017978
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381827563,
+      "center": {
+        "lat": 47.7744351,
+        "lon": 65.3847349
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381830451,
+      "center": {
+        "lat": 47.2387575,
+        "lon": 62.3215288
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1381830456,
+      "center": {
+        "lat": 47.3804339,
+        "lon": 63.5717104
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382263047,
+      "center": {
+        "lat": 51.8446909,
+        "lon": 74.2643206
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382267764,
+      "center": {
+        "lat": 51.6212423,
+        "lon": 75.4663499
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382270943,
+      "center": {
+        "lat": 51.7017793,
+        "lon": 75.4842067
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382396852,
+      "center": {
+        "lat": 47.8096232,
+        "lon": 67.713758
+      },
+      "tags": {
+        "name": "ЦРП-10",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382397226,
+      "center": {
+        "lat": 47.8045342,
+        "lon": 67.6972042
+      },
+      "tags": {
+        "name": "ЦРП-7",
+        "power": "substation",
+        "voltage": "35000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382543081,
+      "center": {
+        "lat": 46.1994343,
+        "lon": 81.0371672
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1382961401,
+      "center": {
+        "lat": 42.4523334,
+        "lon": 69.6088761
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1384345748,
+      "center": {
+        "lat": 47.7304289,
+        "lon": 54.1937361
+      },
+      "tags": {
+        "barrier": "fence",
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1384578241,
+      "center": {
+        "lat": 50.0282246,
+        "lon": 82.7689463
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1384642424,
+      "center": {
+        "lat": 47.7802959,
+        "lon": 54.4695898
+      },
+      "tags": {
+        "power": "substation",
+        "substation": "industrial",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1386976349,
+      "center": {
+        "lat": 48.3402591,
+        "lon": 57.418444
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387024023,
+      "center": {
+        "lat": 48.1749651,
+        "lon": 57.1788275
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387024039,
+      "center": {
+        "lat": 49.2477159,
+        "lon": 57.5851969
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387059393,
+      "center": {
+        "lat": 49.0310284,
+        "lon": 51.8232313
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387059409,
+      "center": {
+        "lat": 43.3947216,
+        "lon": 52.9097613
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1388211834,
+      "center": {
+        "lat": 47.3272468,
+        "lon": 52.3265639
+      },
+      "tags": {
+        "barrier": "wall",
+        "power": "substation",
+        "substation": "transmission",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1388211876,
+      "center": {
+        "lat": 47.2468633,
+        "lon": 52.4662467
+      },
+      "tags": {
+        "power": "substation",
+        "voltage": "110000"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8714055,
+      "center": {
+        "lat": 45.1040312,
+        "lon": 73.9679047
+      },
+      "tags": {
+        "power": "substation",
+        "type": "multipolygon",
+        "voltage": "220000"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 16166574,
+      "center": {
+        "lat": 43.2405254,
+        "lon": 76.8510736
+      },
+      "tags": {
+        "name": "ПС 7А- АХБК",
+        "power": "substation",
+        "type": "multipolygon",
+        "voltage": "220000"
+      }
+    }
+  ]
+}

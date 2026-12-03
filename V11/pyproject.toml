@@ -1,0 +1,18 @@
+# Правила оформления кода: PEP 8 с длиной строки 120, проверка и форматирование ruff.
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["_archive", "_work", "map_tile_cache"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I"]
+ignore = ["E501", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"schemes/__init__.py" = ["E402", "F401"]
+"grid_substation_cad-v11.py" = ["F401"]
+"tests/*.py" = ["E402"]
+"tools/*.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["grid_substation_cad", "schemes"]

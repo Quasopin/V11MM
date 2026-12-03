@@ -1,0 +1,5135 @@
+{
+  "project_name": "Проверочный проект: все схемы, напряжения и элементы",
+  "display_mode": "Развёрнутая статическая",
+  "substations": [
+    {
+      "n_subsyst": "1",
+      "name": "ПС 1 35 кВ Т1",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "1",
+      "full_scheme_id": "35-1",
+      "transformers": {
+        "count": 1,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 10.0,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5160.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.55,
+        "lon": 76.85
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-38:101": "open"
+      }
+    },
+    {
+      "n_subsyst": "2",
+      "name": "ПС 1 110 кВ Т1",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "1",
+      "full_scheme_id": "110-1",
+      "transformers": {
+        "count": 1,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 63.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТРДЦН-63000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4920.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.68,
+        "lon": 75.3
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "3",
+      "name": "ПС 1 220 кВ Т1",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "1",
+      "full_scheme_id": "220-1",
+      "transformers": {
+        "count": 1,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 8.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 280.0,
+        "y": 560.0
+      },
+      "pos_map": {
+        "lat": 44.1,
+        "lon": 78.22
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "4",
+      "name": "ПС 3Н 20 кВ Т1",
+      "voltage_kv": 20.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "3Н",
+      "full_scheme_id": "20-3Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "двухобмоточный",
+        "power_mva": 2.5,
+        "hv_kv": 20.0,
+        "mv_kv": 6.0,
+        "lv_kv": 6.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4720.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.64,
+        "lon": 75.3
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "5",
+      "name": "ПС 3Н 35 кВ Т1",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "3Н",
+      "full_scheme_id": "35-3Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 10.0,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4480.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.3,
+        "lon": 76.55
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "0:-62": "open"
+      }
+    },
+    {
+      "n_subsyst": "6",
+      "name": "ПС 3Н 110 кВ Т1",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "3Н",
+      "full_scheme_id": "110-3Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 11.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4280.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 44.04,
+        "lon": 77.72
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "7",
+      "name": "ПС 3Н 220 кВ Т1",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "3Н",
+      "full_scheme_id": "220-3Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 500.0,
+        "y": 560.0
+      },
+      "pos_map": {
+        "lat": 43.09,
+        "lon": 75.6
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "8",
+      "name": "ПС 4Н 35 кВ Т2",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "4Н",
+      "full_scheme_id": "35-4Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4020.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.63,
+        "lon": 76.85
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "9",
+      "name": "ПС 4Н 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "4Н",
+      "full_scheme_id": "110-4Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          6.3,
+          10.0
+        ],
+        "models": [
+          "ТМН-6300/110",
+          "ТДН-10000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 19.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3680.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.6,
+        "lon": 75.36
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-40:-15": "open"
+      }
+    },
+    {
+      "n_subsyst": "10",
+      "name": "ПС 4Н 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "4Н",
+      "full_scheme_id": "220-4Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "АТДЦТН-125000/220/110",
+          "АТДЦТН-125000/220/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "",
+      "region": "",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 740.0,
+        "y": 560.0
+      },
+      "pos_map": {
+        "lat": 43.25,
+        "lon": 76.95
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "11",
+      "name": "ПС 5Н 35 кВ Т2",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5Н",
+      "full_scheme_id": "35-5Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 10.0,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          10.0,
+          6.3
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3320.0,
+        "y": 3340.0
+      },
+      "pos_map": {
+        "lat": 43.55,
+        "lon": 76.91
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "12",
+      "name": "ПС 5Н 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5Н",
+      "full_scheme_id": "110-5Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110",
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 12.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 6720.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.64,
+        "lon": 75.36
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "13",
+      "name": "ПС 5Н 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5Н",
+      "full_scheme_id": "220-5Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "",
+      "region": "",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1040.0,
+        "y": 560.0
+      },
+      "pos_map": {
+        "lat": 43.29,
+        "lon": 76.95
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-44:-25": "open"
+      }
+    },
+    {
+      "n_subsyst": "14",
+      "name": "ПС 5АН 35 кВ Т2",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5АН",
+      "full_scheme_id": "35-5АН",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2980.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.59,
+        "lon": 76.91
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "15",
+      "name": "ПС 5АН 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5АН",
+      "full_scheme_id": "110-5АН",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          6.3,
+          10.0
+        ],
+        "models": [
+          "ТМН-6300/110",
+          "ТДН-10000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 15.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 6360.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.68,
+        "lon": 75.36
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "16",
+      "name": "ПС 5АН 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "5АН",
+      "full_scheme_id": "220-5АН",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "АТДЦТН-125000/220/110",
+          "АТДЦТН-125000/220/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "",
+      "region": "",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1400.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.33,
+        "lon": 76.95
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "17",
+      "name": "ПС 6 110 кВ Т1",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6",
+      "full_scheme_id": "110-6",
+      "transformers": {
+        "count": 1,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 40.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТРДН-40000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 6100.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.6,
+        "lon": 75.42
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-50:-12": "open"
+      }
+    },
+    {
+      "n_subsyst": "18",
+      "name": "ПС 6 220 кВ Т1",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6",
+      "full_scheme_id": "220-6",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 63.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "АТДЦТН-63000/220/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 13.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "",
+      "region": "",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1680.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.25,
+        "lon": 77.01
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "19",
+      "name": "ПС 6Н 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6Н",
+      "full_scheme_id": "110-6Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 63.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          63.0,
+          16.0
+        ],
+        "models": [
+          "ТДТН-63000/110",
+          "ТДТН-16000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5740.0,
+        "y": 2300.0
+      },
+      "pos_map": {
+        "lat": 43.64,
+        "lon": 75.42
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "20",
+      "name": "ПС 6Н 220 кВ Т1",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6Н",
+      "full_scheme_id": "220-6Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 200.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "АТДЦТН-200000/220/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1920.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.05,
+        "lon": 75.6
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "21",
+      "name": "ПС 6Н 330 кВ Т2",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6Н",
+      "full_scheme_id": "330-6Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 200.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          200.0,
+          125.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 11.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2180.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 44.1,
+        "lon": 78.16
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "0:15": "open"
+      }
+    },
+    {
+      "n_subsyst": "22",
+      "name": "ПС 6Н 500 кВ Т1",
+      "voltage_kv": 500.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6Н",
+      "full_scheme_id": "500-6Н",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 167.0,
+        "hv_kv": 500.0,
+        "mv_kv": 220.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "models": [
+          "АОДЦТН-167000/500/220"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2540.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.05,
+        "lon": 75.66
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "23",
+      "name": "ПС 6Н 750 кВ Т2",
+      "voltage_kv": 750.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "6Н",
+      "full_scheme_id": "750-6Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 1000.0,
+        "hv_kv": 750.0,
+        "mv_kv": 330.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          1000.0,
+          333.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Шуский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2800.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.6,
+        "lon": 75.3
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "24",
+      "name": "ПС 7 110 кВ Т1",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "7",
+      "full_scheme_id": "110-7",
+      "transformers": {
+        "count": 1,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 9.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5460.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.38,
+        "lon": 76.55
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "25",
+      "name": "ПС 7 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "7",
+      "full_scheme_id": "220-7",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3180.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 44.04,
+        "lon": 77.66
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "0:-25": "open"
+      }
+    },
+    {
+      "n_subsyst": "26",
+      "name": "ПС 7 330 кВ Т1",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "7",
+      "full_scheme_id": "330-7",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3560.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 44.14,
+        "lon": 78.22
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "27",
+      "name": "ПС 7 500 кВ Т2",
+      "voltage_kv": 500.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "7",
+      "full_scheme_id": "500-7",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 501.0,
+        "hv_kv": 500.0,
+        "mv_kv": 220.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          501.0,
+          250.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 17.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3840.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.09,
+        "lon": 75.66
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "28",
+      "name": "ПС 7 750 кВ Т1",
+      "voltage_kv": 750.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "7",
+      "full_scheme_id": "750-7",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 333.0,
+        "hv_kv": 750.0,
+        "mv_kv": 330.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4240.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.05,
+        "lon": 75.72
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "29",
+      "name": "ПС 8 110 кВ Т3",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "8",
+      "full_scheme_id": "110-8",
+      "transformers": {
+        "count": 3,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 40.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          40.0,
+          63.0,
+          80.0
+        ],
+        "models": [
+          "ТРДН-40000/110",
+          "ТРДЦН-63000/110",
+          "ТРДЦН-80000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5020.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.39,
+        "lon": 77.37
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-28:-25": "open"
+      }
+    },
+    {
+      "n_subsyst": "30",
+      "name": "ПС 8 220 кВ Т1",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "8",
+      "full_scheme_id": "220-8",
+      "transformers": {
+        "count": 1,
+        "winding_type": "автотрансформатор",
+        "power_mva": 63.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "АТДЦТН-63000/220/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 5.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4600.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 44.0,
+        "lon": 77.66
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "31",
+      "name": "ПС 8 330 кВ Т2",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "8",
+      "full_scheme_id": "330-8",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 200.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          200.0,
+          125.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4980.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 44.14,
+        "lon": 78.1
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "32",
+      "name": "ПС 9 20 кВ Т4",
+      "voltage_kv": 20.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9",
+      "full_scheme_id": "20-9",
+      "transformers": {
+        "count": 4,
+        "winding_type": "двухобмоточный",
+        "power_mva": 2.5,
+        "hv_kv": 20.0,
+        "mv_kv": 6.0,
+        "lv_kv": 6.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2560.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.13,
+        "lon": 75.66
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "33",
+      "name": "ПС 9 35 кВ Т2",
+      "voltage_kv": 35.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9",
+      "full_scheme_id": "35-9",
+      "transformers": {
+        "count": 2,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 10.0,
+        "hv_kv": 35.0,
+        "mv_kv": 10.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          10.0,
+          6.3
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 13.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1980.0,
+        "y": 3360.0
+      },
+      "pos_map": {
+        "lat": 43.59,
+        "lon": 76.85
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "23:-25": "open"
+      }
+    },
+    {
+      "n_subsyst": "34",
+      "name": "ПС 9 110 кВ Т3",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9",
+      "full_scheme_id": "110-9",
+      "transformers": {
+        "count": 3,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 40.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 20.0,
+        "rpn": true,
+        "models": [
+          "ТДТН-40000/110",
+          "ТДТН-40000/110",
+          "ТДТН-40000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4300.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.63,
+        "lon": 76.91
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "35",
+      "name": "ПС 9 220 кВ Т4",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9",
+      "full_scheme_id": "220-9",
+      "transformers": {
+        "count": 4,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0,
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5580.0,
+        "y": 560.0
+      },
+      "pos_map": {
+        "lat": 43.3,
+        "lon": 76.61
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "36",
+      "name": "ПС 9Н 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9Н",
+      "full_scheme_id": "110-9Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110",
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 16.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3520.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.34,
+        "lon": 76.55
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "37",
+      "name": "ПС 9Н 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9Н",
+      "full_scheme_id": "220-9Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 6440.0,
+        "y": 540.0
+      },
+      "pos_map": {
+        "lat": 43.34,
+        "lon": 76.61
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "23:-25": "open"
+      }
+    },
+    {
+      "n_subsyst": "38",
+      "name": "ПС 9АН 110 кВ Т4",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9АН",
+      "full_scheme_id": "110-9АН",
+      "transformers": {
+        "count": 4,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 63.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТРДЦН-63000/110",
+          "ТРДЦН-63000/110",
+          "ТРДЦН-63000/110",
+          "ТРДЦН-63000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2820.0,
+        "y": 2260.0
+      },
+      "pos_map": {
+        "lat": 43.39,
+        "lon": 77.31
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "39",
+      "name": "ПС 9АН 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "9АН",
+      "full_scheme_id": "220-9АН",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 19.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 6600.0,
+        "y": 1020.0
+      },
+      "pos_map": {
+        "lat": 43.38,
+        "lon": 76.61
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "40",
+      "name": "ПС 12 110 кВ Т3",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "12",
+      "full_scheme_id": "110-12",
+      "transformers": {
+        "count": 3,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 16.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТДТН-16000/110",
+          "ТДТН-16000/110",
+          "ТДТН-16000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2200.0,
+        "y": 2280.0
+      },
+      "pos_map": {
+        "lat": 43.55,
+        "lon": 76.97
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "41",
+      "name": "ПС 12 220 кВ Т4",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "12",
+      "full_scheme_id": "220-12",
+      "transformers": {
+        "count": 4,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0,
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5880.0,
+        "y": 1060.0
+      },
+      "pos_map": {
+        "lat": 43.3,
+        "lon": 76.67
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-71:-30": "open"
+      }
+    },
+    {
+      "n_subsyst": "42",
+      "name": "ПС 12Н 110 кВ Т2",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "12Н",
+      "full_scheme_id": "110-12Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110",
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 12.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1640.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 43.35,
+        "lon": 77.37
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "43",
+      "name": "ПС 12Н 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "12Н",
+      "full_scheme_id": "220-12Н",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Карасайский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5180.0,
+        "y": 1060.0
+      },
+      "pos_map": {
+        "lat": 43.34,
+        "lon": 76.67
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "44",
+      "name": "ПС 13 110 кВ Т4",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "13",
+      "full_scheme_id": "110-13",
+      "transformers": {
+        "count": 4,
+        "winding_type": "с расщеплённой обмоткой",
+        "power_mva": 25.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 20.0,
+        "rpn": true,
+        "models": [
+          "ТРДН-25000/110",
+          "ТРДН-25000/110",
+          "ТРДН-25000/110",
+          "ТРДН-25000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1000.0,
+        "y": 2320.0
+      },
+      "pos_map": {
+        "lat": 44.1,
+        "lon": 78.1
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "45",
+      "name": "ПС 13 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "13",
+      "full_scheme_id": "220-13",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 15.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4640.0,
+        "y": 1080.0
+      },
+      "pos_map": {
+        "lat": 43.35,
+        "lon": 77.25
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-52:-28": "open"
+      }
+    },
+    {
+      "n_subsyst": "46",
+      "name": "ПС 13Н 110 кВ Т3",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "13Н",
+      "full_scheme_id": "110-13Н",
+      "transformers": {
+        "count": 3,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 40.0,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТДТН-40000/110",
+          "ТДТН-40000/110",
+          "ТДТН-40000/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Илийский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 400.0,
+        "y": 2280.0
+      },
+      "pos_map": {
+        "lat": 43.59,
+        "lon": 76.97
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "47",
+      "name": "ПС 13Н 220 кВ Т4",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "13Н",
+      "full_scheme_id": "220-13Н",
+      "transformers": {
+        "count": 4,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0,
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3900.0,
+        "y": 1040.0
+      },
+      "pos_map": {
+        "lat": 43.39,
+        "lon": 77.25
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "48",
+      "name": "ПС 14 110 кВ Т4",
+      "voltage_kv": 110.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "14",
+      "full_scheme_id": "110-14",
+      "transformers": {
+        "count": 4,
+        "winding_type": "двухобмоточный",
+        "power_mva": 6.3,
+        "hv_kv": 110.0,
+        "mv_kv": 35.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "models": [
+          "ТМН-6300/110",
+          "ТМН-6300/110",
+          "ТМН-6300/110",
+          "ТМН-6300/110"
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 28.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3500.0,
+        "y": 2820.0
+      },
+      "pos_map": {
+        "lat": 43.43,
+        "lon": 77.31
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "49",
+      "name": "ПС 14 220 кВ Т4",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "14",
+      "full_scheme_id": "220-14",
+      "transformers": {
+        "count": 4,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0,
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3020.0,
+        "y": 1040.0
+      },
+      "pos_map": {
+        "lat": 43.43,
+        "lon": 77.25
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-146:-28": "open"
+      }
+    },
+    {
+      "n_subsyst": "50",
+      "name": "ПС 15 330 кВ Т2",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "15",
+      "full_scheme_id": "330-15",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2320.0,
+        "y": 1040.0
+      },
+      "pos_map": {
+        "lat": 44.18,
+        "lon": 78.1
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "51",
+      "name": "ПС 15 500 кВ Т2",
+      "voltage_kv": 500.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "15",
+      "full_scheme_id": "500-15",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 501.0,
+        "hv_kv": 500.0,
+        "mv_kv": 220.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          501.0,
+          250.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 11.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1640.0,
+        "y": 1040.0
+      },
+      "pos_map": {
+        "lat": 43.13,
+        "lon": 75.6
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "52",
+      "name": "ПС 15 750 кВ Т2",
+      "voltage_kv": 750.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "15",
+      "full_scheme_id": "750-15",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 333.0,
+        "hv_kv": 750.0,
+        "mv_kv": 330.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Кордайский район",
+      "region": "Жамбылская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1040.0,
+        "y": 1040.0
+      },
+      "pos_map": {
+        "lat": 43.09,
+        "lon": 75.72
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "53",
+      "name": "ПС 16 220 кВ Т2",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "16",
+      "full_scheme_id": "220-16",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Талгарский район",
+      "region": "Алматинская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 380.0,
+        "y": 1020.0
+      },
+      "pos_map": {
+        "lat": 43.35,
+        "lon": 77.31
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-100:-5": "open"
+      }
+    },
+    {
+      "n_subsyst": "54",
+      "name": "ПС 16 330 кВ Т2",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "16",
+      "full_scheme_id": "330-16",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 14.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 1820.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.0,
+        "lon": 77.6
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "55",
+      "name": "ПС 16 500 кВ Т2",
+      "voltage_kv": 500.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "16",
+      "full_scheme_id": "500-16",
+      "transformers": {
+        "count": 2,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 501.0,
+        "hv_kv": 500.0,
+        "mv_kv": 220.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          501.0,
+          250.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 2460.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.08,
+        "lon": 77.66
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "56",
+      "name": "ПС 16 750 кВ Т2",
+      "voltage_kv": 750.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "16",
+      "full_scheme_id": "750-16",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 333.0,
+        "hv_kv": 750.0,
+        "mv_kv": 330.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3120.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.14,
+        "lon": 78.16
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "57",
+      "name": "ПС 17 220 кВ Т3",
+      "voltage_kv": 220.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "17",
+      "full_scheme_id": "220-17",
+      "transformers": {
+        "count": 3,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 125.0,
+        "hv_kv": 220.0,
+        "mv_kv": 110.0,
+        "lv_kv": 10.0,
+        "rpn": true,
+        "powers": [
+          125.0,
+          63.0,
+          125.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 22.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 3640.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.04,
+        "lon": 77.6
+      },
+      "custom_primitives": null,
+      "switch_states": {
+        "-90:-5": "open"
+      }
+    },
+    {
+      "n_subsyst": "58",
+      "name": "ПС 17 330 кВ Т2",
+      "voltage_kv": 330.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "17",
+      "full_scheme_id": "330-17",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 125.0,
+        "hv_kv": 330.0,
+        "mv_kv": 110.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4240.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.08,
+        "lon": 77.6
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "59",
+      "name": "ПС 17 500 кВ Т3",
+      "voltage_kv": 500.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "17",
+      "full_scheme_id": "500-17",
+      "transformers": {
+        "count": 3,
+        "winding_type": "трёхобмоточный",
+        "power_mva": 501.0,
+        "hv_kv": 500.0,
+        "mv_kv": 220.0,
+        "lv_kv": 35.0,
+        "rpn": true,
+        "powers": [
+          501.0,
+          250.0,
+          501.0
+        ]
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая"
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Аксуский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 4660.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.0,
+        "lon": 77.72
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    },
+    {
+      "n_subsyst": "60",
+      "name": "ПС 17 750 кВ Т2",
+      "voltage_kv": 750.0,
+      "hv_split": "Высшие разведённые",
+      "scheme_code": "17",
+      "full_scheme_id": "750-17",
+      "transformers": {
+        "count": 2,
+        "winding_type": "автотрансформатор",
+        "power_mva": 333.0,
+        "hv_kv": 750.0,
+        "mv_kv": 330.0,
+        "lv_kv": 35.0,
+        "rpn": true
+      },
+      "breakers": {
+        "count": 5,
+        "type": "Элегазовый"
+      },
+      "reactors": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "batteries": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "generators": {
+        "count": 0,
+        "type": "Нет"
+      },
+      "loads": {
+        "count": 8,
+        "type": "Коммунально-бытовая",
+        "power_mw": 10.0,
+        "current_a": null
+      },
+      "jumper": "Секционная перемычка",
+      "district": "Ескельдинский район",
+      "region": "Жетысуская область",
+      "comments": "",
+      "notes": "Нормативный источник СТО 59012820-29.240.30.003-2009",
+      "pos_scheme": {
+        "x": 5260.0,
+        "y": 1600.0
+      },
+      "pos_map": {
+        "lat": 44.18,
+        "lon": 78.16
+      },
+      "custom_primitives": null,
+      "switch_states": {}
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "ЛЭП 1",
+      "name": "ПС 9 20 кВ Т4 — ПС 3Н 20 кВ Т1",
+      "from_subsyst": "32",
+      "to_subsyst": "4",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 20.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 63.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 2",
+      "name": "ПС 9 35 кВ Т2 — ПС 4Н 35 кВ Т2",
+      "from_subsyst": "33",
+      "to_subsyst": "8",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 3",
+      "name": "ПС 5Н 35 кВ Т2 — ПС 5АН 35 кВ Т2",
+      "from_subsyst": "11",
+      "to_subsyst": "14",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 4",
+      "name": "ПС 9 35 кВ Т2 — ПС 1 35 кВ Т1",
+      "from_subsyst": "33",
+      "to_subsyst": "1",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 5",
+      "name": "ПС 3Н 35 кВ Т1 — ПС 4Н 35 кВ Т2",
+      "from_subsyst": "5",
+      "to_subsyst": "8",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 44.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 6",
+      "name": "ПС 5Н 35 кВ Т2 — ПС 9 35 кВ Т2",
+      "from_subsyst": "11",
+      "to_subsyst": "33",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 7",
+      "name": "ПС 5АН 35 кВ Т2 — ПС 9 35 кВ Т2",
+      "from_subsyst": "14",
+      "to_subsyst": "33",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 8",
+      "name": "ПС 9АН 110 кВ Т4 — ПС 7 110 кВ Т1",
+      "from_subsyst": "38",
+      "to_subsyst": "24",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-120/19",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 61.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 9",
+      "name": "ПС 8 110 кВ Т3 — ПС 9Н 110 кВ Т2",
+      "from_subsyst": "29",
+      "to_subsyst": "36",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-150/24",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 66.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 10",
+      "name": "ПС 9АН 110 кВ Т4 — ПС 12Н 110 кВ Т2",
+      "from_subsyst": "38",
+      "to_subsyst": "42",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 11",
+      "name": "ПС 4Н 110 кВ Т2 — ПС 5Н 110 кВ Т2",
+      "from_subsyst": "9",
+      "to_subsyst": "12",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 12",
+      "name": "ПС 5АН 110 кВ Т2 — ПС 6 110 кВ Т1",
+      "from_subsyst": "15",
+      "to_subsyst": "17",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-70/11",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 13",
+      "name": "ПС 7 110 кВ Т1 — ПС 8 110 кВ Т3",
+      "from_subsyst": "24",
+      "to_subsyst": "29",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-95/16",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 66.3,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 14",
+      "name": "ПС 9 110 кВ Т3 — ПС 9Н 110 кВ Т2",
+      "from_subsyst": "34",
+      "to_subsyst": "36",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-120/19",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 43.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 15",
+      "name": "ПС 9АН 110 кВ Т4 — ПС 12 110 кВ Т3",
+      "from_subsyst": "38",
+      "to_subsyst": "40",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-150/24",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 32.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 16",
+      "name": "ПС 12Н 110 кВ Т2 — ПС 13 110 кВ Т4",
+      "from_subsyst": "42",
+      "to_subsyst": "44",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 102.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 17",
+      "name": "ПС 13Н 110 кВ Т3 — ПС 14 110 кВ Т4",
+      "from_subsyst": "46",
+      "to_subsyst": "48",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 32.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 18",
+      "name": "ПС 1 110 кВ Т1 — ПС 4Н 110 кВ Т2",
+      "from_subsyst": "2",
+      "to_subsyst": "9",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-70/11",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 19",
+      "name": "ПС 5Н 110 кВ Т2 — ПС 5АН 110 кВ Т2",
+      "from_subsyst": "12",
+      "to_subsyst": "15",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-95/16",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 20",
+      "name": "ПС 6 110 кВ Т1 — ПС 6Н 110 кВ Т2",
+      "from_subsyst": "17",
+      "to_subsyst": "19",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-120/19",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 21",
+      "name": "ПС 7 110 кВ Т1 — ПС 9 110 кВ Т3",
+      "from_subsyst": "24",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-150/24",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 40.2,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 22",
+      "name": "ПС 8 110 кВ Т3 — ПС 9АН 110 кВ Т4",
+      "from_subsyst": "29",
+      "to_subsyst": "38",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 23",
+      "name": "ПС 9Н 110 кВ Т2 — ПС 12 110 кВ Т3",
+      "from_subsyst": "36",
+      "to_subsyst": "40",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 41.2,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 24",
+      "name": "ПС 12Н 110 кВ Т2 — ПС 13Н 110 кВ Т3",
+      "from_subsyst": "42",
+      "to_subsyst": "46",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-70/11",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 41.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 25",
+      "name": "ПС 13 110 кВ Т4 — ПС 14 110 кВ Т4",
+      "from_subsyst": "44",
+      "to_subsyst": "48",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-95/16",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 97.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 26",
+      "name": "ПС 8 220 кВ Т1 — ПС 16 220 кВ Т2",
+      "from_subsyst": "30",
+      "to_subsyst": "53",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 77.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 27",
+      "name": "ПС 8 220 кВ Т1 — ПС 9Н 220 кВ Т2",
+      "from_subsyst": "30",
+      "to_subsyst": "37",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 111.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 28",
+      "name": "ПС 16 220 кВ Т2 — ПС 12Н 220 кВ Т2",
+      "from_subsyst": "53",
+      "to_subsyst": "43",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 51.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 29",
+      "name": "ПС 8 220 кВ Т1 — ПС 13 220 кВ Т2",
+      "from_subsyst": "30",
+      "to_subsyst": "45",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-300/39",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 79.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 30",
+      "name": "ПС 16 220 кВ Т2 — ПС 17 220 кВ Т3",
+      "from_subsyst": "53",
+      "to_subsyst": "57",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 80.2,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 31",
+      "name": "ПС 4Н 220 кВ Т2 — ПС 5Н 220 кВ Т2",
+      "from_subsyst": "10",
+      "to_subsyst": "13",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 32",
+      "name": "ПС 5АН 220 кВ Т2 — ПС 6 220 кВ Т1",
+      "from_subsyst": "16",
+      "to_subsyst": "18",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 33",
+      "name": "ПС 6Н 220 кВ Т1 — ПС 7 220 кВ Т2",
+      "from_subsyst": "20",
+      "to_subsyst": "25",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-300/39",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 199.2,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 34",
+      "name": "ПС 8 220 кВ Т1 — ПС 9 220 кВ Т4",
+      "from_subsyst": "30",
+      "to_subsyst": "35",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 114.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 35",
+      "name": "ПС 9Н 220 кВ Т2 — ПС 9АН 220 кВ Т2",
+      "from_subsyst": "37",
+      "to_subsyst": "39",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 36",
+      "name": "ПС 12 220 кВ Т4 — ПС 12Н 220 кВ Т2",
+      "from_subsyst": "41",
+      "to_subsyst": "43",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 37",
+      "name": "ПС 13 220 кВ Т2 — ПС 13Н 220 кВ Т4",
+      "from_subsyst": "45",
+      "to_subsyst": "47",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-300/39",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 38",
+      "name": "ПС 14 220 кВ Т4 — ПС 16 220 кВ Т2",
+      "from_subsyst": "49",
+      "to_subsyst": "53",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 39",
+      "name": "ПС 17 220 кВ Т3 — ПС 1 220 кВ Т1",
+      "from_subsyst": "57",
+      "to_subsyst": "3",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 50.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 40",
+      "name": "ПС 4Н 220 кВ Т2 — ПС 5АН 220 кВ Т2",
+      "from_subsyst": "10",
+      "to_subsyst": "16",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 8.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 41",
+      "name": "ПС 5Н 220 кВ Т2 — ПС 6 220 кВ Т1",
+      "from_subsyst": "13",
+      "to_subsyst": "18",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-300/39",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 42",
+      "name": "ПС 6Н 220 кВ Т1 — ПС 8 220 кВ Т1",
+      "from_subsyst": "20",
+      "to_subsyst": "30",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 196.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 43",
+      "name": "ПС 7 220 кВ Т2 — ПС 9 220 кВ Т4",
+      "from_subsyst": "25",
+      "to_subsyst": "35",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 117.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 44",
+      "name": "ПС 9Н 220 кВ Т2 — ПС 12 220 кВ Т4",
+      "from_subsyst": "37",
+      "to_subsyst": "41",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 45",
+      "name": "ПС 9АН 220 кВ Т2 — ПС 12Н 220 кВ Т2",
+      "from_subsyst": "39",
+      "to_subsyst": "43",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-300/39",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 46",
+      "name": "ПС 13 220 кВ Т2 — ПС 14 220 кВ Т4",
+      "from_subsyst": "45",
+      "to_subsyst": "49",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 8.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 47",
+      "name": "ПС 13Н 220 кВ Т4 — ПС 16 220 кВ Т2",
+      "from_subsyst": "47",
+      "to_subsyst": "53",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-500/64",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 48",
+      "name": "ПС 17 220 кВ Т3 — ПС 9 220 кВ Т4",
+      "from_subsyst": "57",
+      "to_subsyst": "35",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 114.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 49",
+      "name": "ПС 16 330 кВ Т2 — ПС 8 330 кВ Т2",
+      "from_subsyst": "54",
+      "to_subsyst": "31",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 42.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 50",
+      "name": "ПС 16 330 кВ Т2 — ПС 17 330 кВ Т2",
+      "from_subsyst": "54",
+      "to_subsyst": "58",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 8.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 51",
+      "name": "ПС 7 330 кВ Т1 — ПС 8 330 кВ Т2",
+      "from_subsyst": "26",
+      "to_subsyst": "31",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 9.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 52",
+      "name": "ПС 15 330 кВ Т2 — ПС 16 330 кВ Т2",
+      "from_subsyst": "50",
+      "to_subsyst": "54",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 44.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 53",
+      "name": "ПС 17 330 кВ Т2 — ПС 7 330 кВ Т1",
+      "from_subsyst": "58",
+      "to_subsyst": "26",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 49.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 54",
+      "name": "ПС 8 330 кВ Т2 — ПС 15 330 кВ Т2",
+      "from_subsyst": "31",
+      "to_subsyst": "50",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 55",
+      "name": "ПС 16 330 кВ Т2 — ПС 6Н 330 кВ Т2",
+      "from_subsyst": "54",
+      "to_subsyst": "21",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 46.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 56",
+      "name": "ПС 17 330 кВ Т2 — ПС 8 330 кВ Т2",
+      "from_subsyst": "58",
+      "to_subsyst": "31",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 40.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 57",
+      "name": "ПС 7 330 кВ Т1 — ПС 15 330 кВ Т2",
+      "from_subsyst": "26",
+      "to_subsyst": "50",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 58",
+      "name": "ПС 16 330 кВ Т2 — ПС 15 330 кВ Т2",
+      "from_subsyst": "54",
+      "to_subsyst": "50",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 44.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 59",
+      "name": "ПС 17 330 кВ Т2 — ПС 16 330 кВ Т2",
+      "from_subsyst": "58",
+      "to_subsyst": "54",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 8.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 60",
+      "name": "ПС 16 500 кВ Т2 — ПС 15 500 кВ Т2",
+      "from_subsyst": "55",
+      "to_subsyst": "51",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-300/66",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 196.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 61",
+      "name": "ПС 16 500 кВ Т2 — ПС 17 500 кВ Т3",
+      "from_subsyst": "55",
+      "to_subsyst": "59",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 62",
+      "name": "ПС 16 500 кВ Т2 — ПС 6Н 500 кВ Т1",
+      "from_subsyst": "55",
+      "to_subsyst": "22",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-300/66",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 197.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 63",
+      "name": "ПС 7 500 кВ Т2 — ПС 15 500 кВ Т2",
+      "from_subsyst": "27",
+      "to_subsyst": "51",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 64",
+      "name": "ПС 16 500 кВ Т2 — ПС 7 500 кВ Т2",
+      "from_subsyst": "55",
+      "to_subsyst": "27",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-300/66",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 195.1,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 65",
+      "name": "ПС 17 500 кВ Т3 — ПС 6Н 500 кВ Т1",
+      "from_subsyst": "59",
+      "to_subsyst": "22",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 196.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 66",
+      "name": "ПС 15 500 кВ Т2 — ПС 17 500 кВ Т3",
+      "from_subsyst": "51",
+      "to_subsyst": "59",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-300/66",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 196.3,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 67",
+      "name": "ПС 16 500 кВ Т2 — ПС 15 500 кВ Т2",
+      "from_subsyst": "55",
+      "to_subsyst": "51",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "3×АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 500.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 196.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 68",
+      "name": "ПС 16 750 кВ Т2 — ПС 17 750 кВ Т2",
+      "from_subsyst": "56",
+      "to_subsyst": "60",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 69",
+      "name": "ПС 16 750 кВ Т2 — ПС 7 750 кВ Т1",
+      "from_subsyst": "56",
+      "to_subsyst": "28",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 230.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 70",
+      "name": "ПС 15 750 кВ Т2 — ПС 16 750 кВ Т2",
+      "from_subsyst": "52",
+      "to_subsyst": "56",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 228.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 71",
+      "name": "ПС 17 750 кВ Т2 — ПС 7 750 кВ Т1",
+      "from_subsyst": "60",
+      "to_subsyst": "28",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 233.2,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 72",
+      "name": "ПС 15 750 кВ Т2 — ПС 17 750 кВ Т2",
+      "from_subsyst": "52",
+      "to_subsyst": "60",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 230.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 73",
+      "name": "ПС 16 750 кВ Т2 — ПС 6Н 750 кВ Т2",
+      "from_subsyst": "56",
+      "to_subsyst": "23",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 237.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 74",
+      "name": "ПС 7 750 кВ Т1 — ПС 15 750 кВ Т2",
+      "from_subsyst": "28",
+      "to_subsyst": "52",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 75",
+      "name": "ПС 16 750 кВ Т2 — ПС 15 750 кВ Т2",
+      "from_subsyst": "56",
+      "to_subsyst": "52",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 228.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 76",
+      "name": "ПС 17 750 кВ Т2 — ПС 16 750 кВ Т2",
+      "from_subsyst": "60",
+      "to_subsyst": "56",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 750.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 4.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 77",
+      "name": "Отпайка ПС 3Н 110 кВ Т1 от ЛЭП 8",
+      "from_subsyst": "6",
+      "to_subsyst": "",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 14.8,
+      "tap_line_id": "ЛЭП 8",
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 78",
+      "name": "Отпайка ПС 3Н 220 кВ Т1 от ЛЭП 26",
+      "from_subsyst": "7",
+      "to_subsyst": "",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-400/51",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 14.8,
+      "tap_line_id": "ЛЭП 26",
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 79",
+      "name": "ПС 9 110 кВ Т3 — ПС 9 35 кВ Т2",
+      "from_subsyst": "34",
+      "to_subsyst": "33",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 6.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 80",
+      "name": "ПС 9 220 кВ Т4 — ПС 9 110 кВ Т3",
+      "from_subsyst": "35",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-120/19",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 44.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 81",
+      "name": "ПС 9Н 220 кВ Т2 — ПС 9 110 кВ Т3",
+      "from_subsyst": "37",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-150/24",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 40.3,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 82",
+      "name": "ПС 9АН 220 кВ Т2 — ПС 9 110 кВ Т3",
+      "from_subsyst": "39",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 36.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 83",
+      "name": "ПС 12 110 кВ Т3 — ПС 9 35 кВ Т2",
+      "from_subsyst": "40",
+      "to_subsyst": "33",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 10.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 84",
+      "name": "ПС 12 220 кВ Т4 — ПС 9 110 кВ Т3",
+      "from_subsyst": "41",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-70/11",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 41.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 85",
+      "name": "ПС 12Н 220 кВ Т2 — ПС 9 110 кВ Т3",
+      "from_subsyst": "43",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-95/16",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 37.6,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 86",
+      "name": "ПС 13 220 кВ Т2 — ПС 9 110 кВ Т3",
+      "from_subsyst": "45",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-120/19",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 41.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 87",
+      "name": "ПС 13Н 110 кВ Т3 — ПС 9 35 кВ Т2",
+      "from_subsyst": "46",
+      "to_subsyst": "33",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 35.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 9.7,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 88",
+      "name": "ПС 13Н 220 кВ Т4 — ПС 9 110 кВ Т3",
+      "from_subsyst": "47",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 38.3,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 89",
+      "name": "ПС 14 220 кВ Т4 — ПС 9 110 кВ Т3",
+      "from_subsyst": "49",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 35.3,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 90",
+      "name": "ПС 16 220 кВ Т2 — ПС 9 110 кВ Т3",
+      "from_subsyst": "53",
+      "to_subsyst": "34",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "КЛ",
+      "wire_grade": "АС-70/11",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 44.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 91",
+      "name": "ПС 16 330 кВ Т2 — ПС 9Н 110 кВ Т2",
+      "from_subsyst": "54",
+      "to_subsyst": "36",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-95/16",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 111.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 92",
+      "name": "ПС 16 500 кВ Т2 — ПС 9 220 кВ Т4",
+      "from_subsyst": "55",
+      "to_subsyst": "35",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 121.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 93",
+      "name": "ПС 16 750 кВ Т2 — ПС 16 330 кВ Т2",
+      "from_subsyst": "56",
+      "to_subsyst": "54",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 47.4,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 94",
+      "name": "ПС 17 220 кВ Т3 — ПС 9Н 110 кВ Т2",
+      "from_subsyst": "57",
+      "to_subsyst": "36",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-185/29",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 114.8,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 95",
+      "name": "ПС 17 330 кВ Т2 — ПС 9Н 110 кВ Т2",
+      "from_subsyst": "58",
+      "to_subsyst": "36",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 110.0,
+      "circuits_count": 2,
+      "length_manual_km": 15.0,
+      "length_map_km": 117.9,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 96",
+      "name": "ПС 17 500 кВ Т3 — ПС 9 220 кВ Т4",
+      "from_subsyst": "59",
+      "to_subsyst": "35",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 220.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 118.5,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 97",
+      "name": "ПС 17 750 кВ Т2 — ПС 16 330 кВ Т2",
+      "from_subsyst": "60",
+      "to_subsyst": "54",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 330.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 49.0,
+      "tap_line_id": null,
+      "manual_route": null
+    },
+    {
+      "line_id": "ЛЭП 98",
+      "name": "ПС 13 110 кВ Т4 — ПС 9 20 кВ Т4",
+      "from_subsyst": "44",
+      "to_subsyst": "32",
+      "from_bus": "Шина 1",
+      "to_bus": "Шина 1",
+      "line_type": "ВЛ",
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "voltage_kv": 20.0,
+      "circuits_count": 1,
+      "length_manual_km": 15.0,
+      "length_map_km": 224.1,
+      "tap_line_id": null,
+      "manual_route": null
+    }
+  ],
+  "conductors_catalog": [
+    {
+      "wire_grade": "АС-70/11",
+      "section_mm2": 70.0,
+      "line_type": "ВЛ",
+      "description": "Сталеалюминиевый провод ВЛ 35-110 кВ"
+    },
+    {
+      "wire_grade": "АС-120/19",
+      "section_mm2": 120.0,
+      "line_type": "ВЛ",
+      "description": "Сталеалюминиевый провод ВЛ 110 кВ"
+    },
+    {
+      "wire_grade": "АС-240/32",
+      "section_mm2": 240.0,
+      "line_type": "ВЛ",
+      "description": "Сталеалюминиевый провод ВЛ 110-220 кВ"
+    },
+    {
+      "wire_grade": "АС-300/39",
+      "section_mm2": 300.0,
+      "line_type": "ВЛ",
+      "description": "Сталеалюминиевый провод ВЛ 220-330 кВ"
+    },
+    {
+      "wire_grade": "2хАС-240/32",
+      "section_mm2": 480.0,
+      "line_type": "ВЛ",
+      "description": "Расщепленная фаза ВЛ 330 кВ"
+    },
+    {
+      "wire_grade": "3хАС-300/39",
+      "section_mm2": 900.0,
+      "line_type": "ВЛ",
+      "description": "Расщепленная фаза ВЛ 500 кВ"
+    },
+    {
+      "wire_grade": "4хАС-400/51",
+      "section_mm2": 1600.0,
+      "line_type": "ВЛ",
+      "description": "Расщепленная фаза ВЛ 750 кВ"
+    },
+    {
+      "wire_grade": "АПвПгап-110 1х185/25",
+      "section_mm2": 185.0,
+      "line_type": "КЛ",
+      "description": "Кабель СПЭ 110 кВ"
+    },
+    {
+      "wire_grade": "АПвПгап-110 1х500/95",
+      "section_mm2": 500.0,
+      "line_type": "КЛ",
+      "description": "Кабель СПЭ 110-220 кВ"
+    }
+  ],
+  "map_image_path": null,
+  "map_bounds": null,
+  "map_live": true,
+  "map_provider": "google_earth",
+  "map_center": {
+    "lat": 43.238949,
+    "lon": 76.889709
+  },
+  "map_zoom": 11,
+  "sheet_frame": null
+}

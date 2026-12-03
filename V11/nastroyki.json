@@ -1,0 +1,13 @@
+{
+  "decimals": 2,
+  "separator": ",",
+  "font_size": 9,
+  "font_family": "Cambria",
+  "font_style": "Обычный",
+  "text_color": "Чёрный",
+  "min_font": 7,
+  "line_width": 2,
+  "bus_width": 6,
+  "grid_step": 40,
+  "autosave_min": 5
+}

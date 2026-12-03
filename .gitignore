@@ -1,0 +1,29 @@
+# Python / окружение
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Кэш карты и сборки
+**/map_tile_cache/
+**/installer/output/
+build/
+dist/
+
+# Автосохранения и временные файлы
+**/autosave.json
+**/autosave.json.bak
+*.bak
+*~
+*.tmp
+~$*
+
+# Архивы-слепки кода
+*.tgz
+*.zip
+
+# Системное
+Thumbs.db
+desktop.ini
+.DS_Store
