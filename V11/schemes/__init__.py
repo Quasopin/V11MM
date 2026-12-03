@@ -44,6 +44,15 @@ SCHEME_GEOMETRY_BUILDERS = {
     "17": scheme_17,
 }
 
+# Своя геометрия упрощённого вида; у остальных схем упрощённый вид получается из развёрнутого.
+from .scheme_8 import get_compact_geometry as scheme_8_compact  # noqa: E402
+from .scheme_9N import get_compact_geometry as scheme_9n_compact  # noqa: E402
+
+COMPACT_GEOMETRY_BUILDERS = {
+    "8": scheme_8_compact,
+    "9Н": scheme_9n_compact,
+}
+
 from ._common import (
     LOW_SIDE_COLOR,
     TRANSFORMER_LIMITS,

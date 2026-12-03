@@ -51,8 +51,8 @@ def get_geometry(
     left_count = (count + 1) // 2
     right_count = count // 2
     first_x, second_x = x - half - 80, x + half + 80
-    first = g.bus("1СШ", first_y, first_x - 40 * max(0, left_count - 1) - 15, x + half + 40)
-    second = g.bus("2СШ", first_y + 180, x - half - 40, second_x + 40 * max(0, right_count - 1) + 15)
+    first = g.bus("1СШ", first_y, first_x - 40 * max(0, left_count - 1) - 23, x + half + 40)
+    second = g.bus("2СШ", first_y + 180, x - half - 40, second_x + 40 * max(0, right_count - 1) + 23)
     remaining = lines
     for chain_x in chain_xs:
         if remaining >= 2:

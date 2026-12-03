@@ -50,8 +50,8 @@ def get_geometry(
     left_count = (count + 1) // 2
     right_count = count // 2
     first_x, second_x = x - half - 70, x + half + 70
-    first = g.bus("1СШ", first_y, first_x - 40 * max(0, left_count - 1) - 15, x + half + 35)
-    second = g.bus("2СШ", first_y + 120, x - half - 35, second_x + 40 * max(0, right_count - 1) + 15)
+    first = g.bus("1СШ", first_y, first_x - 40 * max(0, left_count - 1) - 23, x + half + 35)
+    second = g.bus("2СШ", first_y + 120, x - half - 35, second_x + 40 * max(0, right_count - 1) + 23)
     for chain_x in chain_xs:
         (line_node,) = _chain(g, first, second, chain_x, 2)
         _riser(g, line_node, 16, y - TOP - 25)

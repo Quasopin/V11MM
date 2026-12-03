@@ -117,12 +117,15 @@ def clean_substation(data, scheme_codes, notes):
     if data.get("custom_primitives") and _clean_primitives(data["custom_primitives"]) is None:
         notes.append(f"{label}: ручная схема повреждена, взята типовая")
         data["custom_primitives"] = None
+    if data.get("custom_compact_primitives") and _clean_primitives(data["custom_compact_primitives"]) is None:
+        notes.append(f"{label}: ручная упрощённая схема повреждена, взята типовая")
+        data["custom_compact_primitives"] = None
     states = data.get("switch_states")
     data["switch_states"] = (
         {str(k): v for k, v in states.items() if v in ("open", "closed")} if isinstance(states, dict) else {}
     )
     data["perspective"] = data.get("perspective") in (True, 1, "1", "true", "перспективная")
-    for key in ("name", "comments", "notes", "hv_split", "jumper", "district", "region"):
+    for key in ("name", "comments", "notes", "hv_split", "jumper", "district", "region", "terrain"):
         if key in data and not isinstance(data[key], str):
             data[key] = "" if data[key] is None else str(data[key])
     return data
@@ -130,7 +133,7 @@ def clean_substation(data, scheme_codes, notes):
 
 def clean_line(data, notes):
     data = _dict(data)
-    for key in ("from_subsyst", "to_subsyst"):
+    for key in ("from_subsyst", "to_subsyst", "region", "terrain"):
         if key in data:
             data[key] = "" if data[key] is None else str(data[key])
     defaults = {"section_mm2": 240.0, "voltage_kv": 110.0, "length_manual_km": 15.0, "length_map_km": 14.8}

@@ -36,6 +36,8 @@ class SubstationModel:
         # Принадлежность ПС: район и область, по ним показывается часть сети.
         self.district = ""
         self.region = ""
+        # Местность: Город или Сельская местность, см. core/geo_regions.py.
+        self.terrain = ""
         self.comments = ""
         self.notes = "Нормативный источник СТО 59012820-29.240.30.003-2009"
 
@@ -44,6 +46,8 @@ class SubstationModel:
         # Схема, исправленная вручную: примитивы относительно центра ПС.
         # None значит типовая схема по СТО, которая строится автоматически.
         self.custom_primitives = None
+        # Своя ручная правка развёрнутой упрощённой схемы, отдельно от развёрнутой.
+        self.custom_compact_primitives = None
         # Оперативные состояния выключателей: ключ "x:y" относительно центра ПС.
         self.switch_states = {}
         # False у точки, импортированной с карты без описания схемы: класса напряжения и кода схемы.
@@ -74,6 +78,7 @@ class SubstationModel:
             "jumper": self.jumper,
             "district": self.district,
             "region": self.region,
+            "terrain": self.terrain,
             "comments": self.comments,
             "notes": self.notes,
             "pos_scheme": self.pos_scheme,
@@ -82,6 +87,7 @@ class SubstationModel:
             "switch_states": self.switch_states,
             "scheme_described": self.scheme_described,
             "perspective": self.perspective,
+            **({"custom_compact_primitives": self.custom_compact_primitives} if self.custom_compact_primitives else {}),
         }
 
     @classmethod
@@ -102,6 +108,7 @@ class SubstationModel:
         sub.jumper = data.get("jumper", sub.jumper)
         sub.district = str(data.get("district") or "").strip()
         sub.region = str(data.get("region") or "").strip()
+        sub.terrain = str(data.get("terrain") or "").strip()
         sub.comments = data.get("comments", "")
         if sub.comments == OLD_DEFAULT_COMMENT:
             sub.comments = ""
@@ -110,6 +117,8 @@ class SubstationModel:
         sub.pos_map = data.get("pos_map", {"lat": 43.238949, "lon": 76.889709})
         custom = data.get("custom_primitives")
         sub.custom_primitives = [list(item) for item in custom] if custom else None
+        custom = data.get("custom_compact_primitives")
+        sub.custom_compact_primitives = [list(item) for item in custom] if custom else None
         sub.switch_states = dict(data.get("switch_states") or {})
         sub.scheme_described = data.get("scheme_described", True) is not False
         sub.perspective = data.get("perspective", False) is True
@@ -138,6 +147,9 @@ class PowerLineModel:
         # Трасса, которую пользователь сдвинул мышью: концы и промежуточные точки.
         # Пока концы на месте, трасса берётся отсюда; сдвинули ПС, трасса снова считается сама.
         self.manual_route = None
+        # Области и местность, город или сельская, по трассе через запятую, см. core/geo_regions.py.
+        self.region = ""
+        self.terrain = ""
 
     def to_dict(self):
         return {
@@ -156,6 +168,8 @@ class PowerLineModel:
             "length_map_km": self.length_map_km,
             "tap_line_id": self.tap_line_id,
             "manual_route": self.manual_route,
+            "region": self.region,
+            "terrain": self.terrain,
         }
 
     @classmethod
@@ -177,6 +191,8 @@ class PowerLineModel:
         line.circuits_count = int(data.get("circuits_count", 1))
         line.length_manual_km = float(data.get("length_manual_km", 15.0))
         line.length_map_km = float(data.get("length_map_km", 14.8))
+        line.region = str(data.get("region") or "").strip()
+        line.terrain = str(data.get("terrain") or "").strip()
         manual = data.get("manual_route")
         if isinstance(manual, dict) and manual.get("ends") and manual.get("points"):
             line.manual_route = {

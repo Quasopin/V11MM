@@ -197,12 +197,14 @@ class CanvasEventsMixin:
         # Трассы с последней перерисовки: пересчёт всех ЛЭП на каждый щелчок слишком долгий.
         routes = self.current_routes()
         candidates = []
+        # Допуск 6 точек экрана: на мелком масштабе по ЛЭП тоже можно попасть мышью.
+        tolerance = max(8.0, 6.0 / max(getattr(self, "schema_zoom", 1.0), 0.01))
         for line in self.project.lines:
             route = routes.get(id(line))
-            if route is None or not self.area_shows_line(line):
+            if route is None or len(route) < 2 or not self.area_shows_line(line):
                 continue
             distance = min(self.point_to_segment_distance(x, y, *start, *end) for start, end in zip(route, route[1:]))
-            if distance <= 8:
+            if distance <= tolerance:
                 candidates.append((distance, line))
         return min(candidates, key=lambda item: item[0])[1] if candidates else None
 
@@ -314,7 +316,10 @@ class CanvasEventsMixin:
             # В развёрнутом упрощённом режиме часть выключателей сдвинута: щелчок переводится
             # в точку развёрнутой схемы, где хранится состояние выключателя.
             px, py = x, y
-            if self.project.display_mode == COMPACT_MODE:
+            if self.project.display_mode == COMPACT_MODE and getattr(sub, "custom_compact_primitives", None):
+                # Своя ручная правка упрощённого вида: выключатели стоят там, где их видно.
+                primitives = RenderEngine.get_scheme_geometry_for_mode(sub, sx, sy, COMPACT_MODE)
+            elif self.project.display_mode == COMPACT_MODE:
                 px, py = detailed_point(primitives, sub.scheme_code, x, y)
             for primitive in primitives:
                 if primitive[0] != "breaker":
