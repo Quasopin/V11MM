@@ -357,3 +357,154 @@ def table_styles(style):
             fieldbackground=[("readonly", CARD)],
             background=[("readonly", CARD)],
         )
+
+
+def _cross(width=2.0):
+    """Крестик закрытия вкладки на сетке 18×18: две повёрнутые полосы."""
+    h = width / 2 * 1.4142
+    return [
+        (True, [(5 - h, 5 + h), (5 + h, 5 - h), (13 + h, 13 - h), (13 - h, 13 + h)]),
+        (True, [(13 - h, 5 - h), (13 + h, 5 + h), (5 + h, 13 + h), (5 - h, 13 - h)]),
+    ]
+
+
+def apply_flat(root):
+    """Единый плоский вид всего приложения, аналог общего QSS.
+
+    Классические виджеты Tk без рельефа и тяжёлых рамок, вкладки и рамки ttk
+    без объёмных светлых и тёмных кантов темы clam.
+    """
+    from tkinter import ttk
+
+    for pattern, value in (
+        ("*Button.relief", "flat"),
+        ("*Button.borderWidth", 0),
+        ("*Button.highlightThickness", 0),
+        ("*Button.overRelief", "flat"),
+        ("*Button.activeBackground", FILL_HOVER),
+        ("*Menubutton.relief", "flat"),
+        ("*Menubutton.borderWidth", 0),
+        ("*Checkbutton.relief", "flat"),
+        ("*Checkbutton.highlightThickness", 0),
+        ("*Radiobutton.relief", "flat"),
+        ("*Radiobutton.highlightThickness", 0),
+        ("*Entry.relief", "flat"),
+        ("*Entry.borderWidth", 1),
+        ("*Entry.highlightThickness", 1),
+        ("*Entry.highlightBackground", SEPARATOR),
+        ("*Entry.highlightColor", ACCENT),
+        ("*Spinbox.relief", "flat"),
+        ("*Spinbox.borderWidth", 1),
+        ("*Spinbox.highlightThickness", 1),
+        ("*Spinbox.highlightBackground", SEPARATOR),
+        ("*Spinbox.highlightColor", ACCENT),
+        ("*Spinbox.buttonBackground", FILL),
+        ("*Listbox.relief", "flat"),
+        ("*Listbox.borderWidth", 0),
+        ("*Listbox.highlightThickness", 1),
+        ("*Listbox.highlightBackground", SEPARATOR),
+        ("*Listbox.selectBackground", ACCENT),
+        ("*Text.relief", "flat"),
+        ("*Text.borderWidth", 0),
+        ("*Text.highlightThickness", 1),
+        ("*Text.highlightBackground", SEPARATOR),
+        ("*Scrollbar.relief", "flat"),
+        ("*Scrollbar.borderWidth", 0),
+        ("*Scrollbar.elementBorderWidth", 0),
+        ("*Scrollbar.troughColor", CARD),
+        ("*Scrollbar.background", FILL),
+        ("*Scrollbar.width", 10),
+        ("*LabelFrame.relief", "flat"),
+        ("*Frame.highlightThickness", 0),
+        ("*Canvas.highlightThickness", 0),
+        ("*Toplevel.background", BG),
+        ("*TCombobox*Listbox.relief", "flat"),
+        ("*TCombobox*Listbox.font", font(10)),
+        ("*TCombobox*Listbox.selectBackground", ACCENT),
+    ):
+        root.option_add(pattern, value)
+
+    style = ttk.Style(root)
+    flat = dict(lightcolor=CARD, darkcolor=CARD, bordercolor=SEPARATOR)
+    for name in ("TEntry", "TCombobox", "TSpinbox"):
+        style.configure(name, lightcolor=CARD, darkcolor=CARD, bordercolor=SEPARATOR, borderwidth=1)
+        style.map(name, bordercolor=[("focus", ACCENT)], lightcolor=[("focus", CARD)])
+    style.configure("TLabelframe", **flat, borderwidth=1)
+    style.configure("TNotebook", lightcolor=BG, darkcolor=BG, bordercolor=BG)
+    style.configure("TNotebook.Tab", lightcolor=BG, darkcolor=BG, bordercolor=BG)
+    style.map("TNotebook.Tab", lightcolor=[("selected", CARD)], darkcolor=[("selected", CARD)])
+    style.configure("TPanedwindow", background=SEPARATOR)
+    style.configure("Sash", sashthickness=4, gripcount=0, lightcolor=SEPARATOR, darkcolor=SEPARATOR, bordercolor=SEPARATOR)
+    style.configure("Horizontal.TScrollbar", background=FILL, troughcolor=CARD, borderwidth=0, arrowsize=0, gripcount=0)
+
+    # Панель окон: вкладки с крестиком, без рамок, как QTabWidget в режиме документа.
+    images = (
+        icon_image(root, _cross(), MUTED, BG, 14),
+        icon_image(root, _cross(2.4), TEXT, BG, 14),
+        icon_image(root, _cross(2.4), ACCENT, BG, 14),
+        icon_image(root, _cross(), MUTED, CARD, 14),
+    )
+    try:
+        style.element_create(
+            "tabclose",
+            "image",
+            images[0],
+            ("active", "pressed", "!disabled", images[2]),
+            ("active", "!disabled", images[1]),
+            ("selected", images[3]),
+            border=0,
+            sticky="",
+        )
+    except tk.TclError:
+        pass
+    style.layout("Dock.TNotebook", [("Notebook.client", {"sticky": "nswe"})])
+    style.layout(
+        "Dock.TNotebook.Tab",
+        [
+            (
+                "Notebook.tab",
+                {
+                    "sticky": "nswe",
+                    "children": [
+                        (
+                            "Notebook.padding",
+                            {
+                                "side": "top",
+                                "sticky": "nswe",
+                                "children": [
+                                    ("Notebook.label", {"side": "left", "sticky": ""}),
+                                    ("tabclose", {"side": "left", "sticky": ""}),
+                                ],
+                            },
+                        )
+                    ],
+                },
+            )
+        ],
+    )
+    style.configure(
+        "Dock.TNotebook", background=BG, borderwidth=0, tabmargins=(0, 0, 0, 0), lightcolor=BG, darkcolor=BG, bordercolor=BG
+    )
+    style.configure(
+        "Dock.TNotebook.Tab",
+        padding=(12, 7, 8, 7),
+        background=BG,
+        foreground=MUTED,
+        font=font(10),
+        borderwidth=0,
+        lightcolor=BG,
+        darkcolor=BG,
+        bordercolor=BG,
+        focuscolor=BG,
+    )
+    style.map(
+        "Dock.TNotebook.Tab",
+        background=[("selected", CARD), ("active", FILL)],
+        foreground=[("selected", TEXT)],
+        lightcolor=[("selected", CARD)],
+        darkcolor=[("selected", CARD)],
+        bordercolor=[("selected", CARD)],
+        expand=[("selected", (0, 0, 0, 0))],
+    )
+    style.configure("Dock.TFrame", background=CARD)
+    style.configure("DockHost.TFrame", background=BG)

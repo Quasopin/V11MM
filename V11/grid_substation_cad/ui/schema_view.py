@@ -106,6 +106,14 @@ class SchemaViewMixin:
             for y in range(grid_top, math.ceil(g_bottom / grid_size) * grid_size, grid_size):
                 self.canvas_schema.create_line(g_left, y, g_right, y, fill="#f1f5f9", width=1, tags="grid")
 
+        # На мелком масштабе ПС рисуется кружком в своей точке, ЛЭП доводятся до него отрезком
+        # от ввода: трассы не перестраиваются, перерисовка остаётся быстрой.
+        lod = getattr(self, "schema_zoom", 1.0) < self.LOD_ZOOM and len(self.project.substations) > 50
+        lod_subs = {}
+        if lod:
+            for sub, box in zip(self.project.substations, bounds):
+                lod_subs[str(sub.n_subsyst)] = (sub.pos_scheme["x"], sub.pos_scheme["y"], box)
+
         # 1. Отрисовка линий связей
         for line in self.project.lines if RenderEngine.view_options.get("lines", True) else []:
             if not self.area_shows_line(line):
@@ -119,6 +127,15 @@ class SchemaViewMixin:
                 line_color = voltage_color(line.voltage_kv, "#111111")
                 line_width = line_width_for(line.voltage_kv)
                 self.canvas_schema.create_line(flat_pts, fill=line_color, width=line_width, tags="line")
+                if lod:
+                    for end in (pts[0], pts[-1]):
+                        for key in (str(line.from_subsyst), str(line.to_subsyst)):
+                            near = lod_subs.get(key)
+                            if near and near[2][0] <= end[0] <= near[2][2] and near[2][1] <= end[1] <= near[2][3]:
+                                self.canvas_schema.create_line(
+                                    *end, near[0], near[1], fill=line_color, width=line_width, tags="line"
+                                )
+                                break
                 if getattr(line, "tap_line_id", None):
                     # Точка отпайки на ЛЭП.
                     tx, ty = pts[-1]
@@ -132,7 +149,7 @@ class SchemaViewMixin:
         # показывается рамкой с названием: детали схемы всё равно не различить.
         subs_all = self.project.substations
         zoom = getattr(self, "schema_zoom", 1.0)
-        lod = zoom < self.LOD_ZOOM and len(subs_all) > 50
+        lod_radius = max(22.0, 5.0 / max(zoom, 1e-3))  # кружок не мельче 5 пикселей экрана
         view = None
         if getattr(self, "schema_view_ready", False) and len(subs_all) > self.CULL_FROM:
             cw = max(self.canvas_schema.winfo_width(), 200)
@@ -153,21 +170,19 @@ class SchemaViewMixin:
             if view and (box[2] < view[0] or box[0] > view[2] or box[3] < view[1] or box[1] > view[3]):
                 continue
             if lod:
+                # Мелкий масштаб: ПС кружком цвета класса напряжения, как в «Упрощённой статической»;
+                # схема не собирается. При увеличении схема снова разворачивается.
                 color = voltage_color(sub.voltage_kv, "#111111")
+                if not getattr(sub, "scheme_described", True):
+                    color = UNDESCRIBED_GREY
                 tag = ("substation_lod", f"sub{id(sub)}") + (("layer_perspective",) if perspective else ())
+                r = min(lod_radius, max(22.0, (box[2] - box[0]) / 2, (box[3] - box[1]) / 2))
+                self.canvas_schema.create_oval(x - r, y - r, x + r, y + r, fill=color, outline="#1e293b", width=1, tags=tag)
                 if (box[2] - box[0]) * zoom >= 36:
-                    self.canvas_schema.create_rectangle(*box, outline=color, width=1, tags=tag)
+                    # Подпись только там, где она читается; шрифт не растёт с масштабом.
                     self.canvas_schema.create_text(
-                        (box[0] + box[2]) / 2,
-                        (box[1] + box[3]) / 2,
-                        text=sub.name,
-                        fill=color,
-                        font=("Segoe UI", 9),
-                        tags=tag,
+                        x, y + r + 4, text=sub.name, fill="#0f172a", font=("Segoe UI", 9), anchor="n", tags=tag
                     )
-                else:
-                    # Совсем мелко: имя не влезает, ПС видна залитым прямоугольником цвета своего класса.
-                    self.canvas_schema.create_rectangle(*box, outline=color, fill=color, width=1, tags=tag)
                 continue
             last = canvas_last_id(self.canvas_schema)
             # Рамка выделения рисуется отдельно, refresh_selection: щелчок не перерисовывает всю схему.

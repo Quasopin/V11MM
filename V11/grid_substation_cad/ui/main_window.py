@@ -320,6 +320,8 @@ class MainWindow(
         self.root.option_add("*Menu.activeForeground", "#ffffff")
         self.root.option_add("*Menu.relief", "flat")
         self.root.option_add("*Menu.borderWidth", 0)
+        # Единый плоский вид для всех окон, диалогов и панелей.
+        theme.apply_flat(self.root)
 
     def open_dialog(self, dialog_class, *args, **kwargs):
         if self.is_dialog_open:

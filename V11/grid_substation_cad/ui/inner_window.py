@@ -1,7 +1,10 @@
-"""Окно внутри главного окна программы: заголовок, свернуть, во весь экран, красный крестик.
+"""Окна программы как вкладки закреплённой панели справа, аналог QTabWidget с закрытием вкладок.
 
-Заменяет tk.Toplevel для справочника и диалогов: окно лежит поверх рабочей
-области, двигается за заголовок и не выходит за пределы программы.
+Справочник, окна ПС и ЛЭП, проверка проекта и другие окна открываются вкладками
+в одной панели справа от схемы. Плавающих рамок с заголовком больше нет: название
+окна пишется один раз, на вкладке. Вкладка закрывается крестиком или средней кнопкой
+мыши; когда закрыта последняя, панель прячется. Класс InnerWindow сохраняет методы
+tk.Toplevel, поэтому окна, написанные под Toplevel, работают без изменений.
 """
 
 import tkinter as tk
@@ -9,95 +12,173 @@ from tkinter import ttk
 
 from . import theme
 
-TITLE_BG = theme.CARD
-BORDER = theme.SEPARATOR
+MIN_DOCK_WIDTH = 360
+# Сверху и снизу над панелью парят панель инструментов и строка состояния: вкладки ниже них.
+DOCK_PADDING = (0, 58, 0, 50)
+
+
+class Dock:
+    """Панель окон: ttk.Notebook с вкладками, которые закрываются крестиком."""
+
+    def __init__(self, root):
+        self.root = root
+        self.paned = getattr(root, "_dock_paned", None)
+        parent = self.paned if self.paned is not None else root
+        self.host = ttk.Frame(parent, style="DockHost.TFrame", padding=DOCK_PADDING)
+        self.notebook = ttk.Notebook(self.host, style="Dock.TNotebook")
+        self.notebook.pack(fill=tk.BOTH, expand=True)
+        self.notebook.enable_traversal()
+        self.shown = False
+        self._pressed = None
+        self.notebook.bind("<ButtonPress-1>", self._press, add="+")
+        self.notebook.bind("<ButtonRelease-1>", self._release, add="+")
+        self.notebook.bind("<ButtonRelease-2>", self._middle, add="+")
+        self.notebook.bind("<<NotebookTabChanged>>", lambda _event: self.fit(), add="+")
+
+    @classmethod
+    def of(cls, root):
+        dock = getattr(root, "_dock", None)
+        if dock is None or not dock.notebook.winfo_exists():
+            dock = cls(root)
+            root._dock = dock
+        return dock
+
+    def add(self, page, title):
+        self.notebook.add(page, text=title)
+        self.show()
+        self.notebook.select(page)
+
+    def show(self):
+        if self.shown:
+            return
+        self.shown = True
+        if self.paned is not None:
+            self.paned.add(self.host, weight=0)
+        else:
+            self.host.pack(side=tk.RIGHT, fill=tk.Y)
+
+    def hide_if_empty(self):
+        if not self.notebook.winfo_exists() or self.notebook.tabs() or not self.shown:
+            return
+        self.shown = False
+        if self.paned is not None:
+            self.paned.forget(self.host)
+        else:
+            self.host.pack_forget()
+
+    def current(self):
+        selected = self.notebook.select()
+        return self.notebook.nametowidget(selected) if selected else None
+
+    def fit(self):
+        """Ширина панели по выбранному окну, не больше 60 процентов программы."""
+        page = self.current()
+        if page is None or self.paned is None:
+            return
+        self.root.update_idletasks()
+        total = self.paned.winfo_width()
+        if total < 50:
+            self.root.after(50, self.fit)
+            return
+        width = max(MIN_DOCK_WIDTH, min(page.wanted_width(), int(total * 0.6)))
+        try:
+            self.paned.sashpos(0, total - width)
+        except tk.TclError:
+            pass
+
+    def _tab_at(self, event):
+        if "tabclose" not in self.notebook.identify(event.x, event.y):
+            return None
+        try:
+            return self.notebook.index(f"@{event.x},{event.y}")
+        except tk.TclError:
+            return None
+
+    def _press(self, event):
+        index = self._tab_at(event)
+        if index is None:
+            return None
+        self.notebook.state(["pressed"])
+        self._pressed = index
+        return "break"
+
+    def _release(self, event):
+        if self._pressed is None:
+            return None
+        pressed, self._pressed = self._pressed, None
+        self.notebook.state(["!pressed"])
+        if self._tab_at(event) == pressed:
+            self._close(pressed)
+        return "break"
+
+    def _middle(self, event):
+        try:
+            index = self.notebook.index(f"@{event.x},{event.y}")
+        except tk.TclError:
+            return
+        self._close(index)
+
+    def _close(self, index):
+        page = self.notebook.nametowidget(self.notebook.tabs()[index])
+        command = getattr(page, "_close_command", page.destroy)
+        command()
 
 
 class InnerWindow(ttk.Frame):
-    """Рамка с заголовком; дочерние виджеты пакуются в неё, как в Toplevel."""
-
-    _styled = False
+    """Вкладка панели окон; дочерние виджеты пакуются в неё, как в Toplevel."""
 
     def __init__(self, master, title="", width=640, height=480):
         self.app_root = master.winfo_toplevel()
-        if not InnerWindow._styled:
-            # Окно со скруглением 14, тонким краем и мягкой тенью, как парящие панели.
-            theme.hud_style(ttk.Style(self.app_root), "Window", "#ffffff", radius=14)
-            InnerWindow._styled = True
-        # Отступ 8 пикселей держит содержимое внутри скруглённых углов.
-        super().__init__(self.app_root, style="Window.TFrame", padding=8)
+        self.dock = Dock.of(self.app_root)
+        super().__init__(self.dock.notebook, style="Dock.TFrame", padding=(8, 10, 8, 8))
         self._close_command = self.destroy
         self._key_tag = f"InnerWindow{id(self)}"
         self._size = (width, height)
-        self._normal = None
-        self._minimized = False
-        self.bar = tk.Frame(self, bg=TITLE_BG, height=38)
-        self.bar.pack(side=tk.TOP, fill=tk.X)
-        self.bar.pack_propagate(False)
-        # Одна аккуратная кнопка закрытия справа; двойной щелчок по заголовку разворачивает окно.
-        close = tk.Label(self.bar, text="✕", bg=TITLE_BG, fg=theme.MUTED, font=theme.font(11), width=3, cursor="hand2")
-        close.pack(side=tk.RIGHT, padx=(0, 8), pady=7)
-        close.bind("<Button-1>", lambda _event: self._close_command())
-        close.bind("<Enter>", lambda _event: close.configure(bg=theme.FILL, fg=theme.TEXT))
-        close.bind("<Leave>", lambda _event: close.configure(bg=TITLE_BG, fg=theme.MUTED))
-        self._title = tk.Label(self.bar, text=title, bg=TITLE_BG, fg=theme.TEXT, font=theme.font(11, "bold"), padx=14)
-        self._title.pack(side=tk.LEFT)
-        for widget in (self.bar, self._title):
-            widget.bind("<ButtonPress-1>", self._drag_start)
-            widget.bind("<B1-Motion>", self._drag_move)
-            widget.bind("<Double-Button-1>", lambda _event: self.toggle_maximize())
-        self.bind("<Button-1>", lambda _event: self.lift(), add="+")
-        # Пока окно наполняется, оно стоит за краем экрана: пустая рамка не мелькает.
-        # На место окно встаёт, когда содержимое готово и размер подогнан.
-        self._shown = False
-        self.place(x=-20000, y=-20000, width=width, height=height)
-        # Таймер, а не after_idle: update_idletasks при наполнении окна не покажет его раньше времени.
-        self.after(1, self.reveal)
-        self.lift()
+        self.dock.add(self, title)
+        self.bind("<Destroy>", self._on_destroy, add="+")
+        self.bind_keys("<Control-w>", lambda _event: self._close_command())
+        self.after_idle(self.reveal)
         self.focus_set()
 
+    def wanted_width(self):
+        try:
+            return max(self._size[0], self.winfo_reqwidth())
+        except tk.TclError:
+            return self._size[0]
+
+    def _on_destroy(self, event):
+        if event.widget is self:
+            self.app_root.after_idle(self.dock.hide_if_empty)
+
     def reveal(self):
-        """Ставит окно по центру программы по его итоговому размеру."""
-        if self._shown or not self.winfo_exists():
+        """Выбирает вкладку и подгоняет ширину панели."""
+        if not self.winfo_exists():
             return
-        self._shown = True
-        width, height = self._size
-        x = max(10, (self.app_root.winfo_width() - width) // 2)
-        y = max(40, (self.app_root.winfo_height() - height) // 3)
-        self.place_configure(x=x, y=y, width=width, height=height)
+        self.apply_key_tags()
+        self.lift()
+
+    def lift(self, *_args):
+        if self.winfo_exists() and self.dock.notebook.winfo_exists():
+            self.dock.notebook.select(self)
+            self.dock.fit()
+
+    tkraise = lift
 
     # --- совместимость с tk.Toplevel ---------------------------------
     def title(self, text=None):
         if text is None:
-            return self._title.cget("text")
-        self._title.configure(text=text)
+            return self.dock.notebook.tab(self, "text")
+        self.dock.notebook.tab(self, text=text)
         return None
 
     def geometry(self, spec=None):
         if spec is None:
-            return f"{self.winfo_width()}x{self.winfo_height()}+{self.winfo_x()}+{self.winfo_y()}"
-        size, _, rest = spec.partition("+")
-        info = self.place_info()
-        width, height = int(info.get("width") or self._size[0]), int(info.get("height") or self._size[1])
+            return f"{self.winfo_width()}x{self.winfo_height()}+0+0"
+        size = spec.partition("+")[0]
         if "x" in size:
             width, height = (int(v) for v in size.split("x"))
             self._size = (width, height)
-        if not rest and not self._shown:
-            # Окно ещё за краем экрана: запоминаем размер, на место его поставит reveal.
-            self.place_configure(width=width, height=height)
-            return None
-        self._shown = True
-        x, y = int(float(info.get("x", 0))), int(float(info.get("y", 0)))
-        if rest:
-            parts = rest.split("+")
-            x, y = int(parts[0]), int(parts[1]) if len(parts) > 1 else y
-            root_x, root_y = self.app_root.winfo_rootx(), self.app_root.winfo_rooty()
-            # Координаты экрана переводятся в координаты программы и не выходят за её края.
-            if x >= root_x and y >= root_y:
-                x, y = x - root_x, y - root_y
-        x = max(0, min(x, max(0, self.app_root.winfo_width() - 80)))
-        y = max(0, min(y, max(0, self.app_root.winfo_height() - 40)))
-        self.place(x=x, y=y, width=width, height=height, relwidth=0, relheight=0)
+            self.dock.fit()
         return None
 
     def resizable(self, *_args):
@@ -120,12 +201,18 @@ class InnerWindow(ttk.Frame):
         self.update_idletasks()
 
     def fit_to_content(self, min_width=0):
-        """Высота и ширина окна по содержимому: без пустого места внизу."""
+        """Ширина панели по содержимому окна."""
         self.update_idletasks()
-        width = max(min_width, self.winfo_reqwidth())
-        height = self.winfo_reqheight()
-        self._size = (width, height)
-        self.place_configure(width=width, height=height)
+        self._size = (max(min_width, self.winfo_reqwidth()), self.winfo_reqheight())
+        self.apply_key_tags()
+        if self.dock.current() is self:
+            self.dock.fit()
+
+    def toggle_maximize(self):
+        self.lift()
+
+    def toggle_minimize(self):
+        self.lift()
 
     # --- клавиши ----------------------------------------------------
     def bind_keys(self, sequence, func):
@@ -141,76 +228,32 @@ class InnerWindow(ttk.Frame):
         for child in widget.winfo_children():
             self.apply_key_tags(child)
 
-    # --- управление окном ---------------------------------------------
-    def toggle_maximize(self):
-        if self._minimized:
-            self.toggle_minimize()
-        if self._normal is None:
-            self._normal = dict(self.place_info())
-            self.place(x=0, y=0, relwidth=1, relheight=1, width=0, height=0)
-        else:
-            info, self._normal = self._normal, None
-            self.place(
-                x=info.get("x", 40),
-                y=info.get("y", 40),
-                width=info.get("width", self._size[0]),
-                height=info.get("height", self._size[1]),
-                relwidth=0,
-                relheight=0,
-            )
-        self.lift()
 
-    def toggle_minimize(self):
-        if not self._minimized:
-            self._restore = dict(self.place_info())
-            self._minimized = True
-            self.place(x=8, y=self.app_root.winfo_height() - 52, width=280, height=46, relwidth=0, relheight=0)
-        else:
-            info = self._restore
-            self._minimized = False
-            self.place(
-                x=info.get("x", 40),
-                y=info.get("y", 40),
-                width=info.get("width", self._size[0]),
-                height=info.get("height", self._size[1]),
-                relwidth=info.get("relwidth", 0),
-                relheight=info.get("relheight", 0),
-            )
-        self.lift()
-
-    def _drag_start(self, event):
-        self.lift()
-        self._drag = (event.x_root, event.y_root, self.winfo_x(), self.winfo_y())
-
-    def _drag_move(self, event):
-        if self._normal is not None or self._minimized:
-            return
-        start_x, start_y, x, y = self._drag
-        x = x + event.x_root - start_x
-        y = y + event.y_root - start_y
-        x = max(-self.winfo_width() + 120, min(x, self.app_root.winfo_width() - 120))
-        y = max(0, min(y, self.app_root.winfo_height() - 32))
-        self.place_configure(x=x, y=y)
+_card_styled = False
 
 
 def ask(master, title, text, buttons=(("Да", True), ("Нет", False)), cancel=None, width=340):
-    """Узкое окно подтверждения внутри программы: текст переносится, кнопки справа.
+    """Короткое подтверждение карточкой по центру программы, без отдельного окна.
 
-    buttons идут слева направо, последняя кнопка главная. Крестик и Escape возвращают cancel.
+    buttons идут слева направо, последняя кнопка главная. Escape возвращает cancel.
     """
-    window = InnerWindow(master, title, width, 160)
+    global _card_styled
+    root = master.winfo_toplevel()
+    if not _card_styled:
+        theme.hud_style(ttk.Style(root), "Window", "#ffffff", radius=14)
+        _card_styled = True
+    card = ttk.Frame(root, style="Window.TFrame", padding=8)
     result = {"value": cancel}
-    body = ttk.Frame(window, padding=(16, 4, 16, 14), style="Surface.TFrame")
+    body = ttk.Frame(card, padding=(16, 10, 16, 14), style="Surface.TFrame")
     body.pack(fill=tk.BOTH, expand=True)
-    ttk.Label(body, text=text, wraplength=width - 50, justify=tk.LEFT, style="Surface.TLabel").pack(
-        anchor="w", fill=tk.X
-    )
+    ttk.Label(body, text=title, font=theme.font(11, "bold"), style="Surface.TLabel").pack(anchor="w", pady=(0, 6))
+    ttk.Label(body, text=text, wraplength=width - 50, justify=tk.LEFT, style="Surface.TLabel").pack(anchor="w", fill=tk.X)
     row = ttk.Frame(body, style="Surface.TFrame")
     row.pack(fill=tk.X, pady=(14, 0))
 
     def choose(value):
         result["value"] = value
-        window.destroy()
+        card.destroy()
 
     for index, (label, value) in enumerate(reversed(buttons)):
         style = "Primary.TButton" if index == 0 else "TButton"
@@ -218,12 +261,21 @@ def ask(master, title, text, buttons=(("Да", True), ("Нет", False)), cancel
         button.pack(side=tk.RIGHT, padx=(0, 0 if index == 0 else 6))
         if index == 0:
             button.focus_set()
-    window.protocol("WM_DELETE_WINDOW", lambda: choose(cancel))
-    window.bind_keys("<Escape>", lambda _event: choose(cancel))
-    window.bind_keys("<Return>", lambda _event: choose(buttons[-1][1]))
-    window.fit_to_content(min_width=width)
-    root = window.app_root
-    window.reveal()
-    window.grab_set()
-    root.wait_window(window)
+    card.update_idletasks()
+    w = max(width, card.winfo_reqwidth())
+    h = card.winfo_reqheight()
+    x = max(10, (root.winfo_width() - w) // 2)
+    y = max(40, (root.winfo_height() - h) // 3)
+    card.place(x=x, y=y, width=w, height=h)
+    card.lift()
+    tag = f"AskCard{id(card)}"
+    card.bind_class(tag, "<Escape>", lambda _event: choose(cancel))
+    card.bind_class(tag, "<Return>", lambda _event: choose(buttons[-1][1]))
+    stack = [card]
+    while stack:
+        widget = stack.pop()
+        widget.bindtags((tag,) + widget.bindtags())
+        stack.extend(widget.winfo_children())
+    card.grab_set()
+    root.wait_window(card)
     return result["value"]

@@ -416,8 +416,12 @@ class ToolbarMixin:
         # Рабочая область занимает всю ширину после панели инструментов.
         ttk.Style().layout("Hidden.TNotebook.Tab", [])
         ttk.Style().configure("Hidden.TNotebook", tabmargins=0, borderwidth=0)
-        self.notebook = ttk.Notebook(workspace_frame, style="Hidden.TNotebook")
-        self.notebook.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        # Справа закреплённая панель окон с вкладками, inner_window.Dock; появляется с первым окном.
+        self.workspace_paned = ttk.PanedWindow(workspace_frame, orient=tk.HORIZONTAL)
+        self.workspace_paned.pack(fill=tk.BOTH, expand=True)
+        self.root._dock_paned = self.workspace_paned
+        self.notebook = ttk.Notebook(self.workspace_paned, style="Hidden.TNotebook")
+        self.workspace_paned.add(self.notebook, weight=1)
 
         # Вкладка 1: Схема
         self.tab_schema = ttk.Frame(self.notebook)
