@@ -31,12 +31,12 @@ def get_geometry(
     upper_count, lower_count = split_counts(max(0, lines - count), 2)
     upper_split = split_counts(upper_count, 2)
     lower_split = split_counts(lower_count, 2)
-    core_left, core_right = chain_xs[0] - 20, chain_xs[-1] + TAP_OFFSET + 20
+    core_left, core_right = chain_xs[0] - 23, chain_xs[-1] + TAP_OFFSET + 23
     upper_xs = [core_left - BAY * (i + 0.5) for i in range(upper_split[0])] + [
         core_right + BAY * (i + 0.5) for i in range(upper_split[1])
     ]
-    upper_left = min([core_left] + [lx - 20 for lx in upper_xs])
-    upper_right = max([core_right] + [lx + 20 for lx in upper_xs])
+    upper_left = min([core_left] + [lx - 23 for lx in upper_xs])
+    upper_right = max([core_right] + [lx + 23 for lx in upper_xs])
     lower_xs = [upper_left - BAY * (i + 0.5) for i in range(lower_split[0])] + [
         upper_right + BAY * (i + 0.5) for i in range(lower_split[1])
     ]
@@ -44,8 +44,8 @@ def get_geometry(
     lower = g.bus(
         "2С",
         lower_y,
-        min([upper_left] + [lx - 20 for lx in lower_xs]),
-        max([upper_right] + [lx + 20 for lx in lower_xs]),
+        min([upper_left] + [lx - 23 for lx in lower_xs]),
+        max([upper_right] + [lx + 23 for lx in lower_xs]),
     )
     for line_x in upper_xs:
         line_cell(g, line_x, y - TOP - 15, g.tap(upper, line_x))

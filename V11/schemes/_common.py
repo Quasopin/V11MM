@@ -8,6 +8,10 @@
 BREAKER_SIZE = 12
 DISCONNECTOR_SIZE = 10
 TRANSFORMER_LEAD = 15
+# Присоединение не стоит на краю шины: от крайнего отвода до конца шины полшага ячейки 46.
+BUS_END_MARGIN = 23.0
+# Самая короткая шина вмещает два присоединения: шаг ячейки и по полшага с краёв.
+BUS_MIN_LENGTH = 92.0
 TOL = 0.6
 
 LOW_SIDE_COLOR = "#15803d"  # 10 кВ и ниже: зелёный
@@ -515,6 +519,7 @@ class SchemeGraph:
         mid_wire_set = set(range(mid_wires, mid_wires + wire_count))
         mid_chain_set = set(range(mid_chains, mid_chains + chain_count))
         mid_load_set = set(range(mid_loads, mid_loads + load_count))
+        self._trim_buses()
         primitives = []
         anchors = []  # (точка, электрический узел, что это)
         devices = []
@@ -619,6 +624,32 @@ class SchemeGraph:
         self._check_topology(anchors)
         verify_geometry(primitives, anchors, devices)
         return primitives
+
+    def _trim_buses(self, margin=BUS_END_MARGIN, min_length=BUS_MIN_LENGTH):
+        """Шина не длиннее, чем нужно её присоединениям: отводы на margin от края, полшага ячейки.
+
+        Отвод, стоящий ровно на краю, это связь с соседней секцией, такой край не двигается.
+        Шина не короче min_length, это два присоединения, и не длиннее, чем была.
+        """
+        for bus in self.buses:
+            xs = []
+            for points in self.wires:
+                xs += [x for x, y in (points[0], points[-1]) if abs(y - bus.y) <= TOL]
+            for a, b, *_rest in self.chains:
+                xs += [n.x for n in (a, b) if abs(n.y - bus.y) <= TOL]
+            xs = [x for x in xs if bus.left - TOL <= x <= bus.right + TOL]
+            if not xs:
+                continue
+            lo, hi = min(xs), max(xs)
+            left = bus.left if lo - bus.left <= TOL else max(bus.left, lo - margin)
+            right = bus.right if bus.right - hi <= TOL else min(bus.right, hi + margin)
+            short = min_length - (right - left)
+            if short > 0:
+                grow_left = min(short / 2, left - bus.left)
+                left -= grow_left
+                right = min(bus.right, right + short - grow_left)
+                left = max(bus.left, left - max(0.0, min_length - (right - left)))
+            bus.left, bus.right = left, right
 
     def _check_topology(self, anchors):
         degree = {}
@@ -894,4 +925,4 @@ def clamp_lines(code, transformers, lines):
 
 
 _BUS_SCHEMES = {"9", "9Н", "9АН", "12", "12Н", "13", "13Н", "14", "15", "16", "17"}
-_BUS_MIN_DRAWN = {"9": 2, "12": 2, "14": 2, "15": 2, "16": 3, "17": 2}
+_BUS_MIN_DRAWN = {"9": 2, "12": 2, "14": 2}

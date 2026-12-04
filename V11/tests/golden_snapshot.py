@@ -185,6 +185,10 @@ def gui_snapshot(app, out):
 
     for name in ("showerror", "showinfo", "showwarning", "askyesno", "askokcancel", "askyesnocancel"):
         setattr(messagebox, name, no_dialog)
+    # Эталон снят на обзоре 20 схем: пример проекта при запуске здесь отключён.
+    from grid_substation_cad.ui import window_actions
+
+    window_actions.EXAMPLE_FILE = ""
     root = tk.Tk()
     root.geometry("1400x900+0+0")
     window = app.MainWindow(root)

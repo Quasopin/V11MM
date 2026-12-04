@@ -224,9 +224,35 @@ class LineRoutingMixin:
             end_port = min(ports, key=lambda port: abs(port[0] - x1) + abs(port[1] - y1))
         ax, ay, start_nx, start_ny = start_port
         bx, by, end_nx, end_ny = end_port
-        clearance = 48.0 if display_mode in {"Упрощённая динамическая", "Упрощённая статическая"} else 40.0
-        start_stub = (ax + start_nx * clearance, ay + start_ny * clearance)
-        end_stub = (bx + end_nx * clearance, by + end_ny * clearance)
+        simplified = display_mode in {"Упрощённая динамическая", "Упрощённая статическая"}
+        clearance = 48.0 if simplified else 40.0
+
+        def frame_of(sub):
+            bounds = obstacle_bounds.get(id(sub)) if obstacle_bounds is not None else None
+            return bounds or cls.get_substation_geometry_bounds(sub)
+
+        def stub_length(px, py, nx, ny, frame):
+            """Стаб от ввода по нормали до края полной рамки своей ПС, с подписями, плюс 20 px."""
+            if simplified:
+                return clearance
+            left, top, right, bottom = frame
+            if nx > 0.5:
+                edge = right - px
+            elif nx < -0.5:
+                edge = px - left
+            elif ny > 0.5:
+                edge = bottom - py
+            elif ny < -0.5:
+                edge = py - top
+            else:
+                return clearance
+            # Не короче прежних 40 px: у плотных рядов ПС ЛЭП иначе жмутся к шинам и чаще пересекаются.
+            return max(clearance, edge + 20.0)
+
+        start_len = stub_length(ax, ay, start_nx, start_ny, frame_of(s1))
+        end_len = stub_length(bx, by, end_nx, end_ny, frame_of(s2))
+        start_stub = (ax + start_nx * start_len, ay + start_ny * start_len)
+        end_stub = (bx + end_nx * end_len, by + end_ny * end_len)
 
         lane_offset = (line_index - (total_lines - 1) / 2.0) * 20.0
         obstacle_rects = []
@@ -499,7 +525,15 @@ class LineRoutingMixin:
                     ys.extend((primitive[2] - 7, primitive[2] + 7))
             return (min(xs) - 14, min(ys) - 14, max(xs) + 14, max(ys) + 14)
 
-        own_rects = [electrical_rect(s1), electrical_rect(s2)]
+        if simplified:
+            own_rects = [electrical_rect(s1), electrical_rect(s2)]
+        else:
+            # Своя ПС целиком, с номерами шин, Т1, названием и комментарием, с запасом 10 px:
+            # ЛЭП заходит в неё только стабом от ввода.
+            own_rects = [
+                (left - 10, top - 10, right + 10, bottom + 10)
+                for left, top, right, bottom in (frame_of(s1), frame_of(s2))
+            ]
 
         def reverses(points):
             """Линия не должна разворачиваться назад по той же оси."""
@@ -517,27 +551,49 @@ class LineRoutingMixin:
                     return True
             return False
 
-        def crosses_own_substation(points):
-            """Линия касается своей ПС только вводом: первый отрезок может
-            выходить из начальной ПС, последний входить в конечную."""
-            segments = list(zip(points, points[1:]))
-            start_rect, end_rect = own_rects
-            for index, ((px1, py1), (px2, py2)) in enumerate(segments):
-                rects = []
-                if index != 0:
-                    rects.append(start_rect)
-                if index != len(segments) - 1:
-                    rects.append(end_rect)
-                for left, top, right, bottom in rects:
-                    if abs(px1 - px2) <= 0.1:
-                        if left < px1 < right and max(min(py1, py2), top) < min(max(py1, py2), bottom):
-                            return True
-                    elif top < py1 < bottom and max(min(px1, px2), left) < min(max(px1, px2), right):
+        default_stubs = (((ax, ay), start_stub), ((bx, by), end_stub))
+
+        def subtract(intervals, low, high):
+            result = []
+            for a, b in intervals:
+                if high <= a or low >= b:
+                    result.append((a, b))
+                    continue
+                if a < low:
+                    result.append((a, low))
+                if high < b:
+                    result.append((high, b))
+            return result
+
+        def crosses_own_substation(points, stubs=None):
+            """Линия касается своей ПС только стабом от ввода: от проверки освобождён лишь участок
+            стаба, а не весь слитый с ним отрезок, поэтому длинный последний отрезок не идёт по шинам."""
+            stubs = stubs or default_stubs
+            for (px1, py1), (px2, py2) in zip(points, points[1:]):
+                vertical = abs(px1 - px2) <= 0.1
+                if not vertical and abs(py1 - py2) > 0.1:
+                    continue
+                for left, top, right, bottom in own_rects:
+                    if vertical:
+                        if not left < px1 < right:
+                            continue
+                        intervals = [(max(min(py1, py2), top), min(max(py1, py2), bottom))]
+                        for (sx1, sy1), (sx2, sy2) in stubs:
+                            if abs(sx1 - sx2) <= 0.1 and abs(sx1 - px1) <= 0.1:
+                                intervals = subtract(intervals, min(sy1, sy2), max(sy1, sy2))
+                    else:
+                        if not top < py1 < bottom:
+                            continue
+                        intervals = [(max(min(px1, px2), left), min(max(px1, px2), right))]
+                        for (sx1, sy1), (sx2, sy2) in stubs:
+                            if abs(sy1 - sy2) <= 0.1 and abs(sy1 - py1) <= 0.1:
+                                intervals = subtract(intervals, min(sx1, sx2), max(sx1, sx2))
+                    if any(high - low > 0.5 for low, high in intervals):
                         return True
             return False
 
-        def acceptable(raw_points, route):
-            return not (reverses(raw_points) or crosses_obstacle(route) or crosses_own_substation(route))
+        def acceptable(raw_points, route, stubs=None):
+            return not (reverses(raw_points) or crosses_obstacle(route) or crosses_own_substation(route, stubs))
 
         horizontal_lanes = {ay, by, (start_stub[1] + end_stub[1]) / 2.0 + lane_offset}
         vertical_lanes = {ax, bx, (start_stub[0] + end_stub[0]) / 2.0 + lane_offset}
@@ -587,9 +643,19 @@ class LineRoutingMixin:
             else (start_stub[0] + end_stub[0]) / 2.0 + lane_offset
         )
 
+        # Габарит, охватывающий оба стаба: уход трассы за него означает петлю вверх и обратно вниз.
+        box_left, box_right = min(start_stub[0], end_stub[0]), max(start_stub[0], end_stub[0])
+        box_top, box_bottom = min(start_stub[1], end_stub[1]), max(start_stub[1], end_stub[1])
+
+        def excursion(route):
+            return max(
+                max(0.0, box_left - px, px - box_right) + max(0.0, box_top - py, py - box_bottom) for px, py in route
+            )
+
         def base_score(route):
             length = sum(abs(end[0] - start[0]) + abs(end[1] - start[1]) for start, end in zip(route, route[1:]))
             bends = max(0, len(route) - 2)
+            loop = excursion(route) * 2.0
             if horizontal:
                 lane_coordinates = [start[1] for start, end in zip(route, route[1:]) if abs(start[1] - end[1]) <= 0.1]
             else:
@@ -603,8 +669,8 @@ class LineRoutingMixin:
                 else preferred_lane
             )
             if total_lines > 1:
-                return length + abs(lane_coordinate - preferred_lane) * 4.0
-            return length + bends * 24.0 + abs(lane_coordinate - preferred_lane) * 0.25
+                return length + loop + bends * 24.0 + abs(lane_coordinate - preferred_lane) * 4.0
+            return length + loop + bends * 24.0 + abs(lane_coordinate - preferred_lane) * 0.25
 
         # Варианты проверяются от самого короткого: пересечения только добавляют к оценке,
         # поэтому дальше лучшего уже найденного смотреть не нужно, выбор тот же, что при полном переборе.
@@ -762,8 +828,8 @@ class LineRoutingMixin:
             return list(reversed(path))
 
         if grid_rects:
-            for start_distance in (clearance, clearance + 40.0, clearance + 80.0):
-                for end_distance in (clearance, clearance + 40.0, clearance + 80.0):
+            for start_distance in (start_len, start_len + 40.0, start_len + 80.0):
+                for end_distance in (end_len, end_len + 40.0, end_len + 80.0):
                     start = (ax + start_nx * start_distance, ay + start_ny * start_distance)
                     end = (bx + end_nx * end_distance, by + end_ny * end_distance)
                     inner_path = find_grid_path(start, end)
@@ -771,7 +837,7 @@ class LineRoutingMixin:
                         continue
                     raw = [(ax, ay), *inner_path, (bx, by)]
                     route = compact(raw)
-                    if acceptable(raw, route):
+                    if acceptable(raw, route, (((ax, ay), start), ((bx, by), end))):
                         return route
 
         # Последний вариант: обход своих ПС сбоку без разворота назад.
@@ -854,7 +920,7 @@ class LineRoutingMixin:
             # ЛЭП занимают ячейки по порядку слева направо, как стоят ПС на другом конце:
             # при переносе ПС линия переезжает в ближнюю ячейку и линии внутри ПС не перекрещиваются.
             order = sorted(range(len(ports)), key=lambda index: (ports[index][0], ports[index][1]))
-            connections.sort(key=lambda item: (item[2].pos_scheme["x"], item[2].pos_scheme["y"]))
+            connections.sort(key=cls.fan_order_key(sub, ports))
             if len(connections) <= len(ports):
 
                 def cost(port_index, other):
@@ -928,6 +994,18 @@ class LineRoutingMixin:
             existing_routes.append((line, route))
             if route_index is not None:
                 cls.index_route(route_index, line, route)
+        existing_routes = cls.reroute_crossing_lines(
+            existing_routes,
+            routes,
+            line_metadata,
+            endpoint_ports,
+            substations,
+            substations_by_id,
+            obstacle_bounds,
+            display_mode,
+            obstacle_grid,
+            route_index,
+        )
         cls.separate_overlapping_routes(
             [route for _, route in existing_routes], routes, existing_routes, list(obstacle_bounds.values())
         )
@@ -947,6 +1025,142 @@ class LineRoutingMixin:
             route_index=route_index,
         )
         return routes
+
+    @staticmethod
+    def fan_order_key(sub, ports):
+        """Порядок соседних ПС для портов слева направо: пучок ЛЭП из одной ПС не перекрещивается.
+
+        Вводы сверху: сначала ПС слева снизу, затем слева, сверху, справа и справа снизу.
+        Вводы снизу: зеркально. Смешанные вводы: по координате x соседней ПС, как прежде."""
+        sx, sy = sub.pos_scheme["x"], sub.pos_scheme["y"]
+        normals = {round(port[3]) for port in ports}
+        if normals == {-1}:
+            sign = 1.0
+        elif normals == {1}:
+            sign = -1.0
+        else:
+            return lambda item: (item[2].pos_scheme["x"], item[2].pos_scheme["y"])
+
+        def key(item):
+            dx = item[2].pos_scheme["x"] - sx
+            dy = item[2].pos_scheme["y"] - sy
+            if abs(dx) < 1e-6 and abs(dy) < 1e-6:
+                return (0.0, 0.0)
+            angle = math.degrees(math.atan2(dx, sign * dy))
+            return ((-angle) % 360.0, dx)
+
+        return key
+
+    @classmethod
+    def route_crossing_count(cls, line, points, others, route_index=None):
+        """Число пересечений трассы с трассами других ЛЭП: крест и наложение на одной прямой."""
+        count = 0
+        pair = frozenset((str(line.from_subsyst), str(line.to_subsyst)))
+        for (ax1, ay1), (ax2, ay2) in zip(points, points[1:]):
+            a_left, a_right = min(ax1, ax2), max(ax1, ax2)
+            a_top, a_bottom = min(ay1, ay2), max(ay1, ay2)
+            if route_index is not None:
+                found = {}
+                for cell in cls.grid_cells(a_left - 0.2, a_top - 0.2, a_right + 0.2, a_bottom + 0.2):
+                    for other_pair, segment in route_index.get(cell, ()):
+                        if other_pair != pair:
+                            found[id(segment)] = segment[:4]
+                candidates = found.values()
+            else:
+                candidates = others
+            a_vertical = abs(ax1 - ax2) <= 0.1
+            for bx1, by1, bx2, by2 in candidates:
+                if a_right < min(bx1, bx2) or a_left > max(bx1, bx2):
+                    continue
+                if a_bottom < min(by1, by2) or a_top > max(by1, by2):
+                    continue
+                b_vertical = abs(bx1 - bx2) <= 0.1
+                if a_vertical != b_vertical:
+                    vx, vy1, vy2, hy, hx1, hx2 = (
+                        (ax1, ay1, ay2, by1, bx1, bx2) if a_vertical else (bx1, by1, by2, ay1, ax1, ax2)
+                    )
+                    if min(hx1, hx2) < vx < max(hx1, hx2) and min(vy1, vy2) < hy < max(vy1, vy2):
+                        count += 1
+                elif a_vertical and abs(ax1 - bx1) <= 0.1:
+                    if min(a_bottom, max(by1, by2)) - max(a_top, min(by1, by2)) > 8:
+                        count += 1
+                elif not a_vertical and abs(ay1 - by1) <= 0.1:
+                    if min(a_right, max(bx1, bx2)) - max(a_left, min(bx1, bx2)) > 8:
+                        count += 1
+        return count
+
+    @classmethod
+    def unindex_route(cls, route_index, line, points):
+        pair = frozenset((str(line.from_subsyst), str(line.to_subsyst)))
+        for (bx1, by1), (bx2, by2) in zip(points, points[1:]):
+            box = (min(bx1, bx2) - 0.2, min(by1, by2) - 0.2, max(bx1, bx2) + 0.2, max(by1, by2) + 0.2)
+            for cell in cls.grid_cells(*box):
+                items = route_index.get(cell)
+                if items:
+                    route_index[cell] = [
+                        item for item in items if not (item[0] == pair and item[1][:4] == (bx1, by1, bx2, by2))
+                    ]
+
+    @classmethod
+    def reroute_crossing_lines(
+        cls,
+        existing_routes,
+        routes,
+        line_metadata,
+        endpoint_ports,
+        substations,
+        substations_by_id,
+        obstacle_bounds,
+        display_mode,
+        obstacle_grid,
+        route_index,
+    ):
+        """Второй проход: каждая ЛЭП с пересечениями перекладывается с учётом всех остальных трасс,
+        если новая трасса пересекает их реже. Первый проход видел только ЛЭП, проложенные раньше."""
+        if len(existing_routes) < 2:
+            return existing_routes
+        result = list(existing_routes)
+
+        def segments_of(points):
+            return [(x1, y1, x2, y2) for (x1, y1), (x2, y2) in zip(points, points[1:])]
+
+        own_segments = {id(line): segments_of(route) for line, route in result}
+        for position, (line, route) in enumerate(result):
+            if route_index is None:
+                others = [segment for other, _ in result if other is not line for segment in own_segments[id(other)]]
+            else:
+                others = None
+            before = cls.route_crossing_count(line, route, others, route_index)
+            if not before:
+                continue
+            start = substations_by_id.get(str(line.from_subsyst))
+            end = substations_by_id.get(str(line.to_subsyst))
+            line_index, total_lines = line_metadata[id(line)]
+            if route_index is not None:
+                cls.unindex_route(route_index, line, route)
+            candidate = cls.calculate_line_route(
+                start,
+                end,
+                line_index=line_index,
+                total_lines=total_lines,
+                obstacles=substations,
+                obstacle_bounds=obstacle_bounds,
+                existing_routes=[item for item in result if item[0] is not line],
+                start_port=endpoint_ports[(id(line), "start")],
+                end_port=endpoint_ports[(id(line), "end")],
+                display_mode=display_mode,
+                obstacle_grid=obstacle_grid,
+                route_index=route_index,
+            )
+            after = cls.route_crossing_count(line, candidate, others, route_index)
+            if after < before:
+                route = candidate
+                routes[id(line)] = route
+                result[position] = (line, route)
+                own_segments[id(line)] = segments_of(route)
+            if route_index is not None:
+                cls.index_route(route_index, line, route)
+        return result
 
     @classmethod
     def orthogonal_route(cls, points):
@@ -1266,12 +1480,24 @@ class LineRoutingMixin:
             ]
 
         placed = []
+        # Изломы уже размещённых ЛЭП: общая точка излома у разных ЛЭП запрещена,
+        # иначе две линии сходятся в одном углу и читаются как одна.
+        placed_bends = set()
+
+        def bend_key(point):
+            return (round(point[0] / 4.0), round(point[1] / 4.0))
+
+        def shares_bend(point):
+            kx, ky = bend_key(point)
+            return any((kx + ox, ky + oy) in placed_bends for ox in (-1, 0, 1) for oy in (-1, 0, 1))
+
         for line, route in existing_routes:
             points = [tuple(map(float, point)) for point in route]
             own = own_stations(points)
             for index in range(1, len(points) - 2):
                 segment = (points[index], points[index + 1])
-                if not any(overlaps(segment, other) for other in near_placed(segment)):
+                bend_clash = shares_bend(points[index]) or (index + 1 < len(points) - 1 and shares_bend(points[index + 1]))
+                if not bend_clash and not any(overlaps(segment, other) for other in near_placed(segment)):
                     continue
                 horizontal = abs(segment[0][1] - segment[1][1]) < 0.5
                 # Сначала с обычным зазором; в узком проходе между ПС — с малым шагом и зазором 8.
@@ -1288,6 +1514,8 @@ class LineRoutingMixin:
                     neighbours = [(points[index - 1], moved[0]), (moved[1], points[index + 2])]
                     if hits_station(moved) or any(hits_station(part, own) for part in neighbours):
                         continue
+                    if shares_bend(moved[0]) or shares_bend(moved[1]):
+                        continue
                     # Сначала ищется сдвиг, после которого и соседние отрезки ни с чем не совпадают.
                     if not any(
                         overlaps(part, other, gap)
@@ -1297,4 +1525,5 @@ class LineRoutingMixin:
                         points[index], points[index + 1] = moved
                         break
             add_placed(segments(points))
+            placed_bends.update(bend_key(point) for point in points[1:-1])
             routes[id(line)] = points

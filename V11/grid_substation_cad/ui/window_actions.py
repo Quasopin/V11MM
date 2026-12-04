@@ -1,8 +1,10 @@
 """Команды окна: раскладки, режим отображения, добавление и удаление объектов."""
 
+import os
 from tkinter import messagebox
 
 from grid_substation_cad.core.models import PowerLineModel
+from grid_substation_cad.paths import EXAMPLE_FILE
 from grid_substation_cad.render.engine import RenderEngine
 from grid_substation_cad.ui import advice
 from grid_substation_cad.ui.dialogs import LineDialog, SubstationDialog
@@ -13,16 +15,40 @@ class WindowActionsMixin:
     """Часть MainWindow. Команды окна: раскладки, режим отображения, добавление и удаление объектов."""
 
     def init_demo_data(self):
+        """При запуске открывается пример проекта; без файла примера обзор 20 типовых схем."""
+        self.example_loaded = False
+        if os.path.exists(EXAMPLE_FILE):
+            try:
+                self.project.load_from_json(EXAMPLE_FILE)
+                self.example_loaded = True
+                return
+            except Exception:
+                self.project.substations, self.project.lines = [], []
         self.project.init_demo_20_schemes()
 
-    def apply_initial_demo_layout(self, attempt=0):
+    def open_example(self):
+        """Файл, Пример проекта: открыть заново; сохранение спросит новое имя, пример не перезаписывается."""
+        self.open_project(EXAMPLE_FILE)
+        if getattr(self, "project_path", None) == EXAMPLE_FILE:
+            self.project_path = None
+
+    def apply_initial_demo_layout(self, attempt=0, marker=None):
+        # Пока ждали размер окна, пользователь мог открыть или импортировать файл:
+        # тогда пример не раскладывается и масштаб файла не сбрасывается.
+        current = (id(self.project), len(self.project.substations), len(self.project.lines))
+        if marker is None:
+            marker = current
+        elif marker != current:
+            return
         # Окно ещё не получило размер: ждём, иначе чертёж центруется по ширине 1 пиксель и уезжает вправо.
         if self.canvas_schema.winfo_width() < 50 and attempt < 40:
-            self.root.after(50, lambda: self.apply_initial_demo_layout(attempt + 1))
+            self.root.after(50, lambda: self.apply_initial_demo_layout(attempt + 1, marker))
             return
         width = max(1000, self.canvas_schema.winfo_width())
         height = max(700, self.canvas_schema.winfo_height())
-        self.project.apply_force_directed_layout(width=width, height=height)
+        # У примера раскладка сохранена в файле, у обзора схем она строится здесь.
+        if not getattr(self, "example_loaded", False):
+            self.project.apply_force_directed_layout(width=width, height=height)
         self.schema_view_ready = False
         # При запуске пример показан целиком и по центру окна.
         self.zoom_schema_fit()
@@ -30,6 +56,9 @@ class WindowActionsMixin:
         self.reset_history()
 
     def set_display_mode(self, mode):
+        # У развёрнутого и упрощённого видов своя ручная правка: начатая правка закрывается до смены вида.
+        if getattr(self, "edit_sub", None) is not None and mode != self.project.display_mode:
+            self.finish_edit_scheme(switch_tool=False)
         self.project.display_mode = mode
         self.cmb_mode.set(self.project.display_mode)
         # ЛЭП и отпайки добавляются во всех режимах: трассу строит общий алгоритм для любого режима.
@@ -42,7 +71,10 @@ class WindowActionsMixin:
     def apply_hierarchical_layout(self):
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        self.project.apply_hierarchical_layout(width=w, height=h)
+        # Связанные ЛЭП ПС держатся вместе по связным компонентам, ПС без связей отдельным блоком ниже.
+        self.project.apply_layout_by_components(
+            lambda: self.project.apply_hierarchical_layout(width=w, height=h), width=w, height=h
+        )
         self.project.sheet_frame = None
         self.layout_method = "hierarchy"
         self.schema_view_ready = False
@@ -52,7 +84,7 @@ class WindowActionsMixin:
     def run_layout(self, method, title, **kwargs):
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        method(width=w, height=h, **kwargs)
+        self.project.apply_layout_by_components(lambda: method(width=w, height=h, **kwargs), width=w, height=h)
         self.project.sheet_frame = None
         self.layout_method = "links"
         self.schema_view_ready = False
@@ -122,14 +154,24 @@ class WindowActionsMixin:
             return
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        methods = (
-            ("По связям", lambda: project.apply_force_directed_layout(width=w, height=h)),
-            ("Фрюхтерман и Рейнгольд", lambda: project.apply_fruchterman_reingold_layout(width=w, height=h)),
-            ("Камада и Каваи", lambda: project.apply_kamada_kawai_layout(width=w, height=h)),
-            ("ForceAtlas2", lambda: project.apply_forceatlas2_layout(width=w, height=h)),
-            ("Сугияма по напряжению", lambda: project.apply_sugiyama_layout(width=w, height=h)),
-            ("Ортогональная сетка", lambda: project.apply_orthogonal_layout(width=w, height=h)),
-            ("Спектральная, затем Фрюхтерман", lambda: project.apply_spectral_layout(width=w, height=h, refine=True)),
+        layouts = (
+            ("По связям", project.apply_force_directed_layout, {}),
+            ("Фрюхтерман и Рейнгольд", project.apply_fruchterman_reingold_layout, {}),
+            ("Камада и Каваи", project.apply_kamada_kawai_layout, {}),
+            ("ForceAtlas2", project.apply_forceatlas2_layout, {}),
+            ("Сугияма по напряжению", project.apply_sugiyama_layout, {}),
+            ("Ортогональная сетка", project.apply_orthogonal_layout, {}),
+            ("Спектральная, затем Фрюхтерман", project.apply_spectral_layout, {"refine": True}),
+        )
+        # Каждый метод раскладывает связные компоненты по отдельности, ПС без связей ниже.
+        methods = tuple(
+            (
+                title,
+                lambda method=method, kwargs=kwargs: project.apply_layout_by_components(
+                    lambda: method(width=w, height=h, **kwargs), width=w, height=h
+                ),
+            )
+            for title, method, kwargs in layouts
         )
         self.root.config(cursor="watch")
         self.root.update_idletasks()
@@ -159,7 +201,9 @@ class WindowActionsMixin:
     def apply_fr_layout(self):
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        self.project.apply_fruchterman_reingold_layout(width=w, height=h)
+        self.project.apply_layout_by_components(
+            lambda: self.project.apply_fruchterman_reingold_layout(width=w, height=h), width=w, height=h
+        )
         self.project.sheet_frame = None
         self.layout_method = "links"
         self.schema_view_ready = False
@@ -169,7 +213,9 @@ class WindowActionsMixin:
     def apply_force_layout(self):
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        self.project.apply_force_directed_layout(width=w, height=h)
+        self.project.apply_layout_by_components(
+            lambda: self.project.apply_force_directed_layout(width=w, height=h), width=w, height=h
+        )
         self.project.sheet_frame = None
         self.layout_method = "links"
         self.schema_view_ready = False

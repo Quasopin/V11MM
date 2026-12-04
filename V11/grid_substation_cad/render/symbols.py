@@ -46,10 +46,42 @@ def normalize_transformer_primitives(primitives, scheme_code, count, winding_typ
     return primitives
 
 
+# Средняя ширина знака и высота строки подписи в пикселях схемы: шрифт растёт вместе со схемой.
+LABEL_CHAR_WIDTH = 7.0
+LABEL_LINE_HEIGHT = 12.0
+
+
+def label_box(px, py, text, anchor="w", char_width=LABEL_CHAR_WIDTH, line_height=LABEL_LINE_HEIGHT):
+    """Рамка подписи по привязке Tk: ширина по самой длинной строке, высота по числу строк."""
+    lines = str(text).split("\n") or [""]
+    width = char_width * max(len(line) for line in lines)
+    height = line_height * len(lines)
+    anchor = anchor or "center"
+    if "w" in anchor:
+        left = px
+    elif "e" in anchor:
+        left = px - width
+    else:
+        left = px - width / 2.0
+    if anchor.startswith("n"):
+        top = py
+    elif anchor.startswith("s"):
+        top = py - height
+    else:
+        top = py - height / 2.0
+    return left, top, left + width, top + height
+
+
 def primitive_bounds(primitives, x, y):
-    # Рамка ПС по самой схеме, без запаса вокруг: ЛЭП подходят к ПС напрямую, а не огибают пустоту.
+    # Рамка ПС по самой схеме и всем её подписям, без запаса вокруг: ЛЭП подходят к ПС напрямую,
+    # но не проходят по надписям 1СШ, Т1, названию и комментарию.
     xs = [x - 16, x + 16]
     ys = [y - 16, y + 16]
+
+    def add_box(box):
+        xs.extend((box[0], box[2]))
+        ys.extend((box[1], box[3]))
+
     for primitive in primitives:
         kind = primitive[0]
         if kind in LINE_TYPES or kind == "busbar":
@@ -62,16 +94,13 @@ def primitive_bounds(primitives, x, y):
             xs.append(primitive[1])
             ys.append(primitive[2] + 10)
         elif kind in {"power_label", "voltage_label"}:
-            xs.extend((primitive[1], primitive[1] + 7 * len(primitive[3])))
-            ys.append(primitive[2])
+            add_box(label_box(primitive[1], primitive[2], primitive[3], "w"))
+        elif kind == "transformer_name":
+            add_box(label_box(primitive[1], primitive[2], primitive[3], "e"))
         elif kind == "bus_name":
-            # Номер шины стоит левее её начала, по правому краю.
-            if len(primitive) > 5 and primitive[5] == "sw":
-                xs.extend((primitive[1], primitive[1] + 7 * len(primitive[3])))
-                ys.extend((primitive[2] - 12, primitive[2]))
-            else:
-                xs.extend((primitive[1] - 7 * len(primitive[3]), primitive[1]))
-                ys.append(primitive[2])
+            # Номер шины стоит левее её начала, по правому краю; с привязкой sw над шиной.
+            anchor = primitive[5] if len(primitive) > 5 and primitive[5] else "e"
+            add_box(label_box(primitive[1], primitive[2], primitive[3], anchor))
         elif kind in {"breaker", "disconnector"}:
             xs.append(primitive[1])
             ys.append(primitive[2])
@@ -79,12 +108,10 @@ def primitive_bounds(primitives, x, y):
             xs.extend(point[0] for point in primitive[1])
             ys.extend(point[1] for point in primitive[1])
         elif kind == "text":
-            # Надпись по центру: учитываем её ширину и высоту, чтобы ЛЭП её обходили.
-            lines = str(primitive[3]).split("\n")
-            # Ширина по среднему знаку шрифта чертежа: шрифт растёт строго вместе со схемой.
-            half_width = 3.5 * max(len(line) for line in lines)
-            half_height = 8 * len(lines)
-            xs.extend((primitive[1] - half_width, primitive[1] + half_width))
-            ys.extend((primitive[2] - half_height, primitive[2] + half_height))
+            # Название ПС по центру, жирным, шрифт чуть крупнее.
+            add_box(label_box(primitive[1], primitive[2], primitive[3], "center", 7.0, 16.0))
+        elif kind == "comment":
+            # Комментарий мелким шрифтом под названием, строки сверху вниз от точки.
+            add_box(label_box(primitive[1], primitive[2], primitive[3], "n", 5.5, 10.0))
     # Запас 4 пикселя: рамка вплотную к схеме, но не режет обмотки и надписи.
     return min(xs) - 4, min(ys) - 4, max(xs) + 4, max(ys) + 4

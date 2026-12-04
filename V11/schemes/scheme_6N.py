@@ -17,4 +17,8 @@ def get_geometry(
     line_count=None,
 ):
     count = clamp_count("6Н", transformer_count)
-    return ring(x, y, CONNECTIONS - count, count, color_hex, winding_type)
+    lines = CONNECTIONS - count
+    # Рисуются только подключённые ЛЭП: пустой узел кольца дал бы два выключателя подряд без присоединения.
+    if line_count is not None:
+        lines = max(1, min(lines, int(line_count)))
+    return ring(x, y, lines, count, color_hex, winding_type)

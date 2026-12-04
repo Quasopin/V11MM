@@ -4,6 +4,7 @@ import math
 from tkinter import messagebox
 
 from grid_substation_cad.core.constants import voltage_color
+from grid_substation_cad.render.compact_view import COMPACT_MODE
 from grid_substation_cad.render.engine import RenderEngine
 from schemes import LOW_SIDE_COLOR, SchemeError, transformer_outputs, verify_geometry
 
@@ -14,15 +15,29 @@ class SchemeEditorMixin:
     # ------------------------------------------------------------------
     # Свободная правка схемы ПС
     # ------------------------------------------------------------------
+    def edit_attr(self):
+        """Где хранится правка: у упрощённого вида своя, у развёрнутого своя."""
+        compact = getattr(getattr(self, "project", None), "display_mode", None) == COMPACT_MODE
+        return "custom_compact_primitives" if compact else "custom_primitives"
+
+    def edit_custom(self, sub):
+        return getattr(sub, self.edit_attr(), None)
+
+    def set_edit_custom(self, sub, elements):
+        setattr(sub, self.edit_attr(), elements)
+
     def edit_elements(self, sub):
-        """Элементы схемы относительно центра ПС, без подписи ПС."""
-        if sub.custom_primitives:
-            return [list(item) for item in sub.custom_primitives]
-        return [list(item) for item in RenderEngine.get_scheme_geometry(sub, 0, 0) if item[0] != "text"]
+        """Элементы схемы текущего вида относительно центра ПС, без подписи ПС."""
+        custom = self.edit_custom(sub)
+        if custom:
+            return [list(item) for item in custom]
+        mode = getattr(getattr(self, "project", None), "display_mode", None)
+        geometry = RenderEngine.get_scheme_geometry_for_mode(sub, 0, 0, mode)
+        return [list(item) for item in geometry if item[0] not in {"text", "comment"}]
 
     def freeze_edit_scheme(self, sub):
-        if not sub.custom_primitives:
-            sub.custom_primitives = self.edit_elements(sub)
+        if not self.edit_custom(sub):
+            self.set_edit_custom(sub, self.edit_elements(sub))
 
     def begin_scheme_edit(self, sub):
         """Правка элементов ПС, вызванная из окна параметров ПС."""
@@ -50,7 +65,7 @@ class SchemeEditorMixin:
 
         Провод режется на два куска, концы которых упираются в выводы аппарата."""
         best = None
-        for index, item in enumerate(sub.custom_primitives):
+        for index, item in enumerate(self.edit_custom(sub)):
             if item[0] not in ("line", "line_segment"):
                 continue
             x1, y1, x2, y2 = item[1:5]
@@ -73,7 +88,7 @@ class SchemeEditorMixin:
         if best is None:
             return None
         _distance, index, px, py, horizontal = best
-        item = sub.custom_primitives.pop(index)
+        item = self.edit_custom(sub).pop(index)
         x1, y1, x2, y2 = item[1:5]
         h = size / 2.0
         if horizontal:
@@ -84,7 +99,7 @@ class SchemeEditorMixin:
             pieces = [(px, ay, px, py - h), (px, py + h, px, by)]
         for a1, b1, a2, b2 in pieces:
             if math.hypot(a2 - a1, b2 - b1) > 0.5:
-                sub.custom_primitives.insert(index, [item[0], a1, b1, a2, b2, *item[5:]])
+                self.edit_custom(sub).insert(index, [item[0], a1, b1, a2, b2, *item[5:]])
                 index += 1
         return px, py, item[5], horizontal
 
@@ -171,7 +186,7 @@ class SchemeEditorMixin:
                 else:
                     px = sx
                 if (px, py) != (sx, sy):
-                    sub.custom_primitives.append(["line_segment", sx, sy, px, py, color, 2])
+                    self.edit_custom(sub).append(["line_segment", sx, sy, px, py, color, 2])
                 self.edit_wire_start = (px, py)
             elif self.edit_add in ("breaker", "disconnector"):
                 size = 12 if self.edit_add == "breaker" else 10
@@ -183,14 +198,14 @@ class SchemeEditorMixin:
                 else:
                     horizontal = False
                 if self.edit_add == "breaker":
-                    sub.custom_primitives.append(["breaker", px, py, size, color if on_wire else "#1e293b", "closed"])
+                    self.edit_custom(sub).append(["breaker", px, py, size, color if on_wire else "#1e293b", "closed"])
                 else:
-                    sub.custom_primitives.append(["disconnector", px, py, size, color, "h" if horizontal else "v"])
+                    self.edit_custom(sub).append(["disconnector", px, py, size, color, "h" if horizontal else "v"])
             elif self.edit_add == "load":
                 # Стрелка нагрузки садится на ближайший свободный конец провода.
                 ends = [
                     (item[1 + 2 * k], item[2 + 2 * k], item[5])
-                    for item in sub.custom_primitives
+                    for item in self.edit_custom(sub)
                     if item[0] in ("line", "line_segment")
                     for k in (0, 1)
                 ]
@@ -199,13 +214,13 @@ class SchemeEditorMixin:
                     px, py, load_color = near
                 else:
                     load_color = LOW_SIDE_COLOR
-                sub.custom_primitives.append(["load", px, py, load_color])
+                self.edit_custom(sub).append(["load", px, py, load_color])
             elif self.edit_add == "transformer":
                 winding = sub.transformers.get("winding_type", "двухобмоточный")
-                sub.custom_primitives.append(["transformer", px, py, winding, color])
+                self.edit_custom(sub).append(["transformer", px, py, winding, color])
             if self.edit_add != "wire":
                 # Поставленный аппарат сразу выбран: его можно сдвинуть или удалить корзиной и Delete.
-                self.edit_index = len(sub.custom_primitives) - 1
+                self.edit_index = len(self.edit_custom(sub)) - 1
                 self.set_edit_add(self.edit_add)
             self.check_edit_scheme()
             self.redraw_canvas()
@@ -260,7 +275,7 @@ class SchemeEditorMixin:
             for seg_index, end in drag["attached"]:
                 elements[seg_index][1 + 2 * end] += dx
                 elements[seg_index][2 + 2 * end] += dy
-        sub.custom_primitives = elements
+        self.set_edit_custom(sub, elements)
         self.redraw_canvas()
 
     def edit_scheme_release(self):
@@ -274,8 +289,8 @@ class SchemeEditorMixin:
         if self.edit_index is None:
             return
         self.freeze_edit_scheme(sub)
-        if 0 <= self.edit_index < len(sub.custom_primitives):
-            del sub.custom_primitives[self.edit_index]
+        if 0 <= self.edit_index < len(self.edit_custom(sub)):
+            del self.edit_custom(sub)[self.edit_index]
         self.edit_index = None
         self.check_edit_scheme()
         self.redraw_canvas()
@@ -283,10 +298,10 @@ class SchemeEditorMixin:
     def check_edit_scheme(self):
         """Проверка по правилам СТО: только предупреждение, правку не запрещает."""
         sub = getattr(self, "edit_sub", None)
-        if sub is None or not sub.custom_primitives:
+        if sub is None or not self.edit_custom(sub):
             return None
         try:
-            verify_geometry([tuple(item) for item in sub.custom_primitives])
+            verify_geometry([tuple(item) for item in self.edit_custom(sub)])
         except SchemeError as error:
             self.set_status(f"Внимание, схема {sub.name} не проходит проверку: {error}")
             return str(error)
@@ -297,7 +312,7 @@ class SchemeEditorMixin:
         sub = getattr(self, "edit_sub", None)
         if sub is None:
             return
-        sub.custom_primitives = None
+        self.set_edit_custom(sub, None)
         self.edit_index = None
         self.set_status(f"{sub.name}: возвращена типовая схема {sub.scheme_code}")
         self.redraw_canvas()

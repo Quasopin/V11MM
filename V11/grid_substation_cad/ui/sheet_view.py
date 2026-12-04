@@ -241,6 +241,7 @@ class SheetViewMixin:
             ("Номер", sub.n_subsyst),
             ("Район", getattr(sub, "district", "") or "не задан"),
             ("Область", getattr(sub, "region", "") or "не задана"),
+            ("Местность", getattr(sub, "terrain", "") or "не задана"),
             ("Напряжение", f"{fmt(sub.voltage_kv)} кВ"),
             ("Типовая схема", sub.scheme_code),
             ("Число ЛЭП", str(self.project.connected_line_count(sub))),

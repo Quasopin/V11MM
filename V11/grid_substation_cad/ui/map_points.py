@@ -61,6 +61,7 @@ def _sub_rows(sub):
         ("Выключатели, шт", (sub.breakers or {}).get("count", "")),
         ("Район", sub.district),
         ("Область", sub.region),
+        ("Местность", getattr(sub, "terrain", "")),
         ("Комментарий", sub.comments),
     ]
     if not getattr(sub, "scheme_described", True):

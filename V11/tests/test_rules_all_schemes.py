@@ -268,7 +268,7 @@ class LayoutRulesTests(unittest.TestCase):
 class StyleRulesTests(unittest.TestCase):
     """Замечания 12 и 18: толщины и цвета по классу напряжения из данных."""
 
-    def test_line_width_grows_and_bus_is_thicker_than_1150(self):
+    def test_lines_same_width_and_bus_two_to_four_times_thicker(self):
         saved = dict(DISPLAY)
         try:
             for base in range(1, 7):
@@ -276,9 +276,10 @@ class StyleRulesTests(unittest.TestCase):
                     DISPLAY["line_width"], DISPLAY["bus_width"] = base, bus
                     widths = [styles.line_width_for(kv) for kv in sorted(constants.VOLTAGE_COLOR_HEX)]
                     with self.subTest(line_width=base, bus_width=bus):
-                        self.assertEqual(widths, sorted(widths))
-                        self.assertLess(styles.line_width_for(110), styles.line_width_for(1150))
-                        self.assertGreater(styles.bus_width(), styles.line_width_for(1150))
+                        # По просьбе заказчика все линии одной толщины, шина в 2 - 4 раза толще.
+                        self.assertEqual(len(set(widths)), 1)
+                        self.assertLessEqual(2 * widths[0], styles.bus_width())
+                        self.assertLessEqual(styles.bus_width(), 4 * widths[0])
         finally:
             DISPLAY.clear()
             DISPLAY.update(saved)

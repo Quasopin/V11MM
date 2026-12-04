@@ -10,7 +10,7 @@ def _transformers_on_buses(g, first, second, count, first_x, second_x, top_y):
         bus = first if index % 2 == 0 else second
         step = (index // 2) * 40
         tx = first_x - step if bus is first else second_x + step
-        transformer_drop(g, g.tap(bus, tx), top_y, [("QS", bus.y + 14)])
+        transformer_drop(g, g.tap(bus, tx), top_y, [])
 
 
 def _chain(g, first, second, chain_x, segments):
@@ -28,7 +28,7 @@ def _riser(g, node, offset, port_y):
     g.wire(node, riser)
     port = g.node(riser.x, port_y)
     g.port(port)
-    g.chain(port, riser, [("QS", port_y + 14)])
+    g.wire(port, riser)
 
 
 def get_geometry(
@@ -53,7 +53,8 @@ def get_geometry(
             l_left -= 1
         else:
             t_left -= 1
-        if t_left:
+        # Два трансформатора в одной цепочке не ставятся: лишний получает свою цепочку из двух выключателей.
+        if t_left and upper == "L":
             lower = "T"
             t_left -= 1
         elif l_left:
@@ -62,6 +63,16 @@ def get_geometry(
         else:
             lower = None
         pairs.append((upper, lower))
+    # Трансформаторы чередуются: чётный на нижнем узле цепочки, у 2СШ, нечётный на верхнем, у 1СШ.
+    # Так к одной системе шин через один выключатель не подходят два трансформатора.
+    t_index = 0
+    for index, (upper, lower) in enumerate(pairs):
+        if upper == "L" and lower == "T":
+            if t_index % 2:
+                pairs[index] = ("T", "L")
+            t_index += 1
+        elif "T" in (upper, lower):
+            t_index += (upper, lower).count("T")
     chain_xs = spread(x, len(pairs), 90)
     first = g.bus("1СШ", first_y, chain_xs[0] - 40, chain_xs[-1] + 40)
     second = g.bus("2СШ", first_y + 180, chain_xs[0] - 40, chain_xs[-1] + 40)
@@ -72,7 +83,7 @@ def get_geometry(
         else:
             corner = g.node(node.x + offset, node.y)
             g.wire(node, corner)
-            transformer_drop(g, corner, second.y + 40, [("QS", node.y + 20)])
+            transformer_drop(g, corner, second.y + 40, [])
 
     for chain_x, (upper, lower) in zip(chain_xs, pairs):
         if lower is None:
@@ -82,6 +93,7 @@ def get_geometry(
             attach(node, upper, -16 if upper == "L" else 16)
             continue
         top_node, bottom_node = _chain(g, first, second, chain_x, 3)
-        attach(top_node, upper, -16)
-        attach(bottom_node, lower, 16)
+        top_offset = 16 if upper == "T" and lower == "L" else -16
+        attach(top_node, upper, top_offset)
+        attach(bottom_node, lower, -top_offset)
     return g.build(winding_type)

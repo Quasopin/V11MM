@@ -22,9 +22,8 @@ def get_geometry(
         g.chain(line_node, corner, [("QS", y - 32), ("QF", y - 12), ("QS", y + 6)])
         line_nodes.append(line_node)
         lower.append(corner)
-    center = g.node(x, y + 20)
-    g.wire(lower[0], center)
-    g.wire(center, lower[1])
+    # Трансформатор выходит сбоку, прямо под правой линейной ячейкой, а не из середины перемычки.
+    g.wire(lower[0], lower[1])
     g.chain(line_nodes[0], line_nodes[1], [("QS", x - 14), ("QS", x + 14)], keep=True)
-    transformer_drop(g, center, y + 60, [("QS", y + 40)])
+    transformer_drop(g, lower[1], y + 60, [("QS", y + 40)])
     return g.build(winding_type)
