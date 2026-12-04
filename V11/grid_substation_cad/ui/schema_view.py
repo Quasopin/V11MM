@@ -1,12 +1,20 @@
 """Холст общей схемы сети: перерисовка, масштаб, прокрутка."""
 
 import math
+import sys
+import threading
 
 from grid_substation_cad.core.constants import voltage_color
 from grid_substation_cad.core.display_settings import SETTINGS as DISPLAY
 from grid_substation_cad.render.compact_view import shows_scheme
 from grid_substation_cad.render.engine import RenderEngine
-from grid_substation_cad.render.styles import canvas_last_id, line_width_for, scale_canvas_fonts, scale_canvas_widths
+from grid_substation_cad.render.styles import (
+    apply_label_font,
+    canvas_last_id,
+    line_width_for,
+    scale_canvas_fonts,
+    scale_canvas_widths,
+)
 from grid_substation_cad.render.symbols import primitive_bounds
 
 UNDESCRIBED_GREY = "#94a3b8"
@@ -27,7 +35,7 @@ class SchemaViewMixin:
 
         w = self.canvas_schema.winfo_width() or 1000
         h = self.canvas_schema.winfo_height() or 700
-        route_context, routes = self.ensure_route_cache()
+        route_context, routes = self.ensure_route_cache(background=True)
         bounds = [
             route_context[2].get(id(sub)) or RenderEngine.get_substation_geometry_bounds(sub)
             for sub in self.project.substations
@@ -75,14 +83,36 @@ class SchemaViewMixin:
         self.canvas_schema.configure(scrollregion=(left, top, right, bottom))
 
         grid_size = max(5, int(DISPLAY["grid_step"]))
-        grid_left = math.floor(left / grid_size) * grid_size
-        grid_top = math.floor(top / grid_size) * grid_size
+        # На мелком масштабе шаг линий сетки крупнее, как в AutoCAD: частая сетка сливается в серый фон
+        # и делает холст тяжёлым. Привязка к шагу сетки не меняется.
+        zoom_now = getattr(self, "schema_zoom", 1.0)
+        while grid_size * zoom_now < 8:
+            grid_size *= 5
+        g_left, g_top, g_right, g_bottom = left, top, right, bottom
+        if getattr(self, "schema_view_ready", False) and len(self.project.substations) > self.CULL_FROM:
+            # Большой проект: сетка только около окна, дальше её дорисует watch_schema_view при прокрутке.
+            cw = max(self.canvas_schema.winfo_width(), 200)
+            ch = max(self.canvas_schema.winfo_height(), 200)
+            x0, y0 = self.canvas_schema.canvasx(0) / zoom_now, self.canvas_schema.canvasy(0) / zoom_now
+            x1, y1 = self.canvas_schema.canvasx(cw) / zoom_now, self.canvas_schema.canvasy(ch) / zoom_now
+            g_left, g_top = max(left, x0 - (x1 - x0)), max(top, y0 - (y1 - y0))
+            g_right, g_bottom = min(right, x1 + (x1 - x0)), min(bottom, y1 + (y1 - y0))
+        grid_left = math.floor(g_left / grid_size) * grid_size
+        grid_top = math.floor(g_top / grid_size) * grid_size
         # Сетку выключает и включает F7, как в AutoCAD.
         if getattr(self, "show_grid", True):
-            for x in range(grid_left, math.ceil(right / grid_size) * grid_size, grid_size):
-                self.canvas_schema.create_line(x, top, x, bottom, fill="#f1f5f9", width=1, tags="grid")
-            for y in range(grid_top, math.ceil(bottom / grid_size) * grid_size, grid_size):
-                self.canvas_schema.create_line(left, y, right, y, fill="#f1f5f9", width=1, tags="grid")
+            for x in range(grid_left, math.ceil(g_right / grid_size) * grid_size, grid_size):
+                self.canvas_schema.create_line(x, g_top, x, g_bottom, fill="#f1f5f9", width=1, tags="grid")
+            for y in range(grid_top, math.ceil(g_bottom / grid_size) * grid_size, grid_size):
+                self.canvas_schema.create_line(g_left, y, g_right, y, fill="#f1f5f9", width=1, tags="grid")
+
+        # На мелком масштабе ПС рисуется кружком в своей точке, ЛЭП доводятся до него отрезком
+        # от ввода: трассы не перестраиваются, перерисовка остаётся быстрой.
+        lod = getattr(self, "schema_zoom", 1.0) < self.LOD_ZOOM and len(self.project.substations) > 50
+        lod_subs = {}
+        if lod:
+            for sub, box in zip(self.project.substations, bounds):
+                lod_subs[str(sub.n_subsyst)] = (sub.pos_scheme["x"], sub.pos_scheme["y"], box)
 
         # 1. Отрисовка линий связей
         for line in self.project.lines if RenderEngine.view_options.get("lines", True) else []:
@@ -97,6 +127,15 @@ class SchemaViewMixin:
                 line_color = voltage_color(line.voltage_kv, "#111111")
                 line_width = line_width_for(line.voltage_kv)
                 self.canvas_schema.create_line(flat_pts, fill=line_color, width=line_width, tags="line")
+                if lod:
+                    for end in (pts[0], pts[-1]):
+                        for key in (str(line.from_subsyst), str(line.to_subsyst)):
+                            near = lod_subs.get(key)
+                            if near and near[2][0] <= end[0] <= near[2][2] and near[2][1] <= end[1] <= near[2][3]:
+                                self.canvas_schema.create_line(
+                                    *end, near[0], near[1], fill=line_color, width=line_width, tags="line"
+                                )
+                                break
                 if getattr(line, "tap_line_id", None):
                     # Точка отпайки на ЛЭП.
                     tx, ty = pts[-1]
@@ -110,7 +149,7 @@ class SchemaViewMixin:
         # показывается рамкой с названием: детали схемы всё равно не различить.
         subs_all = self.project.substations
         zoom = getattr(self, "schema_zoom", 1.0)
-        lod = zoom < self.LOD_ZOOM and len(subs_all) > 50
+        lod_radius = max(22.0, 5.0 / max(zoom, 1e-3))  # кружок не мельче 5 пикселей экрана
         view = None
         if getattr(self, "schema_view_ready", False) and len(subs_all) > self.CULL_FROM:
             cw = max(self.canvas_schema.winfo_width(), 200)
@@ -131,21 +170,19 @@ class SchemaViewMixin:
             if view and (box[2] < view[0] or box[0] > view[2] or box[3] < view[1] or box[1] > view[3]):
                 continue
             if lod:
+                # Мелкий масштаб: ПС кружком цвета класса напряжения, как в «Упрощённой статической»;
+                # схема не собирается. При увеличении схема снова разворачивается.
                 color = voltage_color(sub.voltage_kv, "#111111")
+                if not getattr(sub, "scheme_described", True):
+                    color = UNDESCRIBED_GREY
                 tag = ("substation_lod", f"sub{id(sub)}") + (("layer_perspective",) if perspective else ())
+                r = min(lod_radius, max(22.0, (box[2] - box[0]) / 2, (box[3] - box[1]) / 2))
+                self.canvas_schema.create_oval(x - r, y - r, x + r, y + r, fill=color, outline="#1e293b", width=1, tags=tag)
                 if (box[2] - box[0]) * zoom >= 36:
-                    self.canvas_schema.create_rectangle(*box, outline=color, width=1, tags=tag)
+                    # Подпись только там, где она читается; шрифт не растёт с масштабом.
                     self.canvas_schema.create_text(
-                        (box[0] + box[2]) / 2,
-                        (box[1] + box[3]) / 2,
-                        text=sub.name,
-                        fill=color,
-                        font=("Segoe UI", 9),
-                        tags=tag,
+                        x, y + r + 4, text=sub.name, fill="#0f172a", font=("Segoe UI", 9), anchor="n", tags=tag
                     )
-                else:
-                    # Совсем мелко: имя не влезает, ПС видна залитым прямоугольником цвета своего класса.
-                    self.canvas_schema.create_rectangle(*box, outline=color, fill=color, width=1, tags=tag)
                 continue
             last = canvas_last_id(self.canvas_schema)
             # Рамка выделения рисуется отдельно, refresh_selection: щелчок не перерисовывает всю схему.
@@ -270,6 +307,9 @@ class SchemaViewMixin:
             return
         ax, ay = canvas.canvasx(event.x), canvas.canvasy(event.y)
         canvas.scale("all", ax, ay, factor, factor)
+        # Подписи меняют размер вместе со схемой сразу, а не после паузы: иначе при быстром
+        # уменьшении текст остаётся крупным и кажется, что он растёт.
+        apply_label_font(canvas, target, DISPLAY["min_font"])
         self._zoom_preview = (scale * factor, (tx * factor + (1 - factor) * ax, ty * factor + (1 - factor) * ay))
         if hasattr(self, "lbl_zoom"):
             self.lbl_zoom.config(text=f"{round(target * 100)} %")
@@ -409,9 +449,65 @@ class SchemaViewMixin:
         finally:
             self.root.after(250, self.watch_schema_view)
 
-    def ensure_route_cache(self):
+    BACKGROUND_ROUTES_FROM = 200  # с этого числа ЛЭП трассы считаются в фоне, окно не замирает
+
+    def _route_interim(self):
+        """Пока трассы считаются в фоне: прежние трассы тех ЛЭП, что остались в проекте."""
+        context = RenderEngine.build_route_context(
+            self.project.substations, self.project.lines, self.project.display_mode
+        )
+        cached = getattr(self, "_route_cache", None)
+        if not cached:
+            return context, {}
+        alive = {id(line) for line in self.project.lines}
+        return context, {key: route for key, route in cached[2].items() if key in alive}
+
+    def _start_route_worker(self):
+        def work():
+            try:
+                self.ensure_route_cache()
+            except Exception as error:
+                self._route_worker_error = error
+
+        self._route_worker_error = None
+        # Каждый вызов Tk отпускает GIL, и без частого переключения окно ждёт поток расчёта
+        # по 5 мс на каждый вызов. Пока идёт расчёт, потоки переключаются чаще.
+        if getattr(self, "_switch_interval", None) is None:
+            self._switch_interval = sys.getswitchinterval()
+        sys.setswitchinterval(0.00005)
+        self._route_worker = threading.Thread(target=work, daemon=True)
+        self._route_worker.start()
+        self.set_status("Прокладываю трассы ЛЭП…")
+        self.root.after(100, self._watch_route_worker)
+
+    def _watch_route_worker(self):
+        worker = getattr(self, "_route_worker", None)
+        if worker is None:
+            return
+        if worker.is_alive():
+            self.root.after(100, self._watch_route_worker)
+            return
+        self._route_worker = None
+        if getattr(self, "_switch_interval", None) is not None:
+            sys.setswitchinterval(self._switch_interval)
+            self._switch_interval = None
+        error = getattr(self, "_route_worker_error", None)
+        if error is not None:
+            self.set_status(f"Трассы ЛЭП не построены: {error}")
+            return
+        self.set_status("Трассы ЛЭП готовы")
+        self.redraw_canvas()
+
+    def ensure_route_cache(self, background=False):
         # Трассы ЛЭП считаются дольше всего. Пока ПС, ЛЭП и настройки не менялись,
         # берём готовые трассы: выделение, лупа и переключение вкладок не пересчитывают их.
+        # background: при тысячах ЛЭП расчёт идёт в отдельном потоке, а холст пока рисует
+        # прежние трассы и дорисует новые, когда расчёт закончится.
+        worker = getattr(self, "_route_worker", None)
+        if worker is not None and worker.is_alive() and threading.current_thread() is not worker:
+            if background:
+                return self._route_interim()
+            worker.join()
         def canon(value):
             # Порядок ключей и 380 против 380.0 после загрузки из JSON не считаются изменением.
             if isinstance(value, dict):
@@ -459,6 +555,13 @@ class SchemaViewMixin:
         cached = getattr(self, "_route_cache", None)
         if cached and cached[0] == signature:
             return cached[1], cached[2]
+        if (
+            background
+            and threading.current_thread() is threading.main_thread()
+            and len(self.project.lines) >= self.BACKGROUND_ROUTES_FROM
+        ):
+            self._start_route_worker()
+            return self._route_interim()
         subs, lines = self.project.substations, self.project.lines
         # Отмена и повтор возвращают уже виденное состояние: трассы берутся из памяти последних расчётов.
         memory = getattr(self, "_route_memory", None)
@@ -519,6 +622,10 @@ class SchemaViewMixin:
         elif self.project.lines:
             # Трассы ЛЭП тоже считаются сразу после загрузки, вкладка Схема потом открывается без ожидания.
             status = self.lbl_tool_status.cget("text") if hasattr(self, "lbl_tool_status") else ""
+            if len(self.project.lines) >= self.BACKGROUND_ROUTES_FROM:
+                # Много ЛЭП: трассы считаются в фоне, окно остаётся живым.
+                self.ensure_route_cache(background=True)
+                return
             self.set_status("Прокладываю трассы ЛЭП…")
             self.root.update_idletasks()
             try:
