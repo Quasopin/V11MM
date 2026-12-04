@@ -1,0 +1,13 @@
+--- grid_substation_cad/ui/window_actions.py	2026-12-03 05:58:22.000000000 +0000
++++ grid_substation_cad/ui/window_actions.py	2026-12-03 10:31:07.937511878 +0000
+@@ -1,8 +1,10 @@
+ """Команды окна: раскладки, режим отображения, добавление и удаление объектов."""
+ 
++import os
+ from tkinter import messagebox
+ 
+ from grid_substation_cad.core.models import PowerLineModel
++from grid_substation_cad.paths import EXAMPLE_FILE
+ from grid_substation_cad.render.compact_view import shows_scheme
+ from grid_substation_cad.render.engine import RenderEngine
+ from grid_substation_cad.ui import advice

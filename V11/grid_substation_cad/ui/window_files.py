@@ -19,6 +19,7 @@ except ImportError:
     Image = None
     ImageTk = None
 
+from grid_substation_cad.core import geo_regions
 from grid_substation_cad.core.constants import LOW_SIDE_KV, SCHEMES_CATALOG, VOLTAGE_CLASSES, voltage_class
 from grid_substation_cad.core.display_settings import SETTINGS as DISPLAY
 from grid_substation_cad.core.models import PowerLineModel, SubstationModel
@@ -61,9 +62,15 @@ class FilesMixin:
         "Y схемы",
         "Широта",
         "Долгота",
+        "Район",
+        "Область",
+        "Местность",
     )
 
-    LINE_CSV_COLUMNS = ("Обозначение", "Название", "От ПС", "До ПС", "Напряжение кВ", "Провод", "Цепей", "Длина км")
+    LINE_CSV_COLUMNS = (
+        "Обозначение", "Название", "От ПС", "До ПС", "Напряжение кВ", "Провод", "Цепей", "Длина км",
+        "Области по трассе", "Местность по трассе",
+    )
 
     @staticmethod
     def ask_csv_path(title, save=True):
@@ -109,6 +116,9 @@ class FilesMixin:
                     f"{sub.pos_scheme['y']:g}",
                     sub.pos_map.get("lat", ""),
                     sub.pos_map.get("lon", ""),
+                    sub.district,
+                    sub.region,
+                    getattr(sub, "terrain", ""),
                 )
             )
         self.write_csv(path, self.SUBSTATION_CSV_COLUMNS, rows)
@@ -128,6 +138,8 @@ class FilesMixin:
                 line.wire_grade,
                 line.circuits_count,
                 f"{line.length_manual_km:g}",
+                getattr(line, "region", ""),
+                getattr(line, "terrain", ""),
             )
             for line in self.project.lines
         ]
@@ -182,6 +194,9 @@ class FilesMixin:
                 "lat": number(row.get("Широта"), sub.pos_map.get("lat", 0.0)),
                 "lon": number(row.get("Долгота"), sub.pos_map.get("lon", 0.0)),
             }
+            for attr, column in (("district", "Район"), ("region", "Область"), ("terrain", "Местность")):
+                if row.get(column):
+                    setattr(sub, attr, row[column].strip())
         RenderEngine._geometry_cache.clear()
         self.update_status_bar()
         self.redraw_canvas()
@@ -836,9 +851,14 @@ class FilesMixin:
             line.voltage_kv = kv
             line.length_manual_km = round(length, 2)
             line.length_map_km = round(length, 2)
+            # Области и местность по настоящей трассе из файла, а не по прямой.
+            geo_regions.annotate_line(line, project, coords=coords)
             project.lines.append(line)
             added_lines += 1
         project.refresh_connections()
+        # Область, район и местность новых ПС по координатам, офлайн по границам районов.
+        for sub in new_subs:
+            geo_regions.annotate_substation(sub)
         # ПС с карты без параметров получает схему, которая по норме принимает все её ЛЭП.
         for sub in new_subs:
             project.fit_scheme_to_lines(sub)

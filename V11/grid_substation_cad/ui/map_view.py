@@ -286,6 +286,14 @@ class MapViewMixin:
             self.center_map_on_substations()
             return
         self.canvas_map.delete("all")
+        # Окно просмотра, сдвинутое при перетаскивании, возвращается в начало: всё рисуется заново
+        # в координатах окна.
+        shift = getattr(self, "_map_view_shift", None)
+        if shift and any(shift):
+            self.canvas_map.configure(xscrollincrement=1, yscrollincrement=1)
+            self.canvas_map.xview_scroll(shift[0], "units")
+            self.canvas_map.yview_scroll(shift[1], "units")
+        self._map_view_shift = (0, 0)
         # Пока вкладка не показана, ширина равна 1: тогда рисуем по обычному размеру,
         # а точную карту дорисует событие изменения размера.
         cw = self.canvas_map.winfo_width()
@@ -304,14 +312,16 @@ class MapViewMixin:
                     self.project.map_center["lon"],
                     zoom,
                 )
-                left = cx - cw // 2
-                top = cy - ch // 2
+                # Запас pad по краям: при перетаскивании за окном уже есть карта, а не пустота.
+                pad = 256
+                left = cx - cw // 2 - pad
+                top = cy - ch // 2 - pad
                 first_x = int(math.floor(left / 256.0))
-                last_x = int(math.floor((left + cw) / 256.0))
+                last_x = int(math.floor((left + cw + 2 * pad) / 256.0))
                 first_y = int(math.floor(top / 256.0))
-                last_y = int(math.floor((top + ch) / 256.0))
+                last_y = int(math.floor((top + ch + 2 * pad) / 256.0))
                 world_tiles = 2**zoom
-                base_image = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+                base_image = Image.new("RGBA", (cw + 2 * pad, ch + 2 * pad), (0, 0, 0, 0))
                 missing = []
                 wanted = set()
 
@@ -349,7 +359,7 @@ class MapViewMixin:
                 self.map_tile_wanted = wanted
 
                 self.map_image_tk = ImageTk.PhotoImage(base_image)
-                self.canvas_map.create_image(0, 0, anchor=tk.NW, image=self.map_image_tk)
+                self.canvas_map.create_image(-pad, -pad, anchor=tk.NW, image=self.map_image_tk)
                 error = getattr(self, "map_last_error", None)
                 if missing and error:
                     # Причина, по которой плитки не грузятся, видна прямо на карте.
@@ -498,7 +508,8 @@ class MapViewMixin:
         else:
             self.map_zoom_level = max(0.5, min(3.0, self.map_zoom_level * (1.15 if direction > 0 else 1 / 1.15)))
             self.lbl_map_zoom.config(text=f"Масштаб {self.map_zoom_level:.1f}×")
-        self.redraw_map()
+        # Несколько щелчков колеса подряд дают одну перерисовку, а не по одной на щелчок.
+        self.schedule_map_redraw(40)
 
     def zoom_map(self, direction):
         if self.project.map_live:
@@ -750,10 +761,16 @@ class MapViewMixin:
                 bounds["south"] += shift_lat
                 bounds["north"] += shift_lat
             self.map_pan_start = (event.x, event.y)
-            # Пока карту тянут, готовая картинка просто сдвигается; полная перерисовка
-            # с плитками и сотнями ПС одна, когда мышь замрёт.
-            self.canvas_map.move("all", dx, dy)
-            self.schedule_map_redraw(60)
+            # Пока карту тянут, сдвигается только окно просмотра холста, а не тысячи ПС и ЛЭП:
+            # один дешёвый вызов на движение мыши. Подложка нарисована с запасом по краям,
+            # поэтому края не пустые. Полная перерисовка после отпускания или долгой паузы.
+            canvas = self.canvas_map
+            canvas.configure(xscrollincrement=1, yscrollincrement=1)
+            sx, sy = getattr(self, "_map_view_shift", (0, 0))
+            self._map_view_shift = (sx + int(dx), sy + int(dy))
+            canvas.xview_scroll(-int(dx), "units")
+            canvas.yview_scroll(-int(dy), "units")
+            self.schedule_map_redraw(400)
 
     def on_map_release(self, event):
         if self.map_drag_sub is not None or self.map_pan_start is not None:

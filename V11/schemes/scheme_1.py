@@ -1,4 +1,4 @@
-"""Схема 1: блок линия-трансформатор с разъединителем."""
+"""Схема 1: блок линия-трансформатор."""
 
 from ._common import SchemeGraph
 
@@ -15,9 +15,9 @@ def get_geometry(
 ):
     g = SchemeGraph(color_hex)
     terminal = g.node(x, y + 30)
-    # Разъединитель здесь единственный коммутационный аппарат ВН: по СТО он есть всегда.
+    # По требованию заказчика блок рисуется без разъединителя: ЛЭП заходит прямо на трансформатор.
     port = g.node(x, y - 95)
     g.port(port)
-    g.chain(port, terminal, [("QS", y - 30)], keep=True)
+    g.wire(port, terminal)
     g.transformer(terminal)
     return g.build(winding_type)

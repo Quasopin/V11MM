@@ -12,6 +12,7 @@ from tkinter import ttk
 
 from grid_substation_cad.core import recommendations
 from grid_substation_cad.ui import theme
+from grid_substation_cad.ui.geo_analysis import open_geo_analysis
 from grid_substation_cad.ui.inner_window import InnerWindow
 from schemes import SchemeError, verify_geometry
 
@@ -509,5 +510,6 @@ def install(app, engine, sub_cls, line_cls, edit_menu=None, help_menu=None):
             accelerator="F5",
             command=remember(app, "Проверка проекта", lambda: open_check_window(app)),
         )
+        edit_menu.add_command(label="Анализ по областям", command=lambda: open_geo_analysis(app))
     if help_menu is not None:
         help_menu.add_command(label="Горячие клавиши", accelerator="F1", command=lambda: open_hotkey_help(app))

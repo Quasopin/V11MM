@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from types import SimpleNamespace
 
-from grid_substation_cad.core import recommendations
+from grid_substation_cad.core import geo_regions
 from grid_substation_cad.core.constants import LOW_SIDE_KV, SCHEMES_CATALOG, VOLTAGE_CLASSES
 from grid_substation_cad.core.display_settings import fmt
 from grid_substation_cad.core.electrical import (
@@ -96,7 +96,11 @@ class SubstationDialog(InnerWindow):
 
         # Район и область: список уже введённых значений, можно вписать новое.
         subs = self.parent_app.project.substations
-        for label, key, attr in (("Район:", "district", "cmb_district"), ("Область:", "region", "cmb_region")):
+        for label, key, attr in (
+            ("Район:", "district", "cmb_district"),
+            ("Область:", "region", "cmb_region"),
+            ("Местность:", "terrain", "cmb_terrain"),
+        ):
             row += 1
             ttk.Label(frame, text=label).grid(row=row, column=0, sticky=tk.W, pady=4)
             values = sorted({getattr(s, key, "") for s in subs if getattr(s, key, "")})
@@ -104,6 +108,10 @@ class SubstationDialog(InnerWindow):
             combo.set(getattr(self.sub, key, ""))
             combo.grid(row=row, column=1, sticky=tk.EW, pady=4)
             setattr(self, attr, combo)
+        row += 1
+        ttk.Button(frame, text="Определить по координатам", command=self.fill_place).grid(
+            row=row, column=1, sticky=tk.W, pady=4
+        )
 
         # Существующая или перспективная: перспективная ПС рисуется в слое ПЕРСПЕКТИВА.
         row += 1
@@ -149,13 +157,6 @@ class SubstationDialog(InnerWindow):
             entry.grid(row=row, column=1, sticky=tk.EW, pady=4)
             setattr(self, attr, entry)
 
-        # Категория потребителей задаёт рекомендации по резервированию питания и числу трансформаторов.
-        row += 1
-        ttk.Label(frame, text="Категория потребителя:").grid(row=row, column=0, sticky=tk.W, pady=4)
-        self.cmb_category = ttk.Combobox(frame, state="readonly", width=20, values=recommendations.CATEGORIES)
-        self.cmb_category.set(recommendations.load_category(self.sub))
-        self.cmb_category.grid(row=row, column=1, sticky=tk.EW, pady=4)
-
         row += 1
         ttk.Label(frame, text="Комментарии:").grid(row=row, column=0, sticky=tk.W, pady=4)
         self.ent_comm = ttk.Entry(frame, width=20)
@@ -176,7 +177,7 @@ class SubstationDialog(InnerWindow):
         current = self.current_transformer_marks()
         for index in range(4):
             row += 1
-            label = ttk.Label(frame, text=f"Трансформатор Т{index + 1}:")
+            label = ttk.Label(frame, text=f"Т{index + 1}:")
             label.grid(row=row, column=0, sticky=tk.W, pady=4)
             combo = ttk.Combobox(frame, state="readonly", width=20)
             combo.set(current[index] if index < len(current) else current[0])
@@ -335,12 +336,22 @@ class SubstationDialog(InnerWindow):
             self.ent_comm.insert(0, text)
         self.auto_comment = text
 
+    def fill_place(self):
+        """Область, район и местность по координатам ПС на карте, core/geo_regions.py."""
+        pos = getattr(self.sub, "pos_map", None) or {}
+        if "lat" not in pos:
+            return
+        place = geo_regions.locate(float(pos["lat"]), float(pos["lon"]))
+        for key, combo in (("district", self.cmb_district), ("region", self.cmb_region), ("terrain", self.cmb_terrain)):
+            combo.set(place[key])
+
     def on_save(self):
         try:
             self.sub.n_subsyst = self.ent_id.get().strip()
             self.sub.name = self.ent_name.get().strip()
             self.sub.district = self.cmb_district.get().strip()
             self.sub.region = self.cmb_region.get().strip()
+            self.sub.terrain = self.cmb_terrain.get().strip()
             self.sub.perspective = self.cmb_state.get() == SUB_STATES[1]
             self.sub.voltage_kv = float(self.cmb_volt.get())
             self.sub.scheme_code = self.cmb_scheme.get()
@@ -411,8 +422,6 @@ class SubstationDialog(InnerWindow):
                     self.sub.loads.pop(key, None)
                 else:
                     self.sub.loads[key] = round(value, 2)
-
-            self.sub.loads["category"] = self.cmb_category.get()
 
             self.result = self.sub
             if hasattr(self.parent_app, "is_dialog_open"):
@@ -510,6 +519,14 @@ class LineDialog(InnerWindow):
         ttk.Label(frame, text="Протяжённость по карте км:").grid(row=row, column=0, sticky=tk.W, pady=4)
         lbl_map = ttk.Label(frame, text=f"{int(self.line.length_map_km)} км")
         lbl_map.grid(row=row, column=1, sticky=tk.W, pady=4)
+
+        # Области и местность по трассе, заполняются при импорте карты и по команде анализа.
+        for label, key in (("Области по трассе:", "region"), ("Местность по трассе:", "terrain")):
+            row += 1
+            ttk.Label(frame, text=label).grid(row=row, column=0, sticky=tk.W, pady=4)
+            ttk.Label(frame, text=getattr(self.line, key, "") or "не определена", wraplength=320).grid(
+                row=row, column=1, sticky=tk.W, pady=4
+            )
 
         # Число цепей не вводится вручную: значение ЛЭП сохраняется как есть.
 

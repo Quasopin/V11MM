@@ -25,6 +25,7 @@ class ToolbarMixin:
         file_menu.add_command(
             label="Сохранить как...", accelerator="Ctrl+Shift+S", command=lambda: self.save_project(save_as=True)
         )
+        file_menu.add_command(label="Пример проекта", command=self.open_example)
         file_menu.add_command(label="Добавить ПС из другого проекта", command=self.merge_project)
         file_menu.add_command(label="Открывать файлы .psnet этой программой", command=self.register_project_files)
         file_menu.add_separator()
@@ -405,7 +406,7 @@ class ToolbarMixin:
         if self.current_sheet is not None:
             self.draw_station_sheet()
 
-    DRAWING_ONLY_HIDDEN = ("names", "power", "voltage", "bus_names")
+    DRAWING_ONLY_HIDDEN = ("names", "comments", "power", "voltage", "bus_names")
 
     def create_workspace(self):
         """Компоновка с расширенным прокручиваемым холстом и вкладкой карты."""

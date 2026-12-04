@@ -4,19 +4,37 @@ from ._common import SchemeGraph, line_bay, mid_pair_step, spread, transformer_d
 
 TOP = 95  # линейные вводы выше центра схемы
 BAY = 46  # шаг ячеек по горизонтали
+RING_COMPACT_GAP = 24  # высота кольца в упрощённом виде: выключатель стороны и по 6 провода
+# Скобка между концами двух близких шин в упрощённом виде: шины заходят в рамку,
+# выключатель стоит на её вертикальной стороне и выступает наружу.
+BRACKET_OUT = 14
+BRACKET_BREAKER = 8
 
 
-def ring(x, y, lines, transformers, color, winding_type):
-    """Многоугольник: вводы ЛЭП сверху, трансформаторы снизу, на каждой стороне QS-QF-QS."""
+def ring(x, y, lines, transformers, color, winding_type, compact=False):
+    """Многоугольник: вводы ЛЭП сверху, трансформаторы снизу, на каждой стороне QS-QF-QS.
+
+    compact: упрощённый вид, кольцо сжато по высоте до двух близких сторон; вводы ЛЭП
+    и трансформаторы стоят там же, где в развёрнутом виде.
+    """
     g = SchemeGraph(color)
     # Короткие стороны: разъединители стоят прямо у узлов кольца.
     top_y, bottom_y = y - 25, y + 15
+    drop_y = bottom_y + 40
+    if compact:
+        bottom_y = top_y + RING_COMPACT_GAP
     # Компактное кольцо: трансформаторы продолжают линии по вертикали, стороны близко к узлам.
     # С обмоткой СН трансформаторы шире, чтобы выключатели СН не легли на обмотки;
     # линии сверху с тем же шагом, тогда крайние вводы стоят ровно над крайними трансформаторами.
     step = mid_pair_step(winding_type, 56)
     top_xs = spread(x, lines, step)
     bottom_xs = spread(x, transformers, step)
+    if transformers == 1 and lines >= 2:
+        # Один трансформатор выходит сбоку, из угла кольца, прямо под крайним вводом.
+        bottom_xs = [top_xs[-1]]
+    if lines + transformers == 2:
+        # Два присоединения: кольца нет, между ними один выключатель.
+        top_xs = bottom_xs = [x]
     # Как в мостике 5Н: крайние вводы стоят прямо на углах, стороны с выключателем идут
     # вертикально вниз, снизу прямая линия, от неё трансформаторы.
     left_x = min(top_xs + bottom_xs)
@@ -44,11 +62,12 @@ def ring(x, y, lines, transformers, color, winding_type):
     for a, b in zip(bottom, bottom[1:]):
         horizontal(a, b)
     side(top[-1], bottom[-1], right_x)
-    side(top[0], bottom[0], left_x)
+    if lines + transformers > 2:
+        side(top[0], bottom[0], left_x)
     for node in top:
         line_bay(g, node.x, y - TOP, node, [("QS", y - TOP + 18)])
     for node in bottom:
-        transformer_drop(g, node, bottom_y + 40, [("QS", bottom_y + 18)])
+        transformer_drop(g, node, drop_y, [("QS", bottom_y + 18)])
     return g.build(winding_type)
 
 
@@ -226,3 +245,20 @@ def left_transformers(g, first, second, xs, bypass=None):
             g.wire(lower, leg)
             g.chain(leg, g.tap(bypass, leg.x), [("QS", bypass.y + 10)])
             transformer_drop(g, lower, lower.y + 22, [])
+
+
+def bus_bracket(end, side, y1, y2, color, state="closed"):
+    """Скобка от конца верхней шины y1 к концу нижней y2 с выключателем на вертикали.
+
+    end: x общего конца шин, side: 1 вправо, -1 влево. Возвращает примитивы.
+    """
+    leg = end + side * BRACKET_OUT
+    mid = (y1 + y2) / 2.0
+    half = BRACKET_BREAKER / 2.0
+    return [
+        ("line_segment", end, y1, leg, y1, color, 2),
+        ("line_segment", leg, y1, leg, mid - half, color, 2),
+        ("breaker", leg, mid, BRACKET_BREAKER, color, state),
+        ("line_segment", leg, mid + half, leg, y2, color, 2),
+        ("line_segment", leg, y2, end, y2, color, 2),
+    ]

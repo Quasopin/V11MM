@@ -1,0 +1,12 @@
+{
+ "gui/map": "798bcbce1d56234fc239a7a3d4fe9f3283991709e331103cd2af7b0b7e9628c0",
+ "gui/schema": "771ae27618c56a7f141b8a15315b24565a0fc4f0525e7afffca175448c6d2f60",
+ "gui/schema/Развёрнутая статическая": "771ae27618c56a7f141b8a15315b24565a0fc4f0525e7afffca175448c6d2f60",
+ "gui/schema/Упрощённая динамическая": "1137aaed5f898fd8be1cd1f02812a40e78c0a51dabde60318feb0f0a8e897805",
+ "gui/schema/Упрощённая статическая": "1137aaed5f898fd8be1cd1f02812a40e78c0a51dabde60318feb0f0a8e897805",
+ "gui/sheet/1": "7163d9f663c6567da657f848a9368785ff94c0d05e32ffe067df6fc260c445cc",
+ "gui/sheet/2": "a47b11f6ff1a7a722d66d43ef24b32e431531eb2d9fb5934be3af77fa430026f",
+ "gui/sheet/3": "cd5ac45c23018fb1cc10dccdb014181971a940db033d0e8002cf5fa842f9595c",
+ "gui/sheet/4": "ce6cadbeb971b91b58f6bb03015819c451c80035b706118975ebba5b29d94830",
+ "gui/widgets": "ced6d13b5e18a4642f7cffce0f2d449181fa16003d6b75db375660d2b0fb75dc"
+}

@@ -13,6 +13,7 @@ def switch_scheme(sub, code):
     sub.update_scheme(code, sub.voltage_kv)
     sub.switch_states = {}
     sub.custom_primitives = None
+    sub.custom_compact_primitives = None
     RenderEngine._geometry_cache.clear()
 
 

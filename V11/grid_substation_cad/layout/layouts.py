@@ -498,7 +498,12 @@ class SubstationLayoutMixin:
         """Размещает связанные ПС рядом на равномерной сетке."""
         if not self.substations:
             return
+        layout_order = self._link_order()
+        self._place_substation_groups([layout_order], width, height)
+        return layout_order
 
+    def _link_order(self):
+        """Порядок ПС обходом по связям в ширину, от ПС с наибольшим числом ЛЭП."""
         nodes = self.substations
         order = {sub.n_subsyst: index for index, sub in enumerate(nodes)}
         adjacency = {sub.n_subsyst: set() for sub in nodes}
@@ -507,6 +512,17 @@ class SubstationLayoutMixin:
             if start in adjacency and end in adjacency and start != end:
                 adjacency[start].add(end)
                 adjacency[end].add(start)
+        # Отпайка: ПС рядом с концами своей ЛЭП, а не в конце обхода.
+        hosts = {line.line_id: line for line in self.lines}
+        for line in self.lines:
+            host = hosts.get(getattr(line, "tap_line_id", None) or "")
+            start = line.from_subsyst
+            if host is None or start not in adjacency:
+                continue
+            for end in (host.from_subsyst, host.to_subsyst):
+                if end in adjacency and end != start:
+                    adjacency[start].add(end)
+                    adjacency[end].add(start)
 
         remaining = set(adjacency)
         layout_order = []
@@ -528,9 +544,124 @@ class SubstationLayoutMixin:
                     if neighbor in remaining:
                         remaining.remove(neighbor)
                         queue.append(neighbor)
-
-        self._place_substation_groups([layout_order], width, height)
         return layout_order
+
+    def connected_components(self):
+        """Связные компоненты ПС по ЛЭП, отпайка связывает ПС с обоими концами своей ЛЭП.
+
+        Возвращает компоненты из двух и более ПС, крупные первыми, и список ПС без связей."""
+        ids = [str(sub.n_subsyst) for sub in self.substations]
+        parent = {node: node for node in ids}
+
+        def root(node):
+            while parent[node] != node:
+                parent[node] = parent[parent[node]]
+                node = parent[node]
+            return node
+
+        def join(a, b):
+            a, b = str(a), str(b)
+            if a in parent and b in parent and a != b:
+                parent[root(a)] = root(b)
+
+        hosts = {line.line_id: line for line in self.lines}
+        for line in self.lines:
+            join(line.from_subsyst, line.to_subsyst)
+            host = hosts.get(getattr(line, "tap_line_id", None) or "")
+            if host is not None:
+                join(line.from_subsyst, host.from_subsyst)
+                join(line.from_subsyst, host.to_subsyst)
+        groups = {}
+        for node in ids:
+            groups.setdefault(root(node), []).append(node)
+        order = {node: index for index, node in enumerate(ids)}
+        components = sorted(
+            (group for group in groups.values() if len(group) > 1), key=lambda group: (-len(group), order[group[0]])
+        )
+        singles = [group[0] for group in groups.values() if len(group) == 1]
+        singles.sort(key=lambda node: order[node])
+        return components, singles
+
+    def component_lines(self, node_ids):
+        """ЛЭП и отпайки, которые лежат внутри набора ПС."""
+        nodes = {str(node) for node in node_ids}
+        return [
+            line
+            for line in self.lines
+            if str(line.from_subsyst) in nodes and (str(line.to_subsyst) in nodes or getattr(line, "tap_line_id", None))
+        ]
+
+    def apply_layout_by_components(self, layout, width=1000, height=700, gap=160.0):
+        """Раскладка по связным компонентам: ПС, связанные ЛЭП, держатся вместе.
+
+        layout: функция без аргументов, раскладывает текущие self.substations и self.lines.
+        Каждая компонента из двух и более ПС раскладывается ею отдельно, компоненты укладываются
+        рядами без наложений с зазором gap, ПС без связей ставятся отдельным блоком ниже."""
+        if not self.substations:
+            return
+        components, singles = self.connected_components()
+        if len(components) <= 1 and not singles:
+            layout()
+            return
+        by_id = {str(sub.n_subsyst): sub for sub in self.substations}
+        saved_subs, saved_lines = self.substations, self.lines
+        blocks = []
+        try:
+            for component in components:
+                self.substations = [by_id[node] for node in component]
+                self.lines = self.component_lines(component)
+                layout()
+                blocks.append((self.substations, self.substations_bounds()))
+        finally:
+            self.substations, self.lines = saved_subs, saved_lines
+            self._sub_index = None
+
+        def shift(subs, dx, dy):
+            for sub in subs:
+                sub.pos_scheme["x"] = round((sub.pos_scheme["x"] + dx) / 20.0) * 20.0
+                sub.pos_scheme["y"] = round((sub.pos_scheme["y"] + dy) / 20.0) * 20.0
+
+        # Ряды компонент: ширина ряда не меньше ширины холста и самой широкой компоненты.
+        row_limit = max([float(width)] + [bounds[2] - bounds[0] for _subs, bounds in blocks])
+        cursor_x, cursor_y, row_height, origin_x, origin_y = 0.0, 0.0, 0.0, 20.0, 20.0
+        for subs, (left, top, right, bottom) in blocks:
+            block_width, block_height = right - left, bottom - top
+            if cursor_x > 0 and cursor_x + block_width > row_limit:
+                cursor_x, cursor_y, row_height = 0.0, cursor_y + row_height + gap, 0.0
+            # Сдвиг кратен сетке 20, поэтому рамка сдвигается целиком, с запасом на округление.
+            shift(subs, origin_x + cursor_x - left, origin_y + cursor_y - top)
+            cursor_x += block_width + gap + 20.0
+            row_height = max(row_height, block_height + 20.0)
+        packed_bottom = origin_y + cursor_y + row_height
+        if singles:
+            single_subs = [by_id[node] for node in singles]
+            try:
+                self.substations = single_subs
+                self._place_substation_groups([[sub.n_subsyst for sub in single_subs]], row_limit + 80.0, 0)
+                left, top, _right, _bottom = self.substations_bounds()
+            finally:
+                self.substations = saved_subs
+                self._sub_index = None
+            dy = (packed_bottom + gap - top) if blocks else (origin_y - top)
+            shift(single_subs, origin_x - left, dy)
+
+    def component_link_groups(self):
+        """Группы для листа по связям: каждая связная компонента в порядке обхода связей, затем ПС без связей."""
+        components, singles = self.connected_components()
+        by_id = {str(sub.n_subsyst): sub for sub in self.substations}
+        saved_subs, saved_lines = self.substations, self.lines
+        groups = []
+        try:
+            for component in components:
+                self.substations = [by_id[node] for node in component]
+                self.lines = self.component_lines(component)
+                groups.append(self._link_order())
+        finally:
+            self.substations, self.lines = saved_subs, saved_lines
+            self._sub_index = None
+        ids = {str(sub.n_subsyst): sub.n_subsyst for sub in self.substations}
+        groups.append([ids[node] for node in singles])
+        return [group for group in groups if group]
 
     def hierarchy_groups(self):
         """Ступени напряжения: 220 кВ и выше, 110 кВ, тупиковые и низкие классы."""
@@ -576,7 +707,8 @@ class SubstationLayoutMixin:
         if method == "hierarchy":
             groups = self.hierarchy_groups()
         else:
-            groups = [self.apply_force_directed_layout()]
+            # По связям: каждая связная компонента своей группой, ПС без связей отдельной группой.
+            groups = self.component_link_groups()
         widths = [
             max(
                 b[2] - b[0]

@@ -24,6 +24,7 @@ def translate_primitives(primitives, dx, dy):
 
 VIEW_OPTION_TITLES = (
     ("names", "Названия ПС"),
+    ("comments", "Комментарии"),
     ("power", "Мощность трансформаторов"),
     ("voltage", "Классы напряжения"),
     ("bus_names", "Нумерация шин и трансформаторов"),
@@ -41,6 +42,8 @@ def filter_view_primitives(primitives, options):
     hidden = set()
     if not options.get("names", True):
         hidden.add("text")
+    if not options.get("comments", True):
+        hidden.add("comment")
     if not options.get("power", True):
         hidden.add("power_label")
     if not options.get("bus_names", True):

@@ -15,6 +15,7 @@ LABEL_FONTS = {
     "transformer_name": lambda label: ("Helvetica", 8),
     "bus_name": lambda label: ("Helvetica", 8),
     "text": lambda label: ("Helvetica", label.size, "bold"),
+    "comment": lambda label: ("Helvetica", label.size),
 }
 
 
@@ -81,6 +82,8 @@ def draw_elements_on_canvas(canvas, elements):
             options = {"tags": "minor_label"} if element.role != "text" else {"justify": tk.CENTER}
             if element.role != "text":
                 options["anchor"] = element.anchor
+            if element.role == "comment":
+                options["justify"] = tk.CENTER
             canvas.create_text(
                 element.x,
                 element.y,

@@ -1,0 +1,777 @@
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/core/geo_regions.py b/grid_substation_cad/core/geo_regions.py
+--- a/grid_substation_cad/core/geo_regions.py	1970-01-01 00:00:00.000000000 +0000
++++ b/grid_substation_cad/core/geo_regions.py	2026-12-03 10:31:07.936137675 +0000
+@@ -0,0 +1,212 @@
++"""Область, район и местность по координатам, без сети и без ИИ.
++
++Границы районов Казахстана 2024 года и природные зоны лежат в assets/kz_regions.json,
++источник пакет geokz, контуры упрощены до 0,004 градуса, около 400 м.
++Точка ищется в контурах районов; точка у границы или на воде берёт ближайший район до EDGE_KM.
++"""
++
++import json
++import math
++import os
++
++from grid_substation_cad.paths import RES_DIR
++
++DATA_FILE = os.path.join(RES_DIR, "grid_substation_cad", "assets", "kz_regions.json")
++EDGE_KM = 15.0
++OUTSIDE = "За пределами Казахстана"
++
++# Природная зона района даёт тип местности для трассы и площадки ПС.
++ZONE_TERRAIN = {
++    "Степная": "Степная равнина",
++    "Сухостепная": "Сухостепная равнина",
++    "Полупустынная": "Полупустыня",
++    "Пустынная": "Пустыня",
++    "Предгорно-пустынно-степная": "Предгорья и пустынная степь",
++    "Южно-Сибирская горная и предгорная": "Горы и предгорья",
++}
++
++_DATA = None
++
++
++def _load():
++    global _DATA
++    if _DATA is None:
++        try:
++            with open(DATA_FILE, "r", encoding="utf-8") as handle:
++                raw = json.load(handle)
++        except (OSError, ValueError):
++            raw = {"districts": [], "centers": []}
++        for item in raw["districts"]:
++            xs = [p[0] for ring in item["rings"] for p in ring]
++            ys = [p[1] for ring in item["rings"] for p in ring]
++            item["bbox"] = (min(xs), min(ys), max(xs), max(ys))
++        _DATA = raw
++    return _DATA
++
++
++def _inside(lon, lat, ring):
++    hit = False
++    j = len(ring) - 1
++    for i in range(len(ring)):
++        xi, yi = ring[i]
++        xj, yj = ring[j]
++        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
++            hit = not hit
++        j = i
++    return hit
++
++
++def km(lat1, lon1, lat2, lon2):
++    k = math.cos(math.radians((lat1 + lat2) / 2.0))
++    return math.hypot((lat1 - lat2) * 111.32, (lon1 - lon2) * 111.32 * k)
++
++
++def _edge_km(lat, lon, ring):
++    """Расстояние до контура по вершинам: при шаге контура около 400 м этого хватает."""
++    return min(km(lat, lon, p[1], p[0]) for p in ring)
++
++
++def terrain_of(item):
++    zone = ZONE_TERRAIN.get(item["zone"], item["zone"])
++    return f"Город, {zone.lower()}" if item["city"] else zone
++
++
++def nearest_center(lat, lon):
++    centers = _load()["centers"]
++    if not centers:
++        return None, 0.0
++    best = min(centers, key=lambda c: km(lat, lon, c["lat"], c["lon"]))
++    return best["name"], km(lat, lon, best["lat"], best["lon"])
++
++
++def locate(lat, lon):
++    """Сведения о месте: region область, district район, terrain местность, zone природная зона, city."""
++    data = _load()["districts"]
++    found = None
++    for item in data:
++        x0, y0, x1, y1 = item["bbox"]
++        if x0 <= lon <= x1 and y0 <= lat <= y1 and any(_inside(lon, lat, ring) for ring in item["rings"]):
++            found = item
++            break
++    if found is None:
++        near = [item for item in data if item["bbox"][0] - 0.3 <= lon <= item["bbox"][2] + 0.3
++                and item["bbox"][1] - 0.2 <= lat <= item["bbox"][3] + 0.2]
++        best, best_d = None, EDGE_KM
++        for item in near:
++            d = min(_edge_km(lat, lon, ring) for ring in item["rings"])
++            if d <= best_d:
++                best, best_d = item, d
++        found = best
++    if found is None:
++        return {"region": OUTSIDE, "district": "", "terrain": "", "zone": "", "city": False}
++    return {
++        "region": found["region"],
++        "district": found["district"],
++        "terrain": terrain_of(found),
++        "zone": found["zone"],
++        "city": found["city"],
++    }
++
++
++def _join(values, sep=", "):
++    seen = []
++    for value in values:
++        if value and value not in seen:
++            seen.append(value)
++    return sep.join(seen)
++
++
++def route_info(coords, step_km=2.0):
++    """Области, районы и местности по трассе, coords список (lat, lon); точки через step_km."""
++    points = []
++    for (a_lat, a_lon), (b_lat, b_lon) in zip(coords, coords[1:]):
++        parts = max(1, int(km(a_lat, a_lon, b_lat, b_lon) / step_km))
++        for i in range(parts):
++            t = i / parts
++            points.append((a_lat + (b_lat - a_lat) * t, a_lon + (b_lon - a_lon) * t))
++    if coords:
++        points.append(tuple(coords[-1]))
++    places = [locate(lat, lon) for lat, lon in points]
++    return {
++        "region": _join(p["region"] for p in places),
++        "district": _join(p["district"] for p in places),
++        "terrain": _join((p["terrain"] for p in places), "; "),
++    }
++
++
++def annotate_substation(sub, overwrite=False):
++    """Заполняет область, район и местность ПС по её координатам. Заданное вручную не трогает."""
++    pos = getattr(sub, "pos_map", None) or {}
++    if "lat" not in pos or "lon" not in pos:
++        return False
++    place = locate(float(pos["lat"]), float(pos["lon"]))
++    changed = False
++    for attr in ("region", "district", "terrain"):
++        if place[attr] and (overwrite or not getattr(sub, attr, "")):
++            setattr(sub, attr, place[attr])
++            changed = True
++    return changed
++
++
++def annotate_line(line, project, coords=None, overwrite=False):
++    """Области и местность по трассе ЛЭП; без трассы по прямой между ПС на концах."""
++    if not coords:
++        ends = [project.find_substation(line.from_subsyst)]
++        if getattr(line, "tap_line_id", None) is None:
++            ends.append(project.find_substation(line.to_subsyst))
++        ends = [s for s in ends if s is not None and s.pos_map]
++        coords = [(s.pos_map["lat"], s.pos_map["lon"]) for s in ends]
++    if len(coords) < 2:
++        return False
++    info = route_info(coords)
++    changed = False
++    for attr in ("region", "terrain"):
++        if info[attr] and (overwrite or not getattr(line, attr, "")):
++            setattr(line, attr, info[attr])
++            changed = True
++    return changed
++
++
++def annotate_project(project, overwrite=False):
++    """Все ПС и ЛЭП проекта; возвращает число ПС и ЛЭП, у которых что-то заполнено."""
++    subs = sum(annotate_substation(sub, overwrite) for sub in project.substations)
++    lines = sum(annotate_line(line, project, overwrite=overwrite) for line in project.lines)
++    return subs, lines
++
++
++def analysis(project):
++    """Сводка по областям: число ПС по классам напряжения, число и длина ЛЭП, местности."""
++    rows = {}
++
++    def row(region):
++        return rows.setdefault(region or "Не определена", {"subs": {}, "lines": 0, "km": 0.0, "terrain": {}})
++
++    for sub in project.substations:
++        r = row(sub.region)
++        kv = f"{float(sub.voltage_kv):g}"
++        r["subs"][kv] = r["subs"].get(kv, 0) + 1
++        if getattr(sub, "terrain", ""):
++            r["terrain"][sub.terrain] = r["terrain"].get(sub.terrain, 0) + 1
++    for line in project.lines:
++        first = (getattr(line, "region", "") or "").split(", ")[0]
++        r = row(first)
++        r["lines"] += 1
++        r["km"] += float(line.length_map_km or line.length_manual_km or 0.0)
++    return rows
++
++
++def analysis_text(project):
++    rows = analysis(project)
++    out = ["Анализ сети по областям", ""]
++    for region in sorted(rows, key=lambda k: -sum(rows[k]["subs"].values())):
++        r = rows[region]
++        total = sum(r["subs"].values())
++        by_kv = ", ".join(f"{kv} кВ: {n}" for kv, n in sorted(r["subs"].items(), key=lambda x: -float(x[0])))
++        out.append(f"{region}. ПС: {total}; {by_kv}")
++        out.append(f"    ЛЭП, начинающихся в области: {r['lines']}, длина {r['km']:.0f} км")
++        if r["terrain"]:
++            main = sorted(r["terrain"].items(), key=lambda x: -x[1])[:3]
++            out.append("    Местность ПС: " + "; ".join(f"{t} {n}" for t, n in main))
++    crossing = [l for l in project.lines if ", " in (getattr(l, "region", "") or "")]
++    out += ["", f"Межобластных ЛЭП: {len(crossing)}"]
++    return "\n".join(out)
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/core/models.py b/grid_substation_cad/core/models.py
+--- a/grid_substation_cad/core/models.py	2026-12-01 06:48:55.000000000 +0000
++++ b/grid_substation_cad/core/models.py	2026-12-03 10:31:07.936070490 +0000
+@@ -36,6 +36,8 @@
+         # Принадлежность ПС: район и область, по ним показывается часть сети.
+         self.district = ""
+         self.region = ""
++        # Тип местности по природной зоне района, см. core/geo_regions.py.
++        self.terrain = ""
+         self.comments = ""
+         self.notes = "Нормативный источник СТО 59012820-29.240.30.003-2009"
+ 
+@@ -74,6 +76,7 @@
+             "jumper": self.jumper,
+             "district": self.district,
+             "region": self.region,
++            "terrain": self.terrain,
+             "comments": self.comments,
+             "notes": self.notes,
+             "pos_scheme": self.pos_scheme,
+@@ -102,6 +105,7 @@
+         sub.jumper = data.get("jumper", sub.jumper)
+         sub.district = str(data.get("district") or "").strip()
+         sub.region = str(data.get("region") or "").strip()
++        sub.terrain = str(data.get("terrain") or "").strip()
+         sub.comments = data.get("comments", "")
+         if sub.comments == OLD_DEFAULT_COMMENT:
+             sub.comments = ""
+@@ -138,6 +142,9 @@
+         # Трасса, которую пользователь сдвинул мышью: концы и промежуточные точки.
+         # Пока концы на месте, трасса берётся отсюда; сдвинули ПС, трасса снова считается сама.
+         self.manual_route = None
++        # Области и местности по трассе через запятую, см. core/geo_regions.py.
++        self.region = ""
++        self.terrain = ""
+ 
+     def to_dict(self):
+         return {
+@@ -156,6 +163,8 @@
+             "length_map_km": self.length_map_km,
+             "tap_line_id": self.tap_line_id,
+             "manual_route": self.manual_route,
++            "region": self.region,
++            "terrain": self.terrain,
+         }
+ 
+     @classmethod
+@@ -177,6 +186,8 @@
+         line.circuits_count = int(data.get("circuits_count", 1))
+         line.length_manual_km = float(data.get("length_manual_km", 15.0))
+         line.length_map_km = float(data.get("length_map_km", 14.8))
++        line.region = str(data.get("region") or "").strip()
++        line.terrain = str(data.get("terrain") or "").strip()
+         manual = data.get("manual_route")
+         if isinstance(manual, dict) and manual.get("ends") and manual.get("points"):
+             line.manual_route = {
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/core/project_io.py b/grid_substation_cad/core/project_io.py
+--- a/grid_substation_cad/core/project_io.py	2026-12-01 06:48:55.000000000 +0000
++++ b/grid_substation_cad/core/project_io.py	2026-12-03 10:31:07.936100875 +0000
+@@ -122,7 +122,7 @@
+         {str(k): v for k, v in states.items() if v in ("open", "closed")} if isinstance(states, dict) else {}
+     )
+     data["perspective"] = data.get("perspective") in (True, 1, "1", "true", "перспективная")
+-    for key in ("name", "comments", "notes", "hv_split", "jumper", "district", "region"):
++    for key in ("name", "comments", "notes", "hv_split", "jumper", "district", "region", "terrain"):
+         if key in data and not isinstance(data[key], str):
+             data[key] = "" if data[key] is None else str(data[key])
+     return data
+@@ -130,7 +130,7 @@
+ 
+ def clean_line(data, notes):
+     data = _dict(data)
+-    for key in ("from_subsyst", "to_subsyst"):
++    for key in ("from_subsyst", "to_subsyst", "region", "terrain"):
+         if key in data:
+             data[key] = "" if data[key] is None else str(data[key])
+     defaults = {"section_mm2": 240.0, "voltage_kv": 110.0, "length_manual_km": 15.0, "length_map_km": 14.8}
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/paths.py b/grid_substation_cad/paths.py
+--- a/grid_substation_cad/paths.py	2026-12-03 06:11:31.000000000 +0000
++++ b/grid_substation_cad/paths.py	2026-12-03 10:31:07.936708556 +0000
+@@ -11,6 +11,9 @@
+     APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+     RES_DIR = APP_DIR
+ 
++# Пример проекта, открывается при запуске: сеть Алматы и Алматинской области, tools/make_example_project.py.
++EXAMPLE_FILE = os.path.join(RES_DIR, "grid_substation_cad", "assets", "primer_almaty.psnet")
++
+ # Логотипы организаций для графы штампа на чертеже.
+ LOGO_FILES = (
+     os.path.join(RES_DIR, "grid_substation_cad", "assets", "logo_energia.png"),
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/design_tools.py b/grid_substation_cad/ui/design_tools.py
+--- a/grid_substation_cad/ui/design_tools.py	2026-12-03 05:58:30.000000000 +0000
++++ b/grid_substation_cad/ui/design_tools.py	2026-12-03 10:31:07.937601894 +0000
+@@ -12,6 +12,7 @@
+ 
+ from grid_substation_cad.core import recommendations
+ from grid_substation_cad.ui import theme
++from grid_substation_cad.ui.geo_analysis import open_geo_analysis
+ from grid_substation_cad.ui.inner_window import InnerWindow
+ from schemes import SchemeError, verify_geometry
+ 
+@@ -509,5 +510,6 @@
+             accelerator="F5",
+             command=remember(app, "Проверка проекта", lambda: open_check_window(app)),
+         )
++        edit_menu.add_command(label="Анализ по областям", command=lambda: open_geo_analysis(app))
+     if help_menu is not None:
+         help_menu.add_command(label="Горячие клавиши", accelerator="F1", command=lambda: open_hotkey_help(app))
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/dialogs.py b/grid_substation_cad/ui/dialogs.py
+--- a/grid_substation_cad/ui/dialogs.py	2026-12-03 05:58:37.000000000 +0000
++++ b/grid_substation_cad/ui/dialogs.py	2026-12-03 10:31:07.937226956 +0000
+@@ -5,7 +5,7 @@
+ from tkinter import messagebox, ttk
+ from types import SimpleNamespace
+ 
+-from grid_substation_cad.core import recommendations
++from grid_substation_cad.core import geo_regions, recommendations
+ from grid_substation_cad.core.constants import LOW_SIDE_KV, SCHEMES_CATALOG, VOLTAGE_CLASSES
+ from grid_substation_cad.core.display_settings import fmt
+ from grid_substation_cad.core.electrical import (
+@@ -96,7 +96,11 @@
+ 
+         # Район и область: список уже введённых значений, можно вписать новое.
+         subs = self.parent_app.project.substations
+-        for label, key, attr in (("Район:", "district", "cmb_district"), ("Область:", "region", "cmb_region")):
++        for label, key, attr in (
++            ("Район:", "district", "cmb_district"),
++            ("Область:", "region", "cmb_region"),
++            ("Местность:", "terrain", "cmb_terrain"),
++        ):
+             row += 1
+             ttk.Label(frame, text=label).grid(row=row, column=0, sticky=tk.W, pady=4)
+             values = sorted({getattr(s, key, "") for s in subs if getattr(s, key, "")})
+@@ -104,6 +108,10 @@
+             combo.set(getattr(self.sub, key, ""))
+             combo.grid(row=row, column=1, sticky=tk.EW, pady=4)
+             setattr(self, attr, combo)
++        row += 1
++        ttk.Button(frame, text="Определить по координатам", command=self.fill_place).grid(
++            row=row, column=1, sticky=tk.W, pady=4
++        )
+ 
+         # Существующая или перспективная: перспективная ПС рисуется в слое ПЕРСПЕКТИВА.
+         row += 1
+@@ -335,12 +343,22 @@
+             self.ent_comm.insert(0, text)
+         self.auto_comment = text
+ 
++    def fill_place(self):
++        """Область, район и местность по координатам ПС на карте, core/geo_regions.py."""
++        pos = getattr(self.sub, "pos_map", None) or {}
++        if "lat" not in pos:
++            return
++        place = geo_regions.locate(float(pos["lat"]), float(pos["lon"]))
++        for key, combo in (("district", self.cmb_district), ("region", self.cmb_region), ("terrain", self.cmb_terrain)):
++            combo.set(place[key])
++
+     def on_save(self):
+         try:
+             self.sub.n_subsyst = self.ent_id.get().strip()
+             self.sub.name = self.ent_name.get().strip()
+             self.sub.district = self.cmb_district.get().strip()
+             self.sub.region = self.cmb_region.get().strip()
++            self.sub.terrain = self.cmb_terrain.get().strip()
+             self.sub.perspective = self.cmb_state.get() == SUB_STATES[1]
+             self.sub.voltage_kv = float(self.cmb_volt.get())
+             self.sub.scheme_code = self.cmb_scheme.get()
+@@ -511,6 +529,14 @@
+         lbl_map = ttk.Label(frame, text=f"{int(self.line.length_map_km)} км")
+         lbl_map.grid(row=row, column=1, sticky=tk.W, pady=4)
+ 
++        # Области и местность по трассе, заполняются при импорте карты и по команде анализа.
++        for label, key in (("Области по трассе:", "region"), ("Местность по трассе:", "terrain")):
++            row += 1
++            ttk.Label(frame, text=label).grid(row=row, column=0, sticky=tk.W, pady=4)
++            ttk.Label(frame, text=getattr(self.line, key, "") or "не определена", wraplength=320).grid(
++                row=row, column=1, sticky=tk.W, pady=4
++            )
++
+         # Число цепей не вводится вручную: значение ЛЭП сохраняется как есть.
+ 
+         theme.table_cells(frame)
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/geo_analysis.py b/grid_substation_cad/ui/geo_analysis.py
+--- a/grid_substation_cad/ui/geo_analysis.py	1970-01-01 00:00:00.000000000 +0000
++++ b/grid_substation_cad/ui/geo_analysis.py	2026-12-03 10:31:07.937587462 +0000
+@@ -0,0 +1,63 @@
++"""Окно «Анализ по областям»: область, район и местность ПС и ЛЭП по координатам, сводка по областям."""
++
++import tkinter as tk
++from tkinter import ttk
++
++from grid_substation_cad.core import geo_regions
++from grid_substation_cad.ui.inner_window import InnerWindow
++
++COLUMNS = (
++    ("region", "Область", 210),
++    ("subs", "ПС", 50),
++    ("kv", "ПС по классам кВ", 230),
++    ("lines", "ЛЭП", 50),
++    ("km", "Длина ЛЭП км", 90),
++    ("terrain", "Основная местность", 220),
++)
++
++
++def open_geo_analysis(app):
++    window = InnerWindow(app.root, "Анализ по областям", 880, 480)
++    head = ttk.Label(window, padding=(10, 8))
++    head.pack(side=tk.TOP, fill=tk.X)
++    frame = ttk.Frame(window)
++    frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
++    tree = ttk.Treeview(frame, columns=[c[0] for c in COLUMNS], show="headings", height=14)
++    for key, title, width in COLUMNS:
++        tree.heading(key, text=title)
++        tree.column(key, width=width, stretch=key in ("kv", "terrain"))
++    bar = ttk.Scrollbar(frame, orient=tk.VERTICAL, command=tree.yview)
++    tree.configure(yscrollcommand=bar.set)
++    tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
++    bar.pack(side=tk.RIGHT, fill=tk.Y)
++
++    def fill():
++        tree.delete(*tree.get_children())
++        rows = geo_regions.analysis(app.project)
++        order = sorted(rows, key=lambda k: -sum(rows[k]["subs"].values()))
++        for region in order:
++            r = rows[region]
++            by_kv = ", ".join(f"{kv}: {n}" for kv, n in sorted(r["subs"].items(), key=lambda x: -float(x[0])))
++            terrain = max(r["terrain"].items(), key=lambda x: x[1])[0] if r["terrain"] else ""
++            tree.insert("", tk.END, values=(region, sum(r["subs"].values()), by_kv, r["lines"], f"{r['km']:.0f}", terrain))
++        crossing = sum(1 for line in app.project.lines if ", " in (getattr(line, "region", "") or ""))
++        head.configure(
++            text=f"ПС: {len(app.project.substations)}, ЛЭП: {len(app.project.lines)}, межобластных ЛЭП: {crossing}. "
++            "Область, район и местность берутся по координатам на карте"
++        )
++
++    def run(overwrite):
++        subs, lines = geo_regions.annotate_project(app.project, overwrite=overwrite)
++        if subs or lines:
++            app.schedule_history_check()
++        app.set_status(f"По координатам заполнено ПС: {subs}, ЛЭП: {lines}")
++        fill()
++
++    buttons = ttk.Frame(window)
++    buttons.pack(side=tk.BOTTOM, fill=tk.X, padx=8, pady=(0, 8))
++    ttk.Button(buttons, text="Закрыть", command=window.destroy).pack(side=tk.RIGHT)
++    ttk.Button(buttons, text="Пересчитать все по координатам", command=lambda: run(True)).pack(side=tk.RIGHT, padx=6)
++    ttk.Button(buttons, text="Заполнить пустые", command=lambda: run(False)).pack(side=tk.RIGHT)
++    window.bind_keys("<Escape>", lambda _e: window.destroy())
++    fill()
++    return window
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/map_points.py b/grid_substation_cad/ui/map_points.py
+--- a/grid_substation_cad/ui/map_points.py	2026-11-30 11:54:15.000000000 +0000
++++ b/grid_substation_cad/ui/map_points.py	2026-12-03 10:31:07.937300288 +0000
+@@ -61,6 +61,7 @@
+         ("Выключатели, шт", (sub.breakers or {}).get("count", "")),
+         ("Район", sub.district),
+         ("Область", sub.region),
++        ("Местность", getattr(sub, "terrain", "")),
+         ("Комментарий", sub.comments),
+     ]
+     if not getattr(sub, "scheme_described", True):
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/sheet_view.py b/grid_substation_cad/ui/sheet_view.py
+--- a/grid_substation_cad/ui/sheet_view.py	2026-11-30 11:47:23.000000000 +0000
++++ b/grid_substation_cad/ui/sheet_view.py	2026-12-03 10:31:07.937476459 +0000
+@@ -241,6 +241,7 @@
+             ("Номер", sub.n_subsyst),
+             ("Район", getattr(sub, "district", "") or "не задан"),
+             ("Область", getattr(sub, "region", "") or "не задана"),
++            ("Местность", getattr(sub, "terrain", "") or "не задана"),
+             ("Напряжение", f"{fmt(sub.voltage_kv)} кВ"),
+             ("Типовая схема", sub.scheme_code),
+             ("Число ЛЭП", str(self.project.connected_line_count(sub))),
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/window_actions.py b/grid_substation_cad/ui/window_actions.py
+--- a/grid_substation_cad/ui/window_actions.py	2026-12-03 05:58:22.000000000 +0000
++++ b/grid_substation_cad/ui/window_actions.py	2026-12-03 10:31:07.937511878 +0000
+@@ -1,8 +1,10 @@
+ """Команды окна: раскладки, режим отображения, добавление и удаление объектов."""
+ 
++import os
+ from tkinter import messagebox
+ 
+ from grid_substation_cad.core.models import PowerLineModel
++from grid_substation_cad.paths import EXAMPLE_FILE
+ from grid_substation_cad.render.compact_view import shows_scheme
+ from grid_substation_cad.render.engine import RenderEngine
+ from grid_substation_cad.ui import advice
+@@ -14,8 +16,23 @@
+     """Часть MainWindow. Команды окна: раскладки, режим отображения, добавление и удаление объектов."""
+ 
+     def init_demo_data(self):
++        """При запуске открывается пример проекта; без файла примера обзор 20 типовых схем."""
++        self.example_loaded = False
++        if os.path.exists(EXAMPLE_FILE):
++            try:
++                self.project.load_from_json(EXAMPLE_FILE)
++                self.example_loaded = True
++                return
++            except Exception:
++                self.project.substations, self.project.lines = [], []
+         self.project.init_demo_20_schemes()
+ 
++    def open_example(self):
++        """Файл, Пример проекта: открыть заново; сохранение спросит новое имя, пример не перезаписывается."""
++        self.open_project(EXAMPLE_FILE)
++        if getattr(self, "project_path", None) == EXAMPLE_FILE:
++            self.project_path = None
++
+     def apply_initial_demo_layout(self, attempt=0):
+         # Окно ещё не получило размер: ждём, иначе чертёж центруется по ширине 1 пиксель и уезжает вправо.
+         if self.canvas_schema.winfo_width() < 50 and attempt < 40:
+@@ -23,7 +40,9 @@
+             return
+         width = max(1000, self.canvas_schema.winfo_width())
+         height = max(700, self.canvas_schema.winfo_height())
+-        self.project.apply_force_directed_layout(width=width, height=height)
++        # У примера раскладка сохранена в файле, у обзора схем она строится здесь.
++        if not getattr(self, "example_loaded", False):
++            self.project.apply_force_directed_layout(width=width, height=height)
+         self.schema_view_ready = False
+         # При запуске пример показан целиком и по центру окна.
+         self.zoom_schema_fit()
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/window_files.py b/grid_substation_cad/ui/window_files.py
+--- a/grid_substation_cad/ui/window_files.py	2026-12-03 05:56:50.000000000 +0000
++++ b/grid_substation_cad/ui/window_files.py	2026-12-03 10:31:07.937529675 +0000
+@@ -19,6 +19,7 @@
+     Image = None
+     ImageTk = None
+ 
++from grid_substation_cad.core import geo_regions
+ from grid_substation_cad.core.constants import LOW_SIDE_KV, SCHEMES_CATALOG, VOLTAGE_CLASSES, voltage_class
+ from grid_substation_cad.core.display_settings import SETTINGS as DISPLAY
+ from grid_substation_cad.core.models import PowerLineModel, SubstationModel
+@@ -61,9 +62,15 @@
+         "Y схемы",
+         "Широта",
+         "Долгота",
++        "Район",
++        "Область",
++        "Местность",
+     )
+ 
+-    LINE_CSV_COLUMNS = ("Обозначение", "Название", "От ПС", "До ПС", "Напряжение кВ", "Провод", "Цепей", "Длина км")
++    LINE_CSV_COLUMNS = (
++        "Обозначение", "Название", "От ПС", "До ПС", "Напряжение кВ", "Провод", "Цепей", "Длина км",
++        "Области по трассе", "Местность по трассе",
++    )
+ 
+     @staticmethod
+     def ask_csv_path(title, save=True):
+@@ -109,6 +116,9 @@
+                     f"{sub.pos_scheme['y']:g}",
+                     sub.pos_map.get("lat", ""),
+                     sub.pos_map.get("lon", ""),
++                    sub.district,
++                    sub.region,
++                    getattr(sub, "terrain", ""),
+                 )
+             )
+         self.write_csv(path, self.SUBSTATION_CSV_COLUMNS, rows)
+@@ -128,6 +138,8 @@
+                 line.wire_grade,
+                 line.circuits_count,
+                 f"{line.length_manual_km:g}",
++                getattr(line, "region", ""),
++                getattr(line, "terrain", ""),
+             )
+             for line in self.project.lines
+         ]
+@@ -182,6 +194,9 @@
+                 "lat": number(row.get("Широта"), sub.pos_map.get("lat", 0.0)),
+                 "lon": number(row.get("Долгота"), sub.pos_map.get("lon", 0.0)),
+             }
++            for attr, column in (("district", "Район"), ("region", "Область"), ("terrain", "Местность")):
++                if row.get(column):
++                    setattr(sub, attr, row[column].strip())
+         RenderEngine._geometry_cache.clear()
+         self.update_status_bar()
+         self.redraw_canvas()
+@@ -836,9 +851,14 @@
+             line.voltage_kv = kv
+             line.length_manual_km = round(length, 2)
+             line.length_map_km = round(length, 2)
++            # Области и местность по настоящей трассе из файла, а не по прямой.
++            geo_regions.annotate_line(line, project, coords=coords)
+             project.lines.append(line)
+             added_lines += 1
+         project.refresh_connections()
++        # Область, район и местность новых ПС по координатам, офлайн по границам районов.
++        for sub in new_subs:
++            geo_regions.annotate_substation(sub)
+         # ПС с карты без параметров получает схему, которая по норме принимает все её ЛЭП.
+         for sub in new_subs:
+             project.fit_scheme_to_lines(sub)
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/grid_substation_cad/ui/window_toolbar.py b/grid_substation_cad/ui/window_toolbar.py
+--- a/grid_substation_cad/ui/window_toolbar.py	2026-11-30 11:45:41.000000000 +0000
++++ b/grid_substation_cad/ui/window_toolbar.py	2026-12-03 10:31:07.937552963 +0000
+@@ -25,6 +25,7 @@
+         file_menu.add_command(
+             label="Сохранить как...", accelerator="Ctrl+Shift+S", command=lambda: self.save_project(save_as=True)
+         )
++        file_menu.add_command(label="Пример проекта", command=self.open_example)
+         file_menu.add_command(label="Добавить ПС из другого проекта", command=self.merge_project)
+         file_menu.add_command(label="Открывать файлы .psnet этой программой", command=self.register_project_files)
+         file_menu.add_separator()
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/tests/golden_snapshot.py b/tests/golden_snapshot.py
+--- a/tests/golden_snapshot.py	2026-11-29 13:30:13.000000000 +0000
++++ b/tests/golden_snapshot.py	2026-12-03 10:31:07.939298141 +0000
+@@ -185,6 +185,10 @@
+ 
+     for name in ("showerror", "showinfo", "showwarning", "askyesno", "askokcancel", "askyesnocancel"):
+         setattr(messagebox, name, no_dialog)
++    # Эталон снят на обзоре 20 схем: пример проекта при запуске здесь отключён.
++    from grid_substation_cad.ui import window_actions
++
++    window_actions.EXAMPLE_FILE = ""
+     root = tk.Tk()
+     root.geometry("1400x900+0+0")
+     window = app.MainWindow(root)
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/tools/make_example_project.py b/tools/make_example_project.py
+--- a/tools/make_example_project.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/make_example_project.py	2026-12-03 10:31:07.939894266 +0000
+@@ -0,0 +1,77 @@
++"""Пример проекта, который открывается при запуске: сеть города Алматы и Алматинской области.
++
++Запуск из папки V11: python tools/make_example_project.py "../ПС и ЛЭП/общее.kmz"
++Результат: grid_substation_cad/assets/primer_almaty.psnet.
++
++Тот же путь, что у импорта карты: точки и линии из KMZ, отбор по области через core/geo_regions.py,
++затем FilesMixin.import_geo_objects. У каждой ПС область, район и местность, у ЛЭП области
++и местность по трассе. Линии, уходящие в соседние области, остаются, их дальний конец серый.
++"""
++
++import os
++import sys
++import xml.etree.ElementTree as ET
++import zipfile
++
++HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, HERE)
++
++from grid_substation_cad.core import geo_regions  # noqa: E402
++from grid_substation_cad.core.project import ProjectModel  # noqa: E402
++from grid_substation_cad.ui import geo_import  # noqa: E402
++from grid_substation_cad.ui.window_files import FilesMixin  # noqa: E402
++
++REGIONS = ("город Алматы", "Алматинская область")
++OUT = os.path.join(HERE, "grid_substation_cad", "assets", "primer_almaty.psnet")
++NAME = "Пример: сеть города Алматы и Алматинской области"
++
++
++class Builder(FilesMixin):
++    """Импорт карты без окна: только модель проекта."""
++
++    def __init__(self):
++        self.project = ProjectModel(NAME)
++        self.project.substations = []
++        self.project.lines = []
++
++    def prebuild_schemes(self):
++        pass
++
++    def set_status(self, text):
++        print(text)
++
++
++def read_points(path):
++    if path.lower().endswith(".kmz"):
++        with zipfile.ZipFile(path) as kmz:
++            root = ET.fromstring(kmz.read(next(n for n in kmz.namelist() if n.lower().endswith(".kml"))))
++    else:
++        root = ET.parse(path).getroot()
++    return geo_import.read_kml(root, ())
++
++
++def build(source, out=OUT, regions=REGIONS):
++    points, paths = read_points(source)
++
++    def inside(lat, lon):
++        return geo_regions.locate(lat, lon)["region"] in regions
++
++    points = [p for p in points if inside(p[1], p[2])]
++    paths = [p for p in paths if inside(*p[1][0]) or inside(*p[1][-1])]
++    builder = Builder()
++    builder.import_geo_objects(points, paths)
++    project = builder.project
++    # Карта открывается на области примера.
++    lats = [s.pos_map["lat"] for s in project.substations]
++    lons = [s.pos_map["lon"] for s in project.substations]
++    project.map_center = {"lat": (min(lats) + max(lats)) / 2.0, "lon": (min(lons) + max(lons)) / 2.0}
++    project.map_zoom = 8
++    project.map_live = True
++    project.save_to_json(out)
++    return project
++
++
++if __name__ == "__main__":
++    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), "ПС и ЛЭП", "общее.kmz")
++    result = build(src, sys.argv[2] if len(sys.argv) > 2 else OUT)
++    print(geo_regions.analysis_text(result))
+diff -ruN -x __pycache__ -x '*.pyc' -x kz_regions.json -x primer_almaty.psnet -x .pytest_cache -x _tmp_snap a/tools/make_regions_asset.py b/tools/make_regions_asset.py
+--- a/tools/make_regions_asset.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/make_regions_asset.py	2026-12-03 10:31:07.939922923 +0000
+@@ -0,0 +1,59 @@
++"""Сборка assets/kz_regions.json из пакета geokz: районы 2024 года и природные зоны.
++
++Нужны rdata и shapely, файлы kaz_adm2_sf.rda, natural_zones.rda, kaz_adm1_sf.rda, kaz_cnt1_sf.rda
++из github.com/arodionoff/geokz, папка data, в /tmp/geo. Запуск: python tools/make_regions_asset.py out.json
++"""
++import json, sys, warnings
++warnings.filterwarnings("ignore")
++import rdata
++from shapely.geometry import Polygon, MultiPolygon
++from shapely.ops import unary_union
++def load(n): return rdata.conversion.convert(rdata.parser.parse_file(f"/tmp/geo/{n}.rda"), default_encoding="utf8")[n]
++a2 = load("kaz_adm2_sf"); nz = load("natural_zones"); a1 = load("kaz_adm1_sf"); c1 = load("kaz_cnt1_sf")
++zp = dict(zip(nz.ADM2_PCODE, nz.ZONE_RU)); zn = dict(zip(nz.ADM2_RU, nz.ZONE_RU))
++def geom(g):
++    polys=[]
++    for poly in g:
++        rings=[r for r in poly]
++        polys.append(Polygon(rings[0], rings[1:]))
++    return MultiPolygon(polys) if len(polys)>1 else polys[0]
++REP={"Алматы":"город Алматы","Астана":"город Астана","Чимкент":"город Шымкент","Шымкент":"город Шымкент"}
++def oblast(ru):
++    ru=str(ru)
++    return REP.get(ru) or f"{ru} область"
++out=[]
++shapes=[]
++for _, r in a2.iterrows():
++    g = geom(r.geometry); shapes.append((g, r))
++kz = unary_union([s for s,_ in shapes])
++print("adm2", len(shapes), "adm1", list(a1.ADM1_RU))
++by_obl={}
++for g, r in shapes:
++    by_obl.setdefault(r.ADM1_RU, []).append(zp.get(r.ADM2_PCODE) or zn.get(r.ADM2_RU))
++miss=[]
++for g, r in shapes:
++    kato=str(r.KATO)
++    rep = str(r.ADM1_RU) in REP
++    name0 = str(r.ADM2_RU)
++    city = rep or (kato[2] in "012" and not name0.endswith(("ский", "цкий", "ный", "кий")))
++    zone = zp.get(r.ADM2_PCODE) or zn.get(r.ADM2_RU)
++    if not zone:
++        # соседний район той же области с зоной
++        best=None
++        for g2, r2 in shapes:
++            z2 = zp.get(r2.ADM2_PCODE) or zn.get(r2.ADM2_RU)
++            if z2 and r2.ADM1_RU==r.ADM1_RU and g.touches(g2) or (z2 and r2.ADM1_RU==r.ADM1_RU and g.distance(g2)<0.01):
++                best=z2; break
++        zone = best or max(set(z for z in by_obl[r.ADM1_RU] if z), key=by_obl[r.ADM1_RU].count)
++        miss.append((r.ADM2_RU, zone))
++    # Городской акимат с большой сельской территорией, например Экибастуз, считается не городом.
++    city = city and (rep or g.area <= 0.1)
++    s = g.simplify(0.004, preserve_topology=True)
++    polys = list(s.geoms) if isinstance(s, MultiPolygon) else [s]
++    rings=[[[round(x,4),round(y,4)] for x,y in p.exterior.coords] for p in polys]
++    name=str(r.ADM2_RU)
++    out.append({"region": oblast(r.ADM1_RU), "district": f"{name} район" if (rep or name.endswith(("ский", "цкий", "ный", "кий"))) else (f"город {name}" if kato[2] in "012" else f"район {name}"),
++                "city": city, "zone": zone, "rings": rings})
++print("zones filled:", miss)
++centers=[{"name":str(r.NAME_RU),"region":oblast(r.ADM1_RU),"lon":round(float(r.geometry[0]),4),"lat":round(float(r.geometry[1]),4)} for _,r in c1.iterrows()]
++json.dump({"source":"geokz 2024, ADM2 и природные зоны, упрощено 0.004 градуса","districts":out,"centers":centers}, open(sys.argv[1],"w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))

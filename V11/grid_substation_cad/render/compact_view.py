@@ -10,6 +10,7 @@
 """
 
 from schemes._common import TRANSFORMER_LEAD, transformer_symbol
+from schemes._layouts import BRACKET_OUT, bus_bracket
 
 DETAILED_MODE = "Развёрнутая статическая"
 COMPACT_MODE = "Развёрнутая упрощённая"
@@ -21,15 +22,15 @@ DISPLAY_MODES = ("Упрощённая динамическая", DETAILED_MODE,
 REPAIR_JUMPER_CODES = {"4Н", "5Н", "5АН", "6"}
 BYPASS_BUS_NAME = "ОСШ"
 # Схемы с двумя рабочими системами шин, которые рисуются вплотную.
-CLOSE_BUS_CODES = {"13", "13Н", "14"}
+# 13 рисуется со сдвинутыми 1СШ и 2СШ и сводить их не нужно.
+CLOSE_BUS_CODES = {"13Н", "14"}
 CLOSE_BUS_GAP = 12  # расстояние между осями 1СШ и 2СШ
 COUPLER_RISE = 22  # на сколько ШСВ поднят над 1СШ
 COUPLER_STEP = 12  # отступ второй ноги ШСВ, которая спускается к 2СШ
 # ШСВ петлёй на свободном конце шин, как на эскизе заказчика: выводы от 1СШ вверх и от 2СШ вниз,
 # выключатель стоит на вертикальной перемычке сбоку от концов шин.
-LOOP_OUT = 14  # вынос перемычки от конца шин
+LOOP_OUT = BRACKET_OUT  # вынос скобки от конца шин
 LOOP_RISE = 10  # подъём над 1СШ и спуск под 2СШ
-LOOP_BREAKER = 10  # размер выключателя на перемычке
 EPS = 0.6
 
 
@@ -236,21 +237,9 @@ def _coupler_loop(primitives, x, y1, y2):
 
 
 def _loop_primitives(prim, end, side, y1, y2):
-    """ШСВ петлёй: от 1СШ вверх, вбок, вниз через выключатель, под 2СШ и обратно к 2СШ."""
-    color = prim[4]
-    leg = end + side * LOOP_OUT
-    top, bottom = y1 - LOOP_RISE, y2 + LOOP_RISE
-    mid = (y1 + y2) / 2.0
-    half = LOOP_BREAKER / 2.0
-    return [
-        ("line_segment", end, y1, end, top, color, 2),
-        ("line_segment", end, top, leg, top, color, 2),
-        ("line_segment", leg, top, leg, mid - half, color, 2),
-        ("breaker", leg, mid, LOOP_BREAKER, *prim[4:]),
-        ("line_segment", leg, mid + half, leg, bottom, color, 2),
-        ("line_segment", leg, bottom, end, bottom, color, 2),
-        ("line_segment", end, bottom, end, y2, color, 2),
-    ]
+    """ШСВ скобкой: шины заходят в рамку, выключатель на её вертикальной стороне у конца шин."""
+    state = prim[5] if len(prim) > 5 else "closed"
+    return bus_bracket(end, side, y1, y2, prim[4], state)
 
 
 def _close_buses(primitives):

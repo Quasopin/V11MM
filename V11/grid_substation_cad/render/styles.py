@@ -1,6 +1,7 @@
 """Оформление чертежа: толщины линий по классу напряжения, цвета сторон, масштаб шрифтов холста."""
 
 import tkinter as tk
+import tkinter.font as tkfont
 
 from grid_substation_cad.core.constants import LOW_SIDE_KV, voltage_color
 from grid_substation_cad.core.display_settings import SETTINGS as DISPLAY
@@ -8,6 +9,33 @@ from grid_substation_cad.core.display_settings import TEXT_COLORS
 from grid_substation_cad.export import cad_writer as cad_export
 from schemes import LOW_SIDE_COLOR
 from schemes._common import MID_SIDE_COLOR
+
+
+_LABEL_FONTS = {}
+
+
+def apply_label_font(canvas, zoom, min_size=7):
+    """Размер общего шрифта подписей холста для масштаба zoom.
+
+    Все подписи холста ссылаются на один именованный шрифт, поэтому лупа колесом меняет
+    размер всех подписей сразу, без обхода тысяч надписей, и текст не отстаёт от схемы."""
+    size = DISPLAY["font_size"] * 4 / 3 * zoom
+    style = DISPLAY.get("font_style")
+    font = _LABEL_FONTS.get(str(canvas))
+    if font is None:
+        font = _LABEL_FONTS[str(canvas)] = tkfont.Font(root=canvas)
+    font.configure(
+        family=DISPLAY["font_family"],
+        size=-max(round(size), round(min_size * 4 / 3)),
+        weight="bold" if style in ("Жирный", "Жирный курсив") else "normal",
+        slant="italic" if style in ("Курсив", "Жирный курсив") else "roman",
+    )
+    # На мелком масштабе шрифт упирается в наименьший и подписи становятся шире места, отведённого
+    # им на схеме. Тогда мелкие подписи, номера шин и Т, мощность и класс напряжения, скрываются,
+    # остаются названия ПС: ЛЭП не перечёркивают текст, а подложка под текстом не нужна.
+    small = size < round(min_size * 4 / 3) - 0.5
+    canvas.itemconfigure("minor_label", state="hidden" if small else "normal")
+    return font
 
 
 def scale_canvas_fonts(canvas, zoom, min_size=7):
@@ -19,17 +47,7 @@ def scale_canvas_fonts(canvas, zoom, min_size=7):
     """
     # Размер задаётся в пикселях чертежа, а не в пунктах: при масштабе Windows 125 или 150 процентов
     # пункты крупнее, и текст рос бы быстрее схемы и налезал на аппараты.
-    size = DISPLAY["font_size"] * 4 / 3 * zoom
-    style = [DISPLAY["font_family"], -max(round(size), round(min_size * 4 / 3))]
-    style += {"Жирный": ["bold"], "Курсив": ["italic"], "Жирный курсив": ["bold", "italic"]}.get(
-        DISPLAY["font_style"], []
-    )
-    style = tuple(style)
-    # На мелком масштабе шрифт упирается в наименьший и подписи становятся шире места, отведённого
-    # им на схеме. Тогда мелкие подписи, номера шин и Т, мощность и класс напряжения, скрываются,
-    # остаются названия ПС: ЛЭП не перечёркивают текст, а подложка под текстом не нужна.
-    small = size < round(min_size * 4 / 3) - 0.5
-    canvas.itemconfigure("minor_label", state="hidden" if small else "normal")
+    style = apply_label_font(canvas, zoom, min_size)
     color = TEXT_COLORS.get(DISPLAY.get("text_color"), TEXT_COLORS["Чёрный"])
     for item in canvas.find_all():
         if canvas.type(item) != "text":
@@ -135,18 +153,14 @@ def recolor_shapes(shapes, mapping):
 
 
 def line_width_for(voltage_kv):
-    base = DISPLAY["line_width"]
-    step = 0
-    for limit, extra in LINE_WIDTH_STEPS:
-        if voltage_kv >= limit:
-            step = extra
-    # Все толщины на пиксель тоньше по просьбе заказчика, но не тоньше 1 пикселя.
-    return max(1, base + step - 1)
+    # Все линии одной, самой тонкой толщины: класс напряжения показывает цвет, а не толщина.
+    return max(1, DISPLAY["line_width"] - 1)
 
 
 def bus_width():
-    """Шина всегда толще самой толстой ЛЭП 1150 кВ."""
-    return max(DISPLAY["bus_width"] - 1, line_width_for(1150) + 2)
+    """Шина в 2 - 4 раза толще линии."""
+    line = line_width_for(0)
+    return max(2 * line, min(4 * line, DISPLAY["bus_width"] - 1))
 
 
 def nearest_aci_name(color):

@@ -121,6 +121,9 @@ def build_cad_drawing(project_model, display_mode=None, only=None, group=None):
                 lay = PERSPECTIVE_LAYER if perspective else "ПОДПИСИ"
                 layers.setdefault(lay, 7)
                 size = DISPLAY["font_size"] * 4 / 3
+                if element.role == "comment":
+                    # Комментарий ПС мельче названия, как на экране.
+                    size *= element.size / 9.0
                 shapes.append(("text", element.x, element.y, element.text, size, "#111111", lay, element.anchor))
             else:
                 shapes.extend(cad_shapes(element, PERSPECTIVE_LAYER if perspective else layer_for(element.kv)))

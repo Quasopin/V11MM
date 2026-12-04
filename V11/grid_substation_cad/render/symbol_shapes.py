@@ -25,7 +25,7 @@ ARROW_HEADS = {
     "rpn": {"canvas": (11.9, 11.9, 4.2), "cad": (8.4, 4.2)},  # стрелка РПН трансформатора
     "load": {"canvas": (12, 12, 5), "cad": (7.0, 4.0)},  # стрелка нагрузки
 }
-LABEL_ROLES = ("text", "power_label", "voltage_label", "bus_name", "transformer_name")
+LABEL_ROLES = ("text", "power_label", "voltage_label", "bus_name", "transformer_name", "comment")
 
 
 @dataclass(frozen=True)
@@ -281,6 +281,9 @@ def scheme_elements(sub, primitives):
             elements.append(Label(kind, prim[1], prim[2], prim[3], prim[4], 8, prim[5] if len(prim) > 5 else "e"))
         elif kind == "text":
             elements.append(Label(kind, prim[1], prim[2], prim[3], prim[5], prim[4], "center"))
+        elif kind == "comment":
+            # Комментарий ПС мелким текстом под названием, строки по центру сверху вниз.
+            elements.append(Label(kind, prim[1], prim[2], prim[3], prim[5], prim[4], "n"))
     # Точки соединения рисуются поверх проводов и шин, но до подписей не важно: подписи вне проводов.
     for jx, jy, color, bus in junction_points(primitives):
         kv = kv_of(color)

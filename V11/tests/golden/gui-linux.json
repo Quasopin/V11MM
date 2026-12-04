@@ -1,12 +1,12 @@
 {
- "gui/map": "634e8c5329599e105ae105673bdb4f931f725091fe4c62f0f5951135bb384b35",
- "gui/schema": "cae3e01caf38e834e1615f9ce04fbaa92898be43cb95d94d810d1d9032f2dec5",
- "gui/schema/Развёрнутая статическая": "cae3e01caf38e834e1615f9ce04fbaa92898be43cb95d94d810d1d9032f2dec5",
- "gui/schema/Упрощённая динамическая": "1592236f0fe932f099d485e627d158199320af1cd0bc42d08124af5f02a55a0d",
- "gui/schema/Упрощённая статическая": "1592236f0fe932f099d485e627d158199320af1cd0bc42d08124af5f02a55a0d",
- "gui/sheet/1": "9aa1c243679b7d53c156b820b1b90eaf0aaf21ac8e1b7333358ea101c4ddc2ad",
- "gui/sheet/2": "634eb1f286ca719d9f0e65a8162156e088d1afd465d762057abc457235800797",
- "gui/sheet/3": "87f6e7cf998a916d4a9791a2d46e55b38e655d4242b1a5205fba089fa5ffa08b",
- "gui/sheet/4": "6a1fba0a5d8ee9b0df4f31f631424f07cd1f75a070462e4cd7cf249f798ecf83",
- "gui/widgets": "ced6d13b5e18a4642f7cffce0f2d449181fa16003d6b75db375660d2b0fb75dc"
+ "gui/map": "798bcbce1d56234fc239a7a3d4fe9f3283991709e331103cd2af7b0b7e9628c0",
+ "gui/schema": "0d18a7f16e0c64514f3b92d5782c7f69bde82bd7d9d5a0847249e9e97bb72ddf",
+ "gui/schema/Развёрнутая статическая": "0d18a7f16e0c64514f3b92d5782c7f69bde82bd7d9d5a0847249e9e97bb72ddf",
+ "gui/schema/Упрощённая динамическая": "536f39d0af40d8bc20592f77ff1abc3c71080810f3f7b80e81a099dcf15150b6",
+ "gui/schema/Упрощённая статическая": "536f39d0af40d8bc20592f77ff1abc3c71080810f3f7b80e81a099dcf15150b6",
+ "gui/sheet/1": "7163d9f663c6567da657f848a9368785ff94c0d05e32ffe067df6fc260c445cc",
+ "gui/sheet/2": "a47b11f6ff1a7a722d66d43ef24b32e431531eb2d9fb5934be3af77fa430026f",
+ "gui/sheet/3": "cd5ac45c23018fb1cc10dccdb014181971a940db033d0e8002cf5fa842f9595c",
+ "gui/sheet/4": "ce6cadbeb971b91b58f6bb03015819c451c80035b706118975ebba5b29d94830",
+ "gui/widgets": "56f932c0317b26cbe6fcdce00ef21648e789dd3cd5e5c45da80de25c09c4a800"
 }

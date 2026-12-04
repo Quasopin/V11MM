@@ -103,7 +103,9 @@ class MainWindow(
         # Инициализация демо-данных без вызова сплит-окон
         self.init_demo_data()
         self.update_status_bar()
-        self.root.after_idle(self.apply_initial_demo_layout)
+        # Метка проекта при запуске: если до раскладки примера открыт файл, пример не трогает его масштаб.
+        startup = (id(self.project), len(self.project.substations), len(self.project.lines))
+        self.root.after_idle(lambda: self.apply_initial_demo_layout(0, startup))
         self.redraw_canvas()
         self.root.after_idle(lambda: self.enable_live_map(self.project.map_provider or "google_earth", False))
 
